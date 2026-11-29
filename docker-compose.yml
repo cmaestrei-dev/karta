@@ -33,6 +33,7 @@ services:
       # Límites por IP más holgados que en producción: aquí todo viene del mismo equipo (Postman, newman, pruebas).
       LIMITE_REGISTRO_POR_HORA: "60"
       LIMITE_LOGIN_POR_MINUTO: "30"
+      LIMITE_IP_POR_MINUTO: "1200"
       # El cliente web, si se compiló con `cd web && npm ci && npm run build`: la API lo sirve en
       # http://localhost:8000/. Si no existe, «/» lleva a Swagger.
       WEB_DIR: /karta/web/dist
