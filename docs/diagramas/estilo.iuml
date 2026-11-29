@@ -1,4 +1,5 @@
 ' Estilo común de los diagramas de Karta (tinta de azulejo sobre cal).
+skinparam dpi 150
 skinparam backgroundColor #FFFFFF
 skinparam defaultFontName "DejaVu Sans"
 skinparam defaultFontSize 12

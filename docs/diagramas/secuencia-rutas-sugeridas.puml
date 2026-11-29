@@ -1,49 +1,60 @@
 @startuml secuencia-rutas-sugeridas
 !include estilo.iuml
-skinparam maxMessageSize 170
-title Caso de uso 1 · Consultar rutas sugeridas
+skinparam maxMessageSize 190
+title Secuencia 1 · Consultar rutas sugeridas (versión final)
 autonumber "<b>0."
 
 actor "Viajero" as V
-box "App Flutter" #FBFAF6
-  participant "Pantallas\n(buscar, cómo llegar)" as UI
-  participant "TripPlanCubit\nTripRepository" as TC
+box "Cliente (web React · app Flutter)" #FBFAF6
+  participant "Pantalla\n«¿A dónde vas?»" as UI
+  participant "Estado del viaje\n+ ApiClient" as AC
 end box
-box "API FastAPI" #FBFAF6
-  participant "Routers\n(Pydantic)" as RT
+box "AWS Lambda · API FastAPI" #FBFAF6
+  participant "place_router\nroute_router\n(Pydantic)" as RT
   participant "PlaceService\nTripService" as TS
-  participant "Dominio\n(trip_planning,\nroute_risk)" as DOM
+  participant "Dominio\n(trip_planning,\nhorarios, route_risk)" as DOM
 end box
-database "MongoDB" as DB
+database "MongoDB Atlas" as DB
 
 V -> UI : escribe «boca»
-UI -> RT : GET /places/search?q=boca
+UI -> AC : buscar("boca") con espera de 300 ms
+AC -> RT : GET /places/search?q=boca
 RT -> TS : search("boca")
 TS -> DB : places.find({tokens: {$all: [/^boca/]}})
 DB --> TS : coincidencias
-TS --> UI : 200 lugares ordenados
-V -> UI : elige «Bocagrande» (o lo marca en el mapa: GET /places/reverse)
-UI -> TC : plan(mi ubicación, Bocagrande)
-TC -> RT : POST /routes/suggest {origen, destino}
+TS --> AC : 200 lugares ordenados
+V -> UI : elige «Bocagrande» (o toca el mapa → GET /places/reverse)
+UI -> UI : origen = ubicación del GPS o un lugar elegido
+UI -> AC : planear(origen, destino, hora de salida)
+AC -> AC : valida que origen y destino estén dentro de Cartagena
+AC -> RT : POST /routes/suggest {origen, destino, criterio, salida}
 RT -> RT : valida el cuerpo y la geocerca de Cartagena
-alt fuera de Cartagena
-  RT --> TC : 422 «fuera de cobertura»
-  TC --> UI : TripPlanFailed con el mensaje
-else dentro de la cobertura
-  RT -> TS : suggest(origen, destino)
-  TS -> DB : transit_routes con $geoIntersects en círculos de 800 m del origen y del destino
-  DB --> TS : rutas que pasan cerca de ambos
-  TS -> DOM : planificar(rutas, estaciones, origen, destino)
-  DOM --> TS : opciones caminata + bus + caminata
-  loop 5 opciones más rápidas
-    TS -> DB : incidents con $geoWithin en el corredor de 500 m, vigentes
-    TS -> DOM : evaluar_riesgo(incidentes)
-    DOM --> TS : score y nivel
+alt fuera de la cobertura o datos inválidos
+  RT --> AC : 422 detalle por campo
+  AC --> UI : mensaje junto al campo
+else petición válida
+  RT -> TS : suggest(origen, destino, criterio, salida)
+  TS -> DB : transit_routes con $geoIntersects cerca del origen y del destino
+  DB --> TS : rutas cercanas
+  TS -> DB : horarios oficiales (GTFS de Transcaribe) y estaciones
+  TS -> DOM : quitar las rutas que no operan a esa hora
+  TS -> DOM : planificar(): subida, bajada, transbordos y opción a pie
+  DOM --> TS : opciones (caminata + bus + caminata)
+  loop por cada opción más rápida
+    TS -> DB : incidents vigentes con $geoWithin en el corredor
+    TS -> DOM : evaluar_riesgo(reportes, peso del tipo, nivel del autor)
+    DOM --> TS : puntaje y nivel
   end
-  TS -> TS : ordena por tiempo + penalización por riesgo y nombra paradas
-  TS --> RT : 3 mejores opciones
-  RT --> TC : 200 opciones con tramos GeoJSON y riesgo
-  TC --> UI : TripPlanLoaded
-  UI --> V : placas con minutos, tramos y riesgo; al tocar una, el recorrido en el mapa
+  TS -> TS : ordena por tiempo + transbordos + riesgo; nombra paraderos y módulos
+  alt ninguna opción en bus
+    TS --> RT : aviso «no opera a esta hora» o «hay que caminar más»
+    RT --> AC : 200 {opciones: [], aviso}
+    AC --> UI : muestra el aviso y la próxima salida
+  else hay opciones
+    TS --> RT : hasta 3 opciones con tramos y riesgo
+    RT --> AC : 200 opciones (tramos GeoJSON, minutos, riesgo)
+    AC --> UI : guarda las opciones en el estado
+    UI --> V : tarjetas con minutos, transbordos y riesgo;\nal elegir una, el recorrido en el mapa
+  end
 end
 @enduml
