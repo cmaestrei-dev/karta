@@ -88,9 +88,9 @@ Lo que vale la pena mirar en el código:
 
 ## Estado
 
-Prototipo funcional en pruebas. La API ya corre en AWS. La app todavía no está en la Play Store: antes de abrirla al público, Karta espera los datos oficiales de paraderos y horarios, que pidió a Transcaribe y a la Alcaldía de Cartagena mediante derechos de petición de acceso a la información.
+Prototipo funcional en pruebas. La API ya corre en AWS. La app todavía no está en la Play Store. Karta pidió los datos oficiales de paraderos y horarios a Transcaribe y a la Alcaldía de Cartagena mediante derechos de petición de acceso a la información. Transcaribe entregó su GTFS oficial el 18 de noviembre de 2026 y Karta ya lo usa; la licencia de reutilización sigue en trámite.
 
-Hoy los datos vienen de OpenStreetMap (24 rutas, 17 estaciones y 453 lugares), de los horarios oficiales publicados y de los mismos pasajeros.
+Hoy los datos vienen de OpenStreetMap (24 rutas, 17 estaciones y 453 lugares), del GTFS oficial de Transcaribe (1.012 paraderos ubicados y los horarios de cada ruta) y de los mismos pasajeros.
 
 ## Correrlo en tu equipo
 
@@ -127,4 +127,4 @@ Se desarrolla con asistencia de IA (Claude Code): el autor define el producto, l
 - La app (`frontend/`) va bajo la **Apache 2.0**.
 - La documentación va bajo **CC BY 4.0**.
 
-Los datos de OpenStreetMap (ODbL) y de Datos Abiertos de Cartagena (CC BY 4.0) conservan su licencia. Los detalles están en [LICENSE.md](LICENSE.md). Para aportar, lee [CONTRIBUTING.md](CONTRIBUTING.md).
+Los datos de OpenStreetMap (ODbL) y de Datos Abiertos de Cartagena (CC BY 4.0) conservan su licencia. Los paraderos y horarios son de Transcaribe S.A., GTFS oficial entregado el 18 de noviembre de 2026 en respuesta a un derecho de petición; licencia de reutilización en trámite. Los detalles están en [LICENSE.md](LICENSE.md). Para aportar, lee [CONTRIBUTING.md](CONTRIBUTING.md).

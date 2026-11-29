@@ -20,7 +20,8 @@ Karta es código abierto. Copyright © 2026 Camilo Andres Maestre Iglesias ([cma
 
 **Datos de terceros**, que no son de Karta y conservan su licencia:
 - **Rutas, estaciones, lugares y cruces:** © colaboradores de OpenStreetMap, bajo la [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Las bases derivadas se comparten con la misma licencia.
-- **Horarios:** «Rutas_Transcaribe 2025», Transcaribe S.A., Portal de Datos Abiertos de Cartagena, bajo [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- **Paraderos y horarios:** Transcaribe S.A., GTFS oficial entregado el 18 de noviembre de 2026 en respuesta a un derecho de petición; licencia de reutilización en trámite. De ese GTFS salen los 1.012 paraderos con su ubicación, los horarios de cada ruta y qué rutas paran en cada estación. Los trazados siguen siendo los de OpenStreetMap, que coinciden con los del GTFS.
+- **Horarios de sábados, domingos y festivos:** «Rutas_Transcaribe 2025», Transcaribe S.A., Portal de Datos Abiertos de Cartagena, bajo [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). El GTFS trae un solo horario para todos los días.
 - **Mapa de fondo:** teselas de OpenFreeMap con datos de OpenStreetMap; la atribución se muestra en el mapa.
 - **Letra Manrope:** [SIL Open Font License 1.1](frontend/assets/fonts/OFL-Manrope.txt).
 

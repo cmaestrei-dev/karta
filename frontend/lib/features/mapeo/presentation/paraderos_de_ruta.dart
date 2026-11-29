@@ -160,7 +160,8 @@ class _ParaderosDeLaRutaState extends State<ParaderosDeLaRuta> {
             const SizedBox(height: 8),
             Text(
               datos.sentidos.any((s) => s.paraderos.any((p) => p.estado == EstadoDeParadero.oficial))
-                  ? 'Paraderos: Transcaribe S.A., GTFS del SITM.'
+                  ? 'Paraderos: Transcaribe S.A., GTFS oficial entregado el 18 de noviembre de 2026 en respuesta a '
+                      'un derecho de petición; licencia de reutilización en trámite.'
                   : 'Paraderos: «Paradero_Transcaribe 2025», Portal de Datos Abiertos de Cartagena (CC BY), ubicados '
                       'con calles de OpenStreetMap y por la comunidad.',
               style: texto.bodySmall?.copyWith(color: b.textoSuave),
