@@ -106,6 +106,7 @@ La guía completa explica cómo levantar el backend sin Docker, compilar el APK,
 
 | Tema | Documento |
 |---|---|
+| Ejecutar localmente: Docker, base de datos, pruebas y Postman | [docs/ejecutar-localmente.md](docs/ejecutar-localmente.md) |
 | Guía de desarrollo, endpoints y modelo de datos | [docs/desarrollo.md](docs/desarrollo.md) |
 | Despliegue en AWS | [docs/despliegue-aws.md](docs/despliegue-aws.md) |
 | Atributos de calidad: auditoría y plan | [docs/plan-calidad.md](docs/plan-calidad.md) |
