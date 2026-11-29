@@ -10,6 +10,7 @@ secrets/
 venv/
 env/
 .venv/
+.venv
 
 __pycache__/
 *.py[cod]
