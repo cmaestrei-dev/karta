@@ -181,6 +181,7 @@ export function Encabezado({ titulo, subtitulo, volver, acciones }: EncabezadoPr
   const ref = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
     ref.current?.focus({ preventScroll: true });
+    document.title = `${titulo} · Karta`;
   }, [titulo]);
   return (
     <header className="encabezado">
@@ -188,7 +189,13 @@ export function Encabezado({ titulo, subtitulo, volver, acciones }: EncabezadoPr
         <BotonIcono
           icono="atras"
           etiqueta="Volver"
-          onClick={() => (typeof volver === 'function' ? volver() : volver === -1 ? navigate(-1) : navigate(volver))}
+          onClick={() => {
+            if (typeof volver === 'function') return volver();
+            if (volver !== -1) return navigate(volver);
+            // Atrás en el historial solo si hay una pantalla anterior de la app (no al abrir un enlace directo).
+            const idx = (window.history.state as { idx?: number } | null)?.idx ?? 0;
+            return idx > 0 ? navigate(-1) : navigate('/');
+          }}
         />
       )}
       <div className="encabezado__textos">

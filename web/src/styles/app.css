@@ -103,21 +103,34 @@ img {
 /* ------------------------------------------------------------------ estructura */
 
 .app {
-  --alto-hoja: 46dvh;
+  --alto-hoja: 46vh;
   position: fixed;
   inset: 0;
   overflow: hidden;
 }
 .app[data-hoja='baja'] {
-  --alto-hoja: 22dvh;
+  --alto-hoja: 22vh;
 }
 .app[data-hoja='alta'] {
-  --alto-hoja: 86dvh;
+  --alto-hoja: 86vh;
+}
+/* En el teléfono, dvh descuenta la barra del navegador que aparece y desaparece. */
+@supports (height: 1dvh) {
+  .app {
+    --alto-hoja: 46dvh;
+  }
+  .app[data-hoja='baja'] {
+    --alto-hoja: 22dvh;
+  }
+  .app[data-hoja='alta'] {
+    --alto-hoja: 86dvh;
+  }
 }
 
 .mapa {
   position: absolute;
   inset: 0;
+  z-index: 0; /* los pines quedan dentro del mapa, siempre debajo del panel y de la barra */
 }
 
 .barra-superior {
@@ -340,7 +353,7 @@ img {
     top: 24px;
   }
   .ayuda-mapa {
-    left: calc(50% + 218px);
+    left: calc(50% + 226px);
     top: 88px;
   }
   .fab-reportar,
@@ -593,6 +606,11 @@ button.tarjeta:hover {
   background: var(--color-grupo, var(--acento));
   color: var(--tinta-sobre-claro);
 }
+/* tintaSobre: de día el azul de servicio y el coral de seguridad son oscuros y llevan texto blanco. */
+:root[data-theme='claro'] .btn--grupo-servicio,
+:root[data-theme='claro'] .btn--grupo-seguridad {
+  color: #ffffff;
+}
 .btn--reportar {
   margin-top: 4px;
 }
@@ -704,7 +722,7 @@ input[type='datetime-local'].campo__input {
 .campo-password__ver {
   position: absolute;
   right: 6px;
-  top: 30px;
+  top: 32px;
   min-width: 64px;
   height: 44px;
   border: 0;
@@ -789,6 +807,7 @@ input[type='datetime-local'].campo__input {
   gap: 8px;
 }
 .chip {
+  position: relative; /* el radio oculto queda dentro de su chip */
   min-height: 48px;
   min-width: 64px;
   padding: 8px 14px;

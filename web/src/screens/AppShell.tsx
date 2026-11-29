@@ -58,6 +58,12 @@ export function AppShell() {
     });
   }, [setRelleno]);
 
+  // Cada pantalla empieza arriba (el contenedor del panel es el mismo para todas).
+  const contenido = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (contenido.current) contenido.current.scrollTop = 0;
+  }, [location.pathname]);
+
   const altura: AlturaHoja = pedida && pedida.ruta === location.pathname ? pedida.altura : 'media';
   const alturaEfectiva: AlturaHoja = ayuda ? 'baja' : altura;
   const ciclo = () =>
@@ -70,7 +76,6 @@ export function AppShell() {
         <a href="#panel" className="saltar" onClick={(e) => (e.preventDefault(), panel.current?.focus())}>
           Saltar al panel
         </a>
-        <MapView />
         <BarraSuperior />
         {ayuda && (
           <div className="ayuda-mapa" role="status">
@@ -88,7 +93,7 @@ export function AppShell() {
           >
             <span aria-hidden="true" />
           </button>
-          <div className="panel__contenido">
+          <div ref={contenido} className="panel__contenido">
             <Outlet />
           </div>
           <p className="atribucion">
@@ -102,6 +107,7 @@ export function AppShell() {
             </a>
           </p>
         </main>
+        <MapView />
         {!ocultarReportar && (
           <button type="button" className="fab-reportar" onClick={() => navigate('/reportar')} aria-label="Reportar algo que está pasando">
             <Icon nombre="megafono" tamano={30} />
@@ -127,14 +133,19 @@ function BarraSuperior() {
     if (vigentes.length) encuadrar(vigentes.map((r) => [r.longitud, r.latitud]));
   }, [mapa.status, recargar, navigate, vigentes, encuadrar]);
 
+  // Si el botón de ubicar no logra la ubicación, se explica por qué (las pantallas lo dicen en su propio panel).
+  const [pidio, setPidio] = useState(false);
   const alUbicar = async () => {
     const punto = await ubicar();
     if (punto) volarA(punto, 16);
+    else setPidio(true);
   };
   useEffect(() => {
+    if (!pidio) return;
     const m = mensajeGeo(estado);
     if (m) aviso(m, { tono: 'error' });
-  }, [estado, aviso]);
+    setPidio(false);
+  }, [pidio, estado, aviso]);
 
   const n = vigentes.length;
   const textoPildora =

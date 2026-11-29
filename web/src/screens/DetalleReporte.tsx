@@ -10,7 +10,7 @@ import { api } from '../api/karta';
 import { useAviso, useConfirmar } from '../components/feedback';
 import { Icon } from '../components/Icon';
 import { Boton, CajaInfo, Cargando, Encabezado, ErrorConReintento, Ilustracion, Vacio } from '../components/ui';
-import { colorDeGrupo } from '../domain/catalog';
+import { colorDeGrupo, grupoValido } from '../domain/catalog';
 import { buscarTipo, haceCuanto, nombreDeTipo, quedaVisible, resumenDetalles } from '../domain/format';
 import { detallesCambiaron, limpiarDetalles, sinErrores, validarReporte, type Errores } from '../domain/validation';
 import { useMapa } from '../map/MapContext';
@@ -29,7 +29,7 @@ function useDetalle(id: string) {
 
   const cargar = useCallback(
     (signal?: AbortSignal) => {
-      dispatch({ type: 'cargando' });
+      dispatch({ type: 'cargando', id });
       api.incident(id, signal).then(
         (data) => dispatch({ type: 'cargado', data }),
         (e) => {
@@ -80,7 +80,7 @@ export function DetalleReporte() {
     dispatch({ type: 'votar', sigue });
     try {
       const r = await conSesionYPolitica(() => api.vote(d.id, sigue));
-      dispatch({ type: 'voto_ok', incidente: r.incidente, retirado: r.retirado });
+      dispatch({ type: 'voto_ok', incidente: r.incidente, retirado: r.retirado, sigue });
       if (r.retirado) {
         retirar(d.id);
         aviso('Gracias: con tu respuesta lo quitamos del mapa.', { tono: 'exito' });
@@ -184,7 +184,7 @@ export function DetalleReporte() {
         <br />
         <span className="cifras">
           {d.votos_si === 1 ? '1 persona lo confirmó' : `${d.votos_si} personas lo confirmaron`}
-          {(d.gracias ?? 0) > 0 && ` · ${d.gracias} ${d.gracias === 1 ? 'gracias' : 'gracias'}`}
+          {(d.gracias ?? 0) > 0 && ` · ${d.gracias} gracias`}
         </span>
       </CajaInfo>
 
@@ -215,7 +215,7 @@ export function DetalleReporte() {
           </h2>
           <div className="sigue-ahi__botones">
             <Boton
-              className="btn--grupo"
+              className={`btn--grupo btn--grupo-${grupoValido(d.grupo)}`}
               style={{ '--color-grupo': color } as React.CSSProperties}
               icono="pulgar"
               onClick={() => votar(true)}

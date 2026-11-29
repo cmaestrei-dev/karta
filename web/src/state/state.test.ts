@@ -256,7 +256,7 @@ describe('detalleReducer: voto y gracias optimistas', () => {
     expect(votando.data?.votos_si).toBe(3);
     expect(votando.data?.mi_voto).toBe(true);
     expect(votando.enviando).toBe('voto');
-    const ok = detalleReducer(votando, { type: 'voto_ok', incidente: reporte('r1', { votos_si: 3 }), retirado: false });
+    const ok = detalleReducer(votando, { type: 'voto_ok', incidente: reporte('r1', { votos_si: 3 }), retirado: false, sigue: true });
     expect(ok.enviando).toBeNull();
     expect(ok.data?.mi_voto).toBe(true);
     expect(ok.data?.reportado_por_alias).toBe('Ana P.');
@@ -280,7 +280,22 @@ describe('detalleReducer: voto y gracias optimistas', () => {
 
   it('marca cuando el voto retiró el reporte', () => {
     const votando = detalleReducer(listo, { type: 'votar', sigue: false });
-    expect(detalleReducer(votando, { type: 'voto_ok', incidente: reporte('r1'), retirado: true }).retirado).toBe(true);
+    expect(detalleReducer(votando, { type: 'voto_ok', incidente: reporte('r1'), retirado: true, sigue: false }).retirado).toBe(true);
+  });
+
+  it('una recarga a mitad del voto (sesión recién abierta) no borra el voto optimista', () => {
+    const votando = detalleReducer(listo, { type: 'votar', sigue: true });
+    const recargando = detalleReducer(votando, { type: 'cargando', id: 'r1' });
+    expect(recargando.enviando).toBe('voto');
+    const recargado = detalleReducer(recargando, { type: 'cargado', data: detalle({ votos_si: 2 }) });
+    expect(recargado.data?.mi_voto).toBe(true);
+    expect(recargado.data?.votos_si).toBe(3);
+    const ok = detalleReducer(recargado, { type: 'voto_ok', incidente: reporte('r1', { votos_si: 3 }), retirado: false, sigue: true });
+    expect(ok.data?.mi_voto).toBe(true);
+  });
+
+  it('abrir otro reporte empieza de cero', () => {
+    expect(detalleReducer(listo, { type: 'cargando', id: 'otro' })).toEqual(detalleInicial);
   });
 
   it('«Gracias» optimista', () => {

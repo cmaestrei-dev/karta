@@ -25,6 +25,9 @@ export function Inicio() {
   const { estado: lugares } = useLugares();
   const irA = useIrA();
   const { plan } = usePlan();
+  useEffect(() => {
+    document.title = 'Karta · Cartagena en Transcaribe';
+  }, []);
 
   return (
     <div className="pantalla">
