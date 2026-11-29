@@ -1,23 +1,26 @@
 from typing import List
 
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
 
 from src.application.incident_service import IncidentService
 from src.domain.models import Usuario
 from src.domain.reconocimiento import marco
 from src.domain.reportes import (
-    NOMBRE_GRUPO, DetallesInvalidos, GraciasRepetidas, Grupo, IncidenteNoEncontrado, VotoPropio, VotoRepetido,
+    NOMBRE_GRUPO, DetallesInvalidos, GraciasRepetidas, Grupo, IncidenteNoEncontrado, NoEsElAutor, VotoPropio,
+    VotoRepetido,
 )
 from src.domain.schemas.incident_schema import (
-    GrupoReporteResponse, IncidentCreate, IncidentDetailResponse, IncidentResponse, VoteRequest, VoteResponse,
+    GrupoReporteResponse, IncidentCreate, IncidentDetailResponse, IncidentResponse, IncidentUpdate, VoteRequest,
+    VoteResponse,
 )
-from src.infrastructure.dependencies import get_incident_service, get_optional_user
+from src.infrastructure.dependencies import get_current_user, get_incident_service, get_optional_user
 from src.infrastructure.limites import por_viajero
 from src.infrastructure.routers.respuestas import FUERA_DE_COBERTURA, SIN_SESION, error
 
 router = APIRouter(prefix="/api/v1/incidents", tags=["Incidentes"])
 
 NO_ENCONTRADO = HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Ese reporte ya no está vigente.")
+NO_ES_TUYO = HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Solo quien hizo el reporte puede cambiarlo.")
 DEMASIADOS = {429: error("Demasiados reportes o votos seguidos; trae el encabezado Retry-After.")}
 
 
@@ -84,6 +87,50 @@ def get_incident(incidente_id: str, usuario: Usuario | None = Depends(get_option
                                   nivel_autor=detalle.incidente.nivel_autor,
                                   marco_autor=marco(detalle.incidente.nivel_autor),
                                   mi_voto=detalle.mi_voto, mis_gracias=detalle.mis_gracias)
+
+
+@router.patch("/{incidente_id}", summary="Corregir mi reporte", response_model=IncidentResponse,
+              responses={**SIN_SESION,
+                         403: error("El reporte es de otro viajero, o falta aceptar la política de datos vigente."),
+                         404: error("No existe o ya venció."),
+                         422: {"description": "Detalles inválidos para el tipo del reporte."}, **DEMASIADOS})
+def update_incident(
+    incidente_id: str, cambios: IncidentUpdate,
+    usuario: Usuario = Depends(por_viajero("editar", "LIMITE_REPORTES")),
+    service: IncidentService = Depends(get_incident_service),
+):
+    """
+    El autor corrige las respuestas de su reporte mientras sigue vigente (por ejemplo, la ruta o hace cuánto
+    espera). Los `detalles` reemplazan a los anteriores y se validan con las preguntas del tipo, igual que al
+    reportar. El tipo, el sitio y la vigencia no cambian. El autor sale del token, nunca del cuerpo.
+    """
+    try:
+        return service.edit(usuario, incidente_id, cambios.detalles)
+    except IncidenteNoEncontrado:
+        raise NO_ENCONTRADO
+    except NoEsElAutor:
+        raise NO_ES_TUYO
+    except DetallesInvalidos as e:
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_CONTENT, detail=str(e))
+
+
+@router.delete("/{incidente_id}", summary="Retirar mi reporte", status_code=status.HTTP_204_NO_CONTENT,
+               responses={**SIN_SESION, 403: error("El reporte es de otro viajero."),
+                          404: error("No existe o ya venció.")})
+def withdraw_incident(incidente_id: str, usuario: Usuario = Depends(get_current_user),
+                      service: IncidentService = Depends(get_incident_service)):
+    """
+    El autor retira su reporte vigente («ya se resolvió», «me equivoqué»). Sale del mapa de inmediato, como cuando
+    la comunidad lo desmiente, y la base lo borra sola poco después (índice TTL); a diferencia de ese caso, no resta
+    reputación. Después, pedirlo da 404.
+    """
+    try:
+        service.withdraw(usuario, incidente_id)
+    except IncidenteNoEncontrado:
+        raise NO_ENCONTRADO
+    except NoEsElAutor:
+        raise NO_ES_TUYO
+    return Response(status_code=status.HTTP_204_NO_CONTENT)
 
 
 @router.post("/{incidente_id}/thanks", summary="Gracias", response_model=IncidentResponse,
