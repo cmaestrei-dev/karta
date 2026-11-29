@@ -1,0 +1,119 @@
+/* Design system «Bahía» (DESIGN.md): los mismos tokens que la app Flutter, en sus dos paletas. */
+@font-face {
+  font-family: 'Manrope';
+  font-weight: 600;
+  font-display: swap;
+  src: url('../assets/fonts/manrope-semibold.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Manrope';
+  font-weight: 700;
+  font-display: swap;
+  src: url('../assets/fonts/manrope-bold.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Manrope';
+  font-weight: 800;
+  font-display: swap;
+  src: url('../assets/fonts/manrope-extrabold.woff2') format('woff2');
+}
+
+:root {
+  /* Iguales en los dos temas */
+  --ruta-troncal: #0b6e6e;
+  --ruta-pretroncal: #a61e5a;
+  --ruta-alimentadora: #7a4a1c;
+  --ruta-complementaria: #5b3a8c;
+  --ruta-sin-tipo: #4b5f70;
+  --riesgo-bajo: #2e7d4f;
+  --riesgo-medio: #e3a72f;
+  --sobre-riesgo-medio: #2a1e00;
+  --riesgo-alto: #b23a26;
+  --riesgo-critico: #7f1d12;
+  --riesgo-sin-datos: #4b5f70;
+  --blanco-de-pin: #ffffff;
+  --tinta-sobre-claro: #14181f;
+  --sobre-reportar: #2a1c00;
+
+  --r-capsula: 6px;
+  --r-insignia: 10px;
+  --r-opcion: 12px;
+  --r-acceso: 14px;
+  --r-caja: 16px;
+  --r-tarjeta: 18px;
+  --r-pildora: 24px;
+  --r-hoja: 26px;
+
+  --rapido: 180ms;
+  --normal: 320ms;
+  --entrada: 450ms;
+  --rebote: cubic-bezier(0.3, 1.4, 0.5, 1);
+  --suave: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --sombra-mapa: 0 4px 14px rgba(0, 0, 0, 0.38);
+  --sombra-hoja: 0 -6px 24px rgba(0, 0, 0, 0.45);
+  --font: 'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Noche de bahía (por defecto) */
+:root,
+:root[data-theme='oscuro'] {
+  color-scheme: dark;
+  --fondo: #0b1621;
+  --hoja: #0f1c29;
+  --tarjeta: #162738;
+  --campo: #1d3246;
+  --asa: #3a5168;
+  --texto: #eaf2f7;
+  --texto-suave: #9db2c4;
+  --divisor: #eaf2f714;
+  --acento: #3ddbb5;
+  --sobre-acento: #04261d;
+  --acento-suave: #3ddbb524;
+  --reportar: #ffc247;
+  --en-vivo: #4be38b;
+  --servicio: #7fa8ff;
+  --via: #ffc247;
+  --seguridad: #ff7a6b;
+  --servicio-suave: #7fa8ff29;
+  --via-suave: #ffc24729;
+  --seguridad-suave: #ff7a6b29;
+  --troncal-mapa: #2ec4b6;
+  --mapa-tierra: #1e2c39;
+  --error: #ff7a6b;
+  --inversa: #eaf2f7;
+  --sobre-inversa: #0b1621;
+  --acento-inverso: #0b7f66;
+}
+
+/* Bahía a pleno sol */
+:root[data-theme='claro'] {
+  color-scheme: light;
+  --fondo: #eef3f6;
+  --hoja: #ffffff;
+  --tarjeta: #f1f5f8;
+  --campo: #e8eff3;
+  --asa: #c3cfd6;
+  --texto: #0b1621;
+  --texto-suave: #4b5f70;
+  --divisor: #0b162114;
+  --acento: #0b7f66;
+  --sobre-acento: #ffffff;
+  --acento-suave: #0b7f661f;
+  --reportar: #ffb61e;
+  --en-vivo: #0e8f4a;
+  --servicio: #2f5bd3;
+  --via: #d99400;
+  --seguridad: #d23b2c;
+  --servicio-suave: #2f5bd31f;
+  --via-suave: #e9a40029;
+  --seguridad-suave: #d23b2c1f;
+  --troncal-mapa: #0b6e6e;
+  --mapa-tierra: #edf1f3;
+  --error: #d23b2c;
+  --inversa: #14181f;
+  --sobre-inversa: #ffffff;
+  --acento-inverso: #3ddbb5;
+  --sombra-mapa: 0 4px 14px rgba(0, 0, 0, 0.22);
+  --sombra-hoja: 0 -6px 24px rgba(0, 0, 0, 0.18);
+}
