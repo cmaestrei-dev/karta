@@ -98,7 +98,7 @@ Requiere Docker Engine con Compose. Desde la raíz del repositorio:
 docker compose up --build
 ```
 
-- API: <http://localhost:8000> (redirige a Swagger, en `/api/v1/docs`)
+- API: <http://localhost:8000> (redirige a Swagger, en `/api/v1/docs`; si el cliente web está compilado en `web/dist`, lo sirve ahí)
 - MongoDB: `localhost:27017`, solo accesible desde el mismo equipo. Credenciales en `docker-compose.yml`
 
 Al arrancar se crean los índices y se cargan datos de demostración: un usuario demo (credenciales en
@@ -176,6 +176,8 @@ firewall del computador permita conexiones entrantes al puerto 8000.
 | POST | `/api/v1/incidents/` | ✅ | Reportar (`tipo`, `detalles`, `latitud`, `longitud`); el autor sale del token. Máx. 6 cada 10 min |
 | GET | `/api/v1/incidents/` | — | Reportes vigentes, opcionalmente dentro de una caja (`lon_min`, `lat_min`, `lon_max`, `lat_max`) |
 | GET | `/api/v1/incidents/{id}` | opcional | Detalle con el alias, el nivel y el marco del autor; con sesión dice si es tuyo, cómo votaste y si ya diste las gracias |
+| PATCH | `/api/v1/incidents/{id}` | ✅ | El autor corrige los `detalles` de su reporte vigente (se validan con el catálogo, como al reportar). 403 si no es tuyo, 404 si no existe o venció, 422 si los detalles no cuadran. Máx. 6 cada 10 min |
+| DELETE | `/api/v1/incidents/{id}` | ✅ | El autor retira su reporte vigente (204): sale del mapa como uno desmentido, sin restarle reputación. 403 si no es tuyo, 404 si no existe o venció |
 | POST | `/api/v1/incidents/{id}/thanks` | ✅ | «Gracias» a quien reportó (suma a su «Tu impacto», no a su reputación). 403 si es tuyo, 409 si ya agradeciste |
 | POST | `/api/v1/incidents/{id}/votes` | ✅ | «¿Sigue ahí?» (`sigue: true/false`). 403 si es tuyo, 409 si ya votaste. Máx. 30 cada 10 min |
 | GET | `/api/v1/routes/?tipo=` | — | Rutas de Transcaribe con su trazado GeoJSON (para dibujarlas en el mapa) |

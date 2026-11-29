@@ -10,6 +10,7 @@ secrets/
 venv/
 env/
 .venv/
+.venv
 
 __pycache__/
 *.py[cod]
@@ -51,3 +52,9 @@ Thumbs.db
 # Artefactos locales de Impeccable (capturas de revisión y registros de preguntas)
 .impeccable/review/
 .impeccable/questions/
+
+# El cliente web compilado (npm run build) y su copia para servirlo desde la API (config.WEB_DIR)
+web/dist/
+backend/web_estatico/
+# Lo que se entrega aparte del código (la base exportada para el profesor)
+entrega/

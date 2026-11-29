@@ -228,7 +228,8 @@ def test_pagina_de_una_ruta_con_sus_estaciones_en_orden_y_su_horario(api):
     assert "Bazurto" in nombres and len(nombres) == len(set(nombres))
     # En orden de recorrido: Bazurto queda entre el Portal y Bocagrande, nunca en un extremo.
     assert 0 < nombres.index("Bazurto") < len(nombres) - 1
-    assert ruta["horario"]["lunes_a_viernes"] == {"primera": "05:00", "ultima": "21:00"}
+    # GTFS oficial de Transcaribe (18 de noviembre de 2026).
+    assert ruta["horario"]["lunes_a_viernes"] == {"primera": "05:00", "ultima": "21:45"}
     assert ruta["hoy"] in {"lunes_a_viernes", "sabado", "domingo_y_festivos"}
     assert isinstance(ruta["opera_ahora"], bool)
 
@@ -236,8 +237,23 @@ def test_pagina_de_una_ruta_con_sus_estaciones_en_orden_y_su_horario(api):
 def test_pagina_de_ruta_inexistente_o_mal_escrita(api):
     assert api.get("/api/v1/routes/T999").status_code == 404
     assert api.get("/api/v1/routes/hola").status_code == 422
-    sin_horario = api.get("/api/v1/routes/C018").json()
-    assert sin_horario["horario"] is None and sin_horario["opera_ahora"] is None
+    # Con el GTFS todas las rutas tienen horario; la C018 solo opera entre semana.
+    c018 = api.get("/api/v1/routes/C018").json()["horario"]
+    assert c018 == {"lunes_a_viernes": {"primera": "05:00", "ultima": "20:30"}, "sabado": None,
+                    "domingo_y_festivos": None}
+    # Una ruta sin horario conocido no dice si opera ahora.
+    from src.infrastructure.database import get_database
+    from src.infrastructure.repositories import REFERENCIA
+    horarios = get_database().route_schedules
+    guardado = horarios.find_one({"_id": "C018"})
+    horarios.delete_one({"_id": "C018"})
+    REFERENCIA.limpiar()
+    try:
+        sin_horario = api.get("/api/v1/routes/C018").json()
+        assert sin_horario["horario"] is None and sin_horario["opera_ahora"] is None
+    finally:
+        horarios.insert_one(guardado)
+        REFERENCIA.limpiar()
 
 
 def test_rutas_que_pasan_cerca_y_donde_tomarlas(api):

@@ -5,7 +5,8 @@ from tests.test_api import _auth, _reportar
 from tests.test_mapeo import _ruta_sin_ubicar
 
 
-def test_borrar_la_cuenta_quita_lo_que_identifica_y_deja_lo_comunitario_sin_dueno(api, registrar):
+def test_borrar_la_cuenta_quita_lo_que_identifica_y_deja_lo_comunitario_sin_dueno(api, registrar,
+                                                                               paraderos_sin_ubicar):
     from src.infrastructure.database import get_database
     db = get_database()
     token, ana = registrar()

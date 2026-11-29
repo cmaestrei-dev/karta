@@ -8,7 +8,8 @@ from src.domain.politica import VERSION_POLITICA
 from src.domain.ports import Contadores, IncidentRepository, PlaceRepository, TransitRepository, UserRepository
 from src.domain.reportes import (
     CATALOGO, REPUTACION_POR_CONFIRMACION, REPUTACION_POR_RETIRO, REPUTACION_POR_VOTAR, DetallesInvalidos,
-    IncidenteNoEncontrado, TipoReporte, VotoPropio, debe_retirarse, expiracion_al_confirmar, validar_detalles,
+    IncidenteNoEncontrado, NoEsElAutor, TipoReporte, VotoPropio, debe_retirarse, expiracion_al_confirmar,
+    validar_detalles,
 )
 from src.domain.route_risk import RADIO_BUSQUEDA_M, ResultadoRiesgo, evaluar_riesgo
 from src.domain.schemas.route_schema import RouteRiskRequest
@@ -73,6 +74,26 @@ class IncidentService:
         self.users.sumar_impacto(usuario.id, "reportes")
         self._contar(ahora, {"reportes.creados": 1})
         return creado
+
+    def edit(self, usuario: Usuario, incidente_id: str, detalles: dict[str, str]) -> Incidente:
+        """
+        El autor corrige las respuestas de su reporte vigente («era el T102, no el T103»). Se validan con el catálogo
+        de su tipo, igual que al reportar. No renueva la vigencia ni toca votos ni reputación.
+        """
+        incidente = self._propio(usuario, incidente_id)
+        limpios = validar_detalles(CATALOGO[incidente.tipo], detalles, self.transit.route_codes())
+        return self.incidents.update_details(incidente_id, limpios)
+
+    def withdraw(self, usuario: Usuario, incidente_id: str) -> None:
+        """
+        El autor retira su reporte («ya se resolvió», «me equivoqué»). Se retira igual que cuando la comunidad lo
+        desmiente: vence ya, deja de verse y el índice TTL lo borra. A diferencia de ese caso, no resta reputación,
+        porque retirarlo a tiempo es lo que se le pide a un buen reportero. Los indicadores lo cuentan aparte.
+        """
+        self._propio(usuario, incidente_id)
+        ahora = datetime.now(timezone.utc)
+        self.incidents.retire(incidente_id, ahora)
+        self._contar(ahora, {"reportes.retirados_por_autor": 1})
 
     def list_active(self, caja: tuple[float, float, float, float] | None = None) -> list[Incidente]:
         """Caso de Uso #6: Ver los reportes vigentes en el mapa (opcionalmente solo el área visible)."""
@@ -152,6 +173,13 @@ class IncidentService:
         area = corredor_de_ruta([(p.lon, p.lat) for p in request.route], RADIO_BUSQUEDA_M)
         cercanos = self.incidents.find_active_within(area, datetime.now(timezone.utc))
         return evaluar_riesgo(cercanos)
+
+    def _propio(self, usuario: Usuario, incidente_id: str) -> Incidente:
+        """El reporte vigente, si es de quien tiene la sesión (IncidenteNoEncontrado o NoEsElAutor si no)."""
+        incidente = self._vigente(incidente_id)
+        if incidente.reportado_por != usuario.id:
+            raise NoEsElAutor()
+        return incidente
 
     def _vigente(self, incidente_id: str) -> Incidente:
         incidente = self.incidents.get_active(incidente_id, datetime.now(timezone.utc))

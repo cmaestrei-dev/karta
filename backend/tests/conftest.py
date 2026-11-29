@@ -54,3 +54,34 @@ def registrar(api):
         cuerpo = respuesta.json()
         return cuerpo["access_token"], cuerpo["usuario"]
     return _registrar
+
+
+@pytest.fixture
+def paraderos_sin_ubicar(api, tmp_path):
+    """
+    Con el GTFS oficial (18 de noviembre de 2026) todos los paraderos tienen su punto. Para probar «Marca este
+    paradero», que sigue sirviendo para los que lleguen sin coordenadas, se cargan unos datos donde los paraderos de
+    la A107 y la A108 (salvo las estaciones) están sin ubicar, como en los datos de 2025. Al terminar se recargan los
+    de backend/data/ (la huella de paraderos.json cambió, así que vuelven solos).
+    """
+    import json
+    from src.infrastructure import reference_data
+    from src.infrastructure.database import get_database
+
+    original = reference_data.DATA_DIR
+    for archivo in original.glob("*.json"):
+        (tmp_path / archivo.name).symlink_to(archivo)
+    paraderos = json.loads((original / "paraderos.json").read_text(encoding="utf-8"))
+    for p in paraderos["paraderos"]:
+        if p["ruta"] in ("A107", "A108") and p.get("precision") == "oficial":
+            p.pop("ubicacion", None)
+            p["precision"] = None
+    (tmp_path / "paraderos.json").unlink()
+    (tmp_path / "paraderos.json").write_text(json.dumps(paraderos, ensure_ascii=False), encoding="utf-8")
+    reference_data.DATA_DIR = tmp_path
+    try:
+        reference_data.cargar_datos_de_referencia(get_database())
+        yield
+    finally:
+        reference_data.DATA_DIR = original
+        reference_data.cargar_datos_de_referencia(get_database())
