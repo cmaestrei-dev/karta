@@ -1,5 +1,6 @@
 """Configuración leída del entorno (archivo .env en desarrollo). Falla rápido si falta algo crítico."""
 import os
+from pathlib import Path
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -61,3 +62,12 @@ CLAVE_DE_APORTES = os.getenv("CLAVE_DE_APORTES", "")
 
 # El bucket privado de S3 de la copia diaria (respaldo.py). Lo pone el despliegue.
 RESPALDOS_BUCKET = os.getenv("RESPALDOS_BUCKET", "")
+
+# El cliente web (web/, React) ya compilado: index.html y assets/. Si la carpeta existe, la API lo sirve en «/»
+# (web_estatico.py); si no, «/» lleva a Swagger. Por defecto, web_estatico/ junto a src/ y data/: backend/ en el
+# equipo, /app en Docker y la raíz del paquete en Lambda (deploy/aws/empaquetar.sh la copia de web/dist).
+WEB_DIR = Path(os.getenv("WEB_DIR") or Path(__file__).resolve().parents[2] / "web_estatico")
+# Servidores de teselas del mapa que puede usar el cliente web, separados por coma (la Política de Seguridad de
+# Contenido los permite). Los mismos de la app: frontend/assets/mapa/*.json.
+WEB_MAPA_HOSTS = [h.strip() for h in os.getenv("WEB_MAPA_HOSTS", "https://tiles.openfreemap.org").split(",")
+                  if h.strip()]

@@ -30,6 +30,12 @@ services:
       CORS_ORIGINS: "*"
       DEMO_EMAIL: demo@karta.app
       DEMO_PASSWORD: KartaDemo2026
+      # Límites por IP más holgados que en producción: aquí todo viene del mismo equipo (Postman, newman, pruebas).
+      LIMITE_REGISTRO_POR_HORA: "60"
+      LIMITE_LOGIN_POR_MINUTO: "30"
+      # El cliente web, si se compiló con `cd web && npm ci && npm run build`: la API lo sirve en
+      # http://localhost:8000/. Si no existe, «/» lleva a Swagger.
+      WEB_DIR: /karta/web/dist
     ports:
       - "8000:8000" # abierto a la red local para probar desde el celular
     depends_on:
@@ -38,6 +44,7 @@ services:
     volumes:
       - ./backend/src:/app/src # recarga en caliente al editar el código
       - ./backend/data:/app/data:ro
+      - .:/karta:ro # solo para leer web/dist (el cliente web compilado), si existe
     command: >
       sh -c "python -m src.infrastructure.seed &&
              uvicorn src.infrastructure.main:app --host 0.0.0.0 --port 8000 --reload"
