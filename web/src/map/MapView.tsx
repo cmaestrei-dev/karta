@@ -30,6 +30,18 @@ import { movimientoReducido, useMapa, type Marca } from './MapContext';
 
 setWorkerUrl(workerUrl);
 
+const TRONCAL: [[number, number], [number, number]] = [
+  [-75.556, 10.388],
+  [-75.468, 10.431],
+];
+
+function rellenoInicial() {
+  const ancho = typeof window !== 'undefined' ? window.innerWidth : 1024;
+  const alto = typeof window !== 'undefined' ? window.innerHeight : 768;
+  if (ancho >= 900) return { top: 90, bottom: 60, left: Math.min(500, ancho / 2), right: 60 };
+  return { top: 80, bottom: Math.round(alto * 0.46) + 16, left: 20, right: 20 };
+}
+
 export function MapView() {
   const contenedor = useRef<HTMLDivElement>(null);
   const { mapa, setMapa, despacharClick, ruta } = useMapa();
@@ -53,8 +65,10 @@ export function MapView() {
     const m = new MapLibreMap({
       container: contenedor.current,
       style: estiloDe(temaInicial.current),
+      // Al abrir se ve la troncal entera (Portal → Bocagrande), en lo que el panel deja libre.
+      bounds: TRONCAL,
+      fitBoundsOptions: { padding: rellenoInicial() },
       center: CENTRO_CARTAGENA,
-      zoom: 12.3,
       minZoom: 10,
       maxZoom: 18.5,
       maxBounds: [

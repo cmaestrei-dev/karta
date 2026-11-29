@@ -70,12 +70,12 @@ export interface DetalleState {
 }
 
 export type DetalleAction =
-  | { type: 'cargando' }
+  | { type: 'cargando'; id: string }
   | { type: 'cargado'; data: IncidentDetail }
   | { type: 'fallo'; error: string }
   | { type: 'no_existe'; error: string }
   | { type: 'votar'; sigue: boolean }
-  | { type: 'voto_ok'; incidente: Incident; retirado: boolean }
+  | { type: 'voto_ok'; incidente: Incident; retirado: boolean; sigue: boolean }
   | { type: 'agradecer' }
   | { type: 'gracias_ok'; incidente: Incident }
   | { type: 'revertir'; error: string }
@@ -98,9 +98,18 @@ function conServidor(actual: IncidentDetail, incidente: Incident): IncidentDetai
 export function detalleReducer(state: DetalleState, action: DetalleAction): DetalleState {
   switch (action.type) {
     case 'cargando':
-      return { ...detalleInicial, data: state.data };
-    case 'cargado':
+      // Recargar el mismo reporte no borra lo que se ve; otro reporte empieza de cero.
+      return state.data?.id === action.id ? { ...state, error: null } : detalleInicial;
+    case 'cargado': {
+      const d = state.data;
+      // Si llega mientras un voto o un «gracias» va en camino (p. ej. porque se acaba de abrir la sesión), se
+      // conserva lo optimista: el resultado del voto decide.
+      if (state.enviando && d && d.id === action.data.id) {
+        const { mi_voto, mis_gracias, votos_si, votos_no, gracias } = d;
+        return { ...state, status: 'ready', data: { ...action.data, mi_voto, mis_gracias, votos_si, votos_no, gracias } };
+      }
       return { ...detalleInicial, status: 'ready', data: action.data };
+    }
     case 'fallo':
       return { ...state, status: state.data ? 'ready' : 'error', error: action.error };
     case 'no_existe':
@@ -125,7 +134,7 @@ export function detalleReducer(state: DetalleState, action: DetalleAction): Deta
       if (!state.data) return state;
       return {
         ...state,
-        data: conServidor(state.data, action.incidente),
+        data: { ...conServidor(state.data, action.incidente), mi_voto: action.sigue },
         respaldo: null,
         enviando: null,
         retirado: action.retirado,
@@ -143,7 +152,7 @@ export function detalleReducer(state: DetalleState, action: DetalleAction): Deta
     }
     case 'gracias_ok':
       if (!state.data) return state;
-      return { ...state, data: conServidor(state.data, action.incidente), respaldo: null, enviando: null };
+      return { ...state, data: { ...conServidor(state.data, action.incidente), mis_gracias: true }, respaldo: null, enviando: null };
     case 'revertir':
       return { ...state, data: state.respaldo ?? state.data, respaldo: null, enviando: null, error: action.error };
     case 'editado':

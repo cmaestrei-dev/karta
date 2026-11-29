@@ -44,9 +44,10 @@ export function LugaresProvider({ children }: { children: ReactNode }) {
     async (datos: SavedPlaceInput) => {
       const lugar = await conSesionYPolitica(() => api.createPlace(datos));
       dispatch({ type: 'creado', lugar });
+      cargar(); // si la sesión se abrió justo ahora, la carga inicial pudo no traerlo
       return lugar;
     },
-    [conSesionYPolitica],
+    [conSesionYPolitica, cargar],
   );
 
   const actualizar = useCallback(

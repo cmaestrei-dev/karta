@@ -219,7 +219,7 @@ export function Rutas() {
                 {peticion.data.aviso}
               </CajaInfo>
             )}
-            <div className="opciones" role="radiogroup" aria-label="Opciones de ruta">
+            <div className="opciones" role="group" aria-label="Opciones de ruta">
               {peticion.data.opciones.map((o, i) => (
                 <TarjetaOpcion
                   key={`${o.resumen}-${i}`}
@@ -291,7 +291,7 @@ function TarjetaOpcion({
   const espera = opcion.tramos.reduce((s, t) => s + (t.espera_min || 0), 0);
   return (
     <div className={['opcion-ruta', elegida && 'opcion-ruta--elegida'].filter(Boolean).join(' ')}>
-      <button type="button" role="radio" aria-checked={elegida} className="opcion-ruta__principal" onClick={alElegir}>
+      <button type="button" aria-pressed={elegida} className="opcion-ruta__principal" onClick={alElegir}>
         <span className="opcion-ruta__minutos cifras">{minutos(opcion.tiempo_total_min)}</span>
         <span className="opcion-ruta__rutas">
           {rutas.length === 0 ? (
