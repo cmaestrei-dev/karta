@@ -1,77 +1,102 @@
 @startuml colecciones
 !include estilo.iuml
-title Karta · Modelo de documentos en MongoDB
+title Karta · Modelo de documentos en MongoDB Atlas (versión final)
 hide empty methods
 hide circle
+left to right direction
+skinparam nodesep 25
+skinparam ranksep 45
 
-class users <<colección>> {
-  _id: ObjectId
-  email: string  «índice único»
-  {field} password_hash: string  (Argon2id)
-  nombre: string
-  tipo_viajero: "Residente" | "Turista"
-  {field} reputacion: int  (100 al registrarse)
-  {field} terminos_aceptados_en: Date  (Ley 1581)
-  creado_en: Date
-  lugares_guardados: LugarGuardado[0..10]
+package "Datos de los viajeros" {
+  class users <<colección>> {
+    _id: ObjectId
+    {field} email: string «único si existe»
+    {field} password_hash: Argon2id
+    alias · nombre · tipo_viajero
+    reputacion: int
+    {field} autorizacion: versión de la política
+    impacto: {reportes, confirmaciones, gracias...}
+    lugares_guardados: LugarGuardado[0..10]
+    {field} visto_en: Date «TTL 180 días, solo invisibles»
+  }
+  class LugarGuardado <<subdocumento>> {
+    _id · nombre · icono
+    ubicacion: GeoJSON Point
+  }
+  class incidents <<colección>> {
+    _id: ObjectId
+    reportado_por → users._id
+    grupo · tipo · detalles{}
+    {field} ubicacion: Point «2dsphere»
+    lugar · votos_si · votos_no · gracias
+    por_confirmar · nivel_autor
+    {field} expira_en: Date «TTL»
+  }
+  class incident_votes <<colección>> {
+    incidente → incidents._id
+    usuario → users._id
+    sigue: bool
+    {field} «único (incidente, usuario)» · TTL
+  }
+  class incident_thanks <<colección>> {
+    incidente · usuario «único» · TTL
+  }
+  class rate_limits <<colección>> {
+    {field} _id: "accion:usuario|ip:clave"
+    contador
+    {field} expira_en «TTL»
+  }
 }
 
-class LugarGuardado <<subdocumento embebido>> {
-  _id: ObjectId
-  nombre: string
-  icono: "casa" | "trabajo" | "estudio" | "favorito"
-  ubicacion: { type: "Point", coordinates: [lon, lat] }
+package "Tiempo real y aportes (con TTL)" {
+  class live_trips <<colección>> {
+    ruta · posición · ocupación · en
+  }
+  class sightings <<colección>> {
+    ruta · posición · en
+  }
+  class trip_results <<colección>> {
+    franja · estimado_min · real_min
+  }
+  class stop_marks <<colección>> {
+    paradero · ubicación propuesta · votos
+  }
 }
 
-class incidents <<colección>> {
-  _id: ObjectId
-  reportado_por: ObjectId  → users._id
-  categoria: "Tráfico" | "Seguridad"
-  {field} intensidad: int  (1..5)
-  ubicacion: GeoJSON Point  «índice 2dsphere»
-  creado_en: Date
-  expira_en: Date  «índice TTL»
+package "Datos de referencia (GTFS de Transcaribe + OpenStreetMap)" {
+  class transit_routes <<colección>> {
+    _id: "T103"
+    tipo · desde · hasta
+    {field} geometria: LineString «2dsphere»
+  }
+  class stations <<colección>> {
+    _id: "bazurto"
+    {field} ubicacion «2dsphere» · rutas[]
+  }
+  class route_stops <<colección>> {
+    ruta · sentido · orden
+    {field} ubicacion «2dsphere»
+    precisión: oficial | estimada
+  }
+  class places <<colección>> {
+    nombre · tipo
+    {field} ubicacion «2dsphere» · tokens[] «índice»
+  }
+  class route_schedules <<colección>> {
+    ruta · salidas por hora (GTFS)
+  }
+  class reference_data <<colección>> {
+    _id: grupo · huella de los archivos
+  }
 }
 
-class places <<colección de referencia>> {
-  _id: "osm-w49551791"
-  nombre: string
-  tipo: "Barrio" | "Sitio turístico" | ...
-  ubicacion: GeoJSON Point  «índice 2dsphere»
-  {field} tokens: string[]  «índice» (búsqueda por prefijo)
-}
-
-class stations <<colección de referencia>> {
-  _id: "bazurto"
-  nombre: string
-  ubicacion: GeoJSON Point  «índice 2dsphere»
-  {field} rutas: string[]  ("T101", "X104", ...)
-}
-
-class transit_routes <<colección de referencia>> {
-  _id: "T103"
-  nombre: string
-  tipo: "troncal" | "pretroncal" | "alimentadora" | "complementaria"
-  desde: string
-  hasta: string
-  geometria: GeoJSON LineString  «índice 2dsphere»
-  cortes_en_osm: int
-  osm_id: int
-}
-
-users *-- "0..10" LugarGuardado : embebido\n(máximo garantizado con un\n$push condicional atómico)
-incidents --> users : reportado_por\n(referencia)
-stations ..> transit_routes : rutas[] contiene\ncódigos de ruta
-
-note bottom of incidents
-  El índice TTL borra cada incidente
-  cuando pasa expira_en:
-  Tráfico 3 h · Seguridad 12 h
-end note
-
-note bottom of transit_routes
-  Datos de referencia generados desde
-  OpenStreetMap (ODbL) con
-  scripts/importar_osm.py
-end note
+users *-- "0..10" LugarGuardado : embebido\n($push condicional atómico)
+incidents --> users : reportado_por
+incident_votes --> incidents
+incident_votes --> users
+incident_thanks --> incidents
+live_trips ..> transit_routes : ruta
+route_stops ..> transit_routes : ruta
+route_schedules ..> transit_routes : ruta
+stations ..> transit_routes : rutas[]
 @enduml

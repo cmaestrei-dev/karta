@@ -1,50 +1,65 @@
 @startuml secuencia-reportar-incidente
 !include estilo.iuml
-skinparam maxMessageSize 170
-title Caso de uso 2 · Reportar un incidente (con sesión JWT)
+skinparam maxMessageSize 190
+title Secuencia 2 · Reportar un incidente (versión final)
 autonumber "<b>0."
 
 actor "Viajero" as V
-box "App Flutter" #FBFAF6
-  participant "Hoja «Reportar»\nIncidentBloc" as UI
-  participant "IncidentRepository\nApiClient" as IR
+box "Cliente (web React · app Flutter)" #FBFAF6
+  participant "Hoja «Reportar»" as UI
+  participant "Sesión\n+ ApiClient" as AC
 end box
-box "API FastAPI" #FBFAF6
-  participant "incident_router\nget_current_user" as RT
-  participant "IncidentService" as IS
+box "AWS Lambda · API FastAPI" #FBFAF6
+  participant "auth_router\nincident_router" as RT
+  participant "por_viajero()\n(JWT + límite)" as LIM
+  participant "AuthService\nIncidentService" as IS
 end box
-database "MongoDB" as DB
+database "MongoDB Atlas" as DB
 
 V -> UI : toca «Reportar»
-UI -> RT : GET /places/reverse (nombre del lugar)
-RT --> UI : «Se reportará en Estación Bazurto»
-V -> UI : elige Tráfico o Seguridad, intensidad 1–5 y envía
-UI -> IR : SubmitIncidentEvent
-IR -> RT : POST /incidents con Authorization: Bearer <JWT>
-RT -> RT : verifica firma HS256 y expiración del token
-RT -> DB : users.find_one({_id: sub del token})
-alt token ausente, inválido, vencido o usuario borrado
-  RT --> IR : 401 Unauthorized
-  IR --> UI : SessionExpiredException: se pide iniciar sesión de nuevo
-else sesión válida
-  RT -> RT : Pydantic valida categoría, intensidad 1–5 y geocerca
-  RT -> IS : report(usuario del token, datos)
-  note right of IS
-    El autor sale del token, nunca
-    del cuerpo: nadie puede reportar
-    a nombre de otro.
-  end note
-  IS -> IS : expira_en = ahora + 3 h (Tráfico) o 12 h (Seguridad)
-  IS -> DB : incidents.insert_one({reportado_por, categoria, intensidad, ubicacion GeoJSON, creado_en, expira_en})
-  DB --> IS : _id
-  IS --> RT : Incidente
-  RT --> IR : 201 Created
-  IR --> UI : IncidentSuccess y recarga GET /incidents
-  UI --> V : «Reporte enviado»; la baldosa aparece en el mapa
+UI -> AC : ¿hay sesión vigente?
+alt sin token o token vencido
+  AC -> RT : POST /auth/anonymous
+  RT -> IS : crear cuenta invisible
+  IS -> DB : users.insert_one({alias, reputacion})
+  RT --> AC : 201 {access_token}
+  AC -> AC : guarda el token y su vencimiento
+end
+UI -> AC : tipos de reporte
+AC -> RT : GET /incidents/types
+RT --> AC : grupos, tipos y sus preguntas
+V -> UI : elige «Trancón», responde las preguntas y ubica el punto
+UI -> UI : valida campos obligatorios y que el punto esté en Cartagena
+UI -> AC : reportar(tipo, detalles, lat, lon)
+AC -> RT : POST /incidents  Authorization: Bearer <JWT>
+RT -> LIM : verifica firma HS256, vencimiento y usuario
+alt token inválido o usuario borrado
+  LIM --> AC : 401 Unauthorized
+  AC --> UI : «Tu sesión venció»; pide una nueva
+else demasiados reportes en la ventana
+  LIM -> DB : rate_limits.find_one_and_update (ventana fija + TTL)
+  LIM --> AC : 429 Too Many Requests + Retry-After
+  AC --> UI : «Espera N s para volver a reportar»
+else sesión válida y dentro del límite
+  RT -> RT : Pydantic: tipo, detalles cortos y geocerca
+  alt detalles que no cumplen el catálogo o fuera de Cartagena
+    RT --> AC : 422 detalle por campo
+    AC --> UI : marca el campo con el error
+  else válido
+    RT -> IS : report(usuario del token, datos)
+    note right of IS
+      El autor sale del token,
+      nunca del cuerpo.
+    end note
+    IS -> IS : valida detalles con el catálogo;\nvigencia según el tipo;\npor_confirmar si no tiene correo
+    IS -> DB : incidents.insert_one({tipo, detalles, ubicacion GeoJSON, expira_en})
+    DB --> IS : _id
+    IS --> RT : Incidente
+    RT --> AC : 201 Created
+    AC --> UI : agrega el reporte al estado del mapa
+    UI --> V : «Reporte enviado»: aparece en el mapa
+  end
 end
 ... cuando pasa expira_en ...
-note over DB
-  El índice TTL elimina
-  el incidente vencido
-end note
+note over DB : el índice TTL elimina el reporte vencido
 @enduml

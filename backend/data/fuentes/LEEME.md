@@ -6,4 +6,4 @@
 
 `scripts/importar_paraderos.py` lo convierte en `../paraderos.json`.
 
-El GTFS que Transcaribe entregó el 18 de noviembre de 2026 no se guarda aquí hasta que aclare bajo qué licencia se puede usar. Se importa con `scripts/importar_gtfs.py` (ver `docs/fuentes-de-paraderos.md`).
+Desde el 29 de noviembre de 2026, `../paraderos.json`, `../horarios.json` y las rutas de cada estación en `../transcaribe.json` salen del GTFS que Transcaribe entregó el 18 de noviembre de 2026 en respuesta a un derecho de petición, con `scripts/importar_gtfs.py` (ver `docs/fuentes-de-paraderos.md`). La licencia de reutilización sigue en trámite; el .zip original no se guarda aquí hasta que Transcaribe la aclare. El archivo de 2025 se queda como fuente de los nombres y del historial.

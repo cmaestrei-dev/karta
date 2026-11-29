@@ -1,0 +1,88 @@
+@startuml casos-de-uso
+!include estilo.iuml
+title Karta · Diagrama de casos de uso (versión final, iteración 3)
+left to right direction
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #1D3A8A
+  ArrowColor #1D3A8A
+}
+skinparam rectangle {
+  BorderColor #1D3A8A
+  BackgroundColor #FBFAF6
+  FontColor #1D3A8A
+  FontSize 15
+}
+
+actor "Viajero\n(cuenta invisible)" as Viajero
+actor "Viajero registrado" as Registrado
+actor "Operador de Karta" as Operador
+
+actor "Servicio de ubicación\n(GPS del teléfono\no del navegador)" as GPS <<sistema externo>>
+actor "Proveedor de mapas\n(OpenStreetMap)" as Mapas <<sistema externo>>
+actor "Transcaribe S.A.\n(GTFS oficial)" as Transcaribe <<sistema externo>>
+actor "Amazon EventBridge\n(tareas programadas)" as Reloj <<sistema externo>>
+
+Registrado -|> Viajero
+
+rectangle "Karta (app Flutter + web React + API REST)" {
+  usecase "Buscar lugar\n«¿A dónde vas?»" as UC1
+  usecase "Consultar rutas\nsugeridas" as UC2
+  usecase "Evaluar riesgo\ndel recorrido" as UC3
+  usecase "Ver reportes\nen el mapa" as UC4
+  usecase "Ver detalle\nde un reporte" as UC5
+  usecase "Reportar\nincidente" as UC6
+  usecase "Validar reporte\n«¿Sigue ahí?» · «Gracias»" as UC7
+  usecase "Editar o retirar\nmi reporte" as UC8
+  usecase "Gestionar lugares\nguardados" as UC9
+  usecase "Identificarse\ncon token JWT" as UC10
+  usecase "Obtener cuenta\ninvisible" as UC11
+  usecase "Registrarse o\niniciar sesión" as UC12
+  usecase "Compartir viaje en\ntiempo real (modo viaje)" as UC13
+  usecase "Ver cuándo llega\nel próximo bus" as UC14
+  usecase "Ubicar paraderos\n(Kartógrafo)" as UC15
+  usecase "Ver perfil, nivel\ne impacto" as UC16
+  usecase "Aceptar política\nde datos (Ley 1581)" as UC17
+  usecase "Borrar mi cuenta\ny mis datos" as UC18
+  usecase "Actualizar datos de\nreferencia (rutas,\nparaderos, horarios)" as UC19
+  usecase "Respaldar la\nbase de datos" as UC20
+}
+
+Viajero --> UC1
+Viajero --> UC2
+Viajero --> UC4
+Viajero --> UC6
+Viajero --> UC9
+Viajero --> UC13
+Viajero --> UC14
+Viajero --> UC15
+Viajero --> UC16
+Viajero --> UC17
+Viajero --> UC18
+Registrado --> UC12
+
+UC2 ..> UC1 : <<include>>
+UC2 ..> UC3 : <<include>>
+UC4 ..> UC5 : <<include>>
+UC7 ..> UC5 : <<extend>>
+UC8 ..> UC5 : <<extend>>\n(solo el autor)
+UC6 ..> UC10 : <<include>>
+UC7 ..> UC10 : <<include>>
+UC8 ..> UC10 : <<include>>
+UC9 ..> UC10 : <<include>>
+UC13 ..> UC10 : <<include>>
+UC15 ..> UC10 : <<include>>
+UC11 ..> UC10 : <<extend>>\n(sin sesión)
+UC12 ..> UC10 : <<extend>>
+
+UC2 -- GPS
+UC6 -- GPS
+UC13 -- GPS
+UC4 -- Mapas
+Operador --> UC19
+UC19 -- Transcaribe
+Reloj --> UC20
+
+@enduml

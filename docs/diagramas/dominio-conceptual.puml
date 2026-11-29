@@ -1,0 +1,139 @@
+@startuml dominio-conceptual
+!include estilo.iuml
+title Karta · Modelo conceptual del dominio (versión final)
+hide empty methods
+hide circle
+skinparam nodesep 40
+skinparam ranksep 55
+
+package "Comunidad" {
+  class Viajero {
+    alias
+    reputación
+    nivel
+    tipo de viajero
+  }
+  class LugarGuardado as "Lugar guardado" {
+    nombre
+    ícono
+    ubicación
+  }
+  class Reporte {
+    detalles
+    ubicación
+    lugar
+    creado en
+    expira en
+    por confirmar
+  }
+  class Validacion as "Validación" {
+    ¿sigue ahí?: sí | no
+    fecha
+  }
+  class Gracias {
+    fecha
+  }
+  class TipoReporte as "Tipo de reporte" {
+    nombre
+    peso en el riesgo
+    vigencia
+  }
+  class GrupoReporte as "Grupo de reporte" {
+    Servicio | Vía | Seguridad
+  }
+  class Pregunta as "Pregunta del tipo" {
+    pregunta
+    obligatoria
+    opciones
+  }
+  class Politica as "Versión de la política\nde datos" {
+    versión
+    vigente desde
+  }
+}
+
+package "Transporte (Transcaribe)" {
+  class Ruta {
+    código
+    tipo: troncal | pretroncal |
+    alimentadora | complementaria
+    desde · hasta
+  }
+  class Paradero {
+    nombre
+    ubicación
+    precisión: oficial | estimada
+  }
+  class Estacion as "Estación" {
+    nombre
+  }
+  class Modulo as "Módulo (vagón)" {
+    vagón: A | B
+    sentido: 1 | 2
+  }
+  class ParadaDeRuta as "Parada de la ruta" {
+    sentido
+    orden
+  }
+  class Horario {
+    salidas por hora
+    días de servicio
+  }
+  class ViajeCompartido as "Viaje compartido\n(tiempo real)" {
+    posición
+    actualizado en
+  }
+}
+
+package "Planificación del viaje" {
+  class Lugar {
+    nombre
+    tipo
+    ubicación
+  }
+  class Itinerario as "Itinerario sugerido" {
+    salida
+    duración total
+    transbordos
+  }
+  class Tramo {
+    modo: caminata | bus
+    trazado
+    duración · espera
+  }
+  class Riesgo as "Evaluación de riesgo" {
+    puntaje
+    nivel: bajo | medio | alto | crítico
+  }
+  class AvisoDeViaje as "Aviso del viaje" {
+    «prepárate para bajarte»
+    «toca el timbre»
+  }
+}
+
+Viajero "1" *-- "0..10" LugarGuardado : guarda >
+Viajero "1" -- "0..*" Reporte : reporta >
+(Viajero, Reporte) .. Validacion
+(Viajero, Reporte) .. Gracias
+Viajero "0..*" -- "0..1" Politica : aceptó >
+Reporte "0..*" --> "1" TipoReporte : es de >
+TipoReporte "0..*" --> "1" GrupoReporte : pertenece a >
+TipoReporte "1" *-- "0..*" Pregunta
+Viajero "1" -- "0..*" ViajeCompartido : comparte >
+
+Ruta "1" *-- "1..*" ParadaDeRuta
+ParadaDeRuta "0..*" --> "1" Paradero : en >
+Estacion "1" *-- "1..4" Modulo
+Paradero <|-- Estacion
+Ruta "1" -- "0..1" Horario : opera según >
+ViajeCompartido "0..*" --> "1" Ruta : en >
+
+Itinerario "1" *-- "1..*" Tramo
+Itinerario "0..*" --> "1" Lugar : origen >
+Itinerario "0..*" --> "1" Lugar : destino >
+Tramo "0..*" --> "0..1" Ruta : en bus usa >
+Tramo "0..*" --> "0..2" Paradero : sube y baja en >
+Itinerario "1" -- "1" Riesgo : tiene >
+Riesgo "0..*" ..> "0..*" Reporte : se calcula con >
+Itinerario "1" -- "0..*" AvisoDeViaje : genera >
+@enduml

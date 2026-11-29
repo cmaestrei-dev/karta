@@ -1,0 +1,72 @@
+@startuml secuencia-editar-retirar-reporte
+!include estilo.iuml
+skinparam maxMessageSize 190
+title Secuencia 3 · Validar, editar o retirar un reporte (versión final)
+autonumber "<b>0."
+
+actor "Viajero" as V
+box "Cliente (web React · app Flutter)" #FBFAF6
+  participant "Detalle del reporte" as UI
+  participant "Sesión\n+ ApiClient" as AC
+end box
+box "AWS Lambda · API FastAPI" #FBFAF6
+  participant "incident_router" as RT
+  participant "IncidentService" as IS
+end box
+database "MongoDB Atlas" as DB
+
+V -> UI : toca un reporte del mapa
+UI -> AC : detalle(id)
+AC -> RT : GET /incidents/{id}  (Bearer)
+RT -> IS : detalle(id, usuario)
+IS -> DB : incidents.find_one({_id, expira_en > ahora})
+alt no existe o ya venció
+  RT --> AC : 404 Not Found
+  AC --> UI : «Este reporte ya no está»; lo quita del mapa
+else vigente
+  RT --> AC : 200 {..., es_mio, mi_voto}
+  alt no es mío
+    V -> UI : «¿Sigue ahí?» → Sí / No
+    UI -> UI : actualiza el contador al instante (optimista)
+    UI -> AC : votar(id, sigue)
+    AC -> RT : POST /incidents/{id}/votes {sigue}
+    RT -> IS : vote(usuario, id, sigue)
+    IS -> DB : incident_votes.insert_one (índice único incidente + usuario)
+    alt ya lo había validado
+      RT --> AC : 409 Conflict «Ya validaste este reporte»
+      AC --> UI : revierte el contador y explica
+    else voto nuevo
+      IS -> DB : renueva la vigencia o lo retira si suman los «ya no está»
+      RT --> AC : 200 {incidente, retirado}
+    end
+  else es mío
+    alt editar
+      V -> UI : corrige la ruta («era el T102»)
+      UI -> AC : editar(id, detalles)
+      AC -> RT : PATCH /incidents/{id} {detalles}
+      RT -> IS : edit(usuario, id, detalles)
+      IS -> IS : _propio(): ¿reportado_por == usuario del token?
+      alt otro autor
+        IS --> RT : NoEsElAutor
+        RT --> AC : 403 Forbidden
+      else detalles fuera del catálogo
+        RT --> AC : 422 detalle por campo
+      else válido
+        IS -> DB : incidents.update_one({$set: {detalles}})
+        RT --> AC : 200 reporte actualizado
+        AC --> UI : refresca el detalle y el mapa
+      end
+    else retirar
+      V -> UI : «Retirar» y confirma
+      UI -> AC : retirar(id)
+      AC -> RT : DELETE /incidents/{id}
+      RT -> IS : withdraw(usuario, id)
+      IS -> IS : _propio(): valida que sea el autor
+      IS -> DB : incidents.update_one({$set: {expira_en: ahora}})
+      note right of DB : deja de verse y el índice TTL\nlo borra; no resta reputación
+      RT --> AC : 204 No Content
+      AC --> UI : lo quita del mapa
+    end
+  end
+end
+@enduml

@@ -1,0 +1,51 @@
+@startuml arquitectura-aws
+!include estilo.iuml
+!include <awslib14/AWSCommon>
+!include <awslib14/AWSSimplified>
+!include <awslib14/Compute/Lambda>
+!include <awslib14/ApplicationIntegration/EventBridge>
+!include <awslib14/Storage/SimpleStorageService>
+!include <awslib14/ManagementGovernance/CloudWatch>
+!include <awslib14/ApplicationIntegration/SimpleNotificationService>
+!include <awslib14/SecurityIdentityCompliance/IdentityandAccessManagement>
+!include <awslib14/CloudFinancialManagement/Budgets>
+!include <awslib14/Groups/AWSCloud>
+!include <awslib14/Groups/Region>
+
+title Karta · Arquitectura cloud definitiva en AWS (us-east-1)
+left to right direction
+skinparam nodesep 30
+skinparam ranksep 60
+
+actor "Viajero\n(navegador)" as Web
+actor "Viajero\n(app Android Flutter)" as App
+node "GitHub\n(repositorio + Actions:\nsonda de salud)" as GitHub
+cloud "Teselas del mapa\n(OpenStreetMap / OpenFreeMap)" as Teselas
+
+AWSCloudGroup(aws, "Cuenta AWS de Karta") {
+  RegionGroup(region, "us-east-1 (Norte de Virginia)") {
+    Lambda(api, "karta-api · alias «live»", "Python 3.12 · FastAPI + Mangum · 1769 MB · 60 s", "Function URL HTTPS pública: sirve la web en React (/) y la API REST (/api/v1)")
+    EventBridge(reloj, "EventBridge Scheduler", "cron", "calienta la API cada 5 min · respaldo diario 3:00 a. m.")
+    SimpleStorageService(s3, "karta-respaldos", "S3 privado · AES-256", "exportación diaria · vence a los 7 días")
+    CloudWatch(cw, "CloudWatch", "logs 7 días · 5 alarmas", "errores, latencia, throttling")
+    SimpleNotificationService(sns, "SNS", "correo", "avisos de alarmas y presupuesto")
+    Budgets(budget, "AWS Budgets", "USD 5 / mes", "alerta temprana de costos")
+    IdentityandAccessManagement(iam, "IAM", "política karta-despliegue", "mínimo privilegio para desplegar")
+  }
+}
+
+database "MongoDB Atlas M0\n(sobre AWS us-east-1)\nTLS · usuario readWrite" as Atlas
+
+Web --> api : HTTPS (SPA React + REST)
+App --> api : HTTPS (REST + JWT)
+Web ..> Teselas : teselas del mapa
+App ..> Teselas : teselas del mapa
+api --> Atlas : pymongo · TLS
+reloj --> api : invoca
+api --> s3 : respaldo (JSON)
+api --> cw : logs y métricas
+cw --> sns : alarma
+budget --> sns : alerta
+iam ..> api : permisos del rol
+GitHub --> api : GET /api/v1/health\n(cada 10 min)
+@enduml

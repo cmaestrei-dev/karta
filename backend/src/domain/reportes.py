@@ -164,6 +164,11 @@ class VotoPropio(Exception):
     pass
 
 
+class NoEsElAutor(Exception):
+    """Solo quien hizo el reporte puede corregirlo o retirarlo."""
+    pass
+
+
 class VotoRepetido(Exception):
     pass
 

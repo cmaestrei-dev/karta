@@ -116,8 +116,10 @@ void _acercaDeKarta(BuildContext context) => showAboutDialog(
         SizedBox(height: 12),
         SelectableText('Código fuente: github.com/cmaestrei-dev/karta'),
         SizedBox(height: 12),
-        Text('Datos de rutas, estaciones, lugares y mapa © colaboradores de OpenStreetMap (ODbL); horarios del '
-            'Portal de Datos Abiertos de Cartagena (Transcaribe S.A., CC BY 4.0).'),
+        Text('Datos de rutas, estaciones, lugares y mapa © colaboradores de OpenStreetMap (ODbL). Paraderos y '
+            'horarios: Transcaribe S.A., GTFS oficial entregado el 18 de noviembre de 2026 en respuesta a un derecho '
+            'de petición; licencia de reutilización en trámite. Horarios de fin de semana: Portal de Datos Abiertos '
+            'de Cartagena (Transcaribe S.A., CC BY 4.0).'),
       ],
     );
 

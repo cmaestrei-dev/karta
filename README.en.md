@@ -88,9 +88,9 @@ What's worth a look in the code:
 
 ## Status
 
-Working prototype in testing. The API already runs on AWS. The app isn't on the Play Store yet: before opening it to the public, Karta is waiting for the official stop and schedule data. It requested them from Transcaribe and the Cartagena mayor's office through formal freedom-of-information petitions.
+Working prototype in testing. The API already runs on AWS. The app isn't on the Play Store yet. Karta requested the official stop and schedule data from Transcaribe and the Cartagena mayor's office through formal freedom-of-information petitions. Transcaribe delivered its official GTFS feed on 18 November 2026 and Karta already uses it; the reuse license is still being processed.
 
-Today the data comes from OpenStreetMap (24 routes, 17 stations and 453 places), the published official schedules, and riders themselves.
+Today the data comes from OpenStreetMap (24 routes, 17 stations and 453 places), Transcaribe's official GTFS (1,012 located stops and every route's timetable), and riders themselves.
 
 ## Run it locally
 
@@ -129,4 +129,4 @@ It is built with AI assistance (Claude Code): the author defines the product, th
 - The app (`frontend/`) is under **Apache 2.0**.
 - The documentation is under **CC BY 4.0**.
 
-Data from OpenStreetMap (ODbL) and Cartagena Open Data (CC BY 4.0) keep their own licenses. Details are in [LICENSE.md](LICENSE.md). To contribute, read [CONTRIBUTING.md](CONTRIBUTING.md).
+Data from OpenStreetMap (ODbL) and Cartagena Open Data (CC BY 4.0) keep their own licenses. Stops and timetables: Transcaribe S.A., official GTFS delivered on 18 November 2026 in response to a freedom-of-information petition («Transcaribe S.A., GTFS oficial entregado el 18 de noviembre de 2026 en respuesta a un derecho de petición; licencia de reutilización en trámite»); the reuse license is still being processed. Details are in [LICENSE.md](LICENSE.md). To contribute, read [CONTRIBUTING.md](CONTRIBUTING.md).

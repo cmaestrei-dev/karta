@@ -2,13 +2,13 @@ from contextlib import asynccontextmanager
 
 from fastapi import Depends, FastAPI, HTTPException, status
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import RedirectResponse
 from pymongo.database import Database
 from pymongo.errors import PyMongoError
 
 from src.infrastructure import config
 from src.infrastructure.database import ensure_indexes, get_database
 from src.infrastructure.dependencies import get_db
+from src.infrastructure import web_estatico
 from src.infrastructure.limite_en_memoria import LimitarPorIp
 from src.infrastructure.reference_data import cargar_datos_de_referencia
 from src.infrastructure.routers import (
@@ -64,10 +64,6 @@ app.include_router(realtime_router.router)
 app.include_router(mapping_router.router)
 app.include_router(legal_router.router)
 
-@app.get("/", include_in_schema=False)
-async def root():
-    return RedirectResponse(url="/api/v1/docs")
-
 @app.get("/api/v1/health", tags=["Sistema"], summary="Estado del servicio y de la base de datos")
 def health_check(db: Database = Depends(get_db)):
     try:
@@ -80,3 +76,8 @@ def health_check(db: Database = Depends(get_db)):
         "version": app.version,
         "database": "up",
     }
+
+
+# El cliente web (React) en «/», si está compilado en config.WEB_DIR; si no, «/» lleva a Swagger. Va de último:
+# las rutas de la API tienen prioridad.
+web_estatico.instalar(app)

@@ -1,98 +1,110 @@
 @startuml clases-backend
 !include estilo.iuml
-title Karta · Backend por capas (arquitectura hexagonal: puertos y adaptadores)
+title Karta · Diseño del backend por capas (arquitectura hexagonal), versión final
 left to right direction
 hide empty members
-skinparam nodesep 18
-skinparam ranksep 70
+hide circle
+skinparam nodesep 16
+skinparam ranksep 60
 
-package "infrastructure\n(entrada)" as entrada {
-  class "Routers FastAPI" as Api <<REST /api/v1>> {
-    auth_router
-    user_router
-    incident_router
-    route_router
-    place_router
-    stop_router
+package "infrastructure · entrada" as entrada {
+  class "Routers FastAPI\n/api/v1" as Api <<adaptador REST>> {
+    auth · users · incidents
+    routes · places · stops
+    realtime · mapping · legal
     --
-    get_current_user() «JWT»
-    esquemas Pydantic
+    esquemas Pydantic (entrada/salida)
+    get_current_user() «JWT HS256»
+    por_ip() · por_viajero() «429»
   }
+  class LimitarPorIp <<middleware>> {
+    límite global por IP
+  }
+  class "Web estática\n(React, /)" as Web <<StaticFiles>>
+  class "lambda_handler\n(Mangum)" as Lambda <<adaptador AWS>>
 }
 
-package "application\n(casos de uso)" as application {
+package "application · casos de uso" as application {
   class AuthService {
-    + register(...)
+    + invisible(secreto)
+    + register(email, password, ...)
     + login(email, password)
+    + autorizar(usuario, versión)
+    + borrar_cuenta(usuario)
   }
   class IncidentService {
-    + report(usuario, datos)
-    + list_active()
+    + catalogo()
+    + report(usuario, tipo, detalles, lat, lon)
+    + edit(usuario, id, detalles)
+    + withdraw(usuario, id)
+    + list_active(caja)
+    + detail(id, usuario)
+    + vote(usuario, id, sigue)
+    + thank(usuario, id)
     + evaluate_route_risk(ruta)
   }
   class PlaceService {
-    + search(consulta)
-    + reverse(lat, lon)
+    + search(consulta) · reverse(lat, lon)
     + list/add/update/delete_saved()
   }
   class TripService {
-    + suggest(origen, destino)
-    + nearby_stations(lat, lon)
+    + suggest(origen, destino, criterio, salida)
+    + route_page(código) · routes()
+    + nearby_stations() · nearby_routes()
+  }
+  class RealtimeService {
+    + start_trip() · share_position() · end_trip()
+    + report_sighting() · arrival()
+    + report_trip_result()
+  }
+  class MappingService {
+    + route_stops(ruta)
+    + mark() · vote() · ride() · boarding()
   }
 }
 
-package "domain\n(reglas y puertos)" as domain {
+package "domain · reglas y puertos" as domain {
   class "Reglas de negocio" as Reglas <<módulos puros>> {
-    trip_planning: planificar(), caminata_entre()
+    trip_planning: planificar()
+    horarios: opera()
     route_risk: evaluar_riesgo()
-    geo: en_cobertura(), corredor_de_ruta()
-    texto: normalizar(), tokens()
+    reportes: catálogo, validar_detalles()
+    geo: validar_cobertura()
+    reconocimiento: niveles, insignias
   }
   interface "Puertos" as Puertos <<Protocols>> {
-    UserRepository
-    IncidentRepository
-    PlaceRepository
-    SavedPlaceRepository
-    TransitRepository
-    PasswordHasher
-    TokenIssuer
-  }
-  class "Entidades" as Entidades <<ver modelo de dominio>> {
-    Usuario, LugarGuardado, Incidente,
-    Lugar, Estacion, RutaTransporte,
-    OpcionViaje, Tramo, ResultadoRiesgo
+    UserRepository · IncidentRepository
+    PlaceRepository · SavedPlaceRepository
+    TransitRepository · RealtimeRepository
+    StopMappingRepository · RateLimiter
+    PasswordHasher · TokenIssuer · Contadores
   }
 }
 
-package "infrastructure\n(salida)" as salida {
-  class "Adaptadores" as Adaptadores <<implementan los puertos>> {
-    MongoUserRepository
-    MongoIncidentRepository
-    MongoPlaceRepository
-    MongoSavedPlaceRepository
-    MongoTransitRepository
-    Argon2PasswordHasher (pwdlib)
-    JwtTokenIssuer (PyJWT, HS256)
-  }
+package "infrastructure · salida" as salida {
+  class "Mongo*Repository" as Repos <<adaptadores PyMongo>>
+  class Argon2Hasher <<adaptador>>
+  class JwtTokens <<adaptador>>
+  class "MongoDB Atlas" as Mongo <<base de datos>>
 }
 
-Api ..> AuthService
-Api ..> IncidentService
-Api ..> PlaceService
-Api ..> TripService
+Lambda --> Api
+Api --> AuthService
+Api --> IncidentService
+Api --> PlaceService
+Api --> TripService
+Api --> RealtimeService
+Api --> MappingService
 AuthService ..> Puertos
 IncidentService ..> Puertos
-PlaceService ..> Puertos
-TripService ..> Puertos
 IncidentService ..> Reglas
 TripService ..> Reglas
-Puertos ..> Entidades
-Adaptadores .up.|> Puertos
-
-note bottom of domain
-  El dominio no importa FastAPI ni PyMongo:
-  los casos de uso dependen de puertos y la
-  infraestructura los implementa. Las reglas
-  se prueban sin base de datos.
-end note
+TripService ..> Puertos
+PlaceService ..> Puertos
+RealtimeService ..> Puertos
+MappingService ..> Puertos
+Repos ..|> Puertos
+Argon2Hasher ..|> Puertos
+JwtTokens ..|> Puertos
+Repos --> Mongo
 @enduml

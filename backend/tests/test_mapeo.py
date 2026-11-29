@@ -28,10 +28,10 @@ def _ruta_sin_ubicar(api, codigo="A107"):
     return next(p for s in sentidos for p in s["paraderos"] if p["estado"] == "sin_ubicar")
 
 
-def test_marcar_confirmar_y_quedar_en_el_mapa(api, registrar):
+def test_marcar_confirmar_y_quedar_en_el_mapa(api, registrar, paraderos_sin_ubicar):
     from src.infrastructure.database import get_database
     respuesta = api.get("/api/v1/routes/A107/stops").json()
-    assert respuesta["total"] == 43 and 0 < respuesta["ubicados"] < respuesta["total"]
+    assert respuesta["total"] == 44 and 0 < respuesta["ubicados"] < respuesta["total"]
     assert {s["sentido"] for s in respuesta["sentidos"]} == {"ida", "vuelta"}
 
     paradero = _ruta_sin_ubicar(api)
@@ -73,7 +73,7 @@ def test_marcar_confirmar_y_quedar_en_el_mapa(api, registrar):
                 if p["id"] == paradero["id"])["estado"] == "comunidad"
 
 
-def test_con_dos_no_esta_aqui_la_marca_se_descarta_y_se_puede_marcar_otra_vez(api, registrar):
+def test_con_dos_no_esta_aqui_la_marca_se_descarta_y_se_puede_marcar_otra_vez(api, registrar, paraderos_sin_ubicar):
     paradero = _ruta_sin_ubicar(api, "A108")
     punto = {"latitud": 10.3925, "longitud": -75.4850}
     auth = lambda t: {"Authorization": f"Bearer {t}"}
@@ -101,7 +101,7 @@ def test_las_subidas_son_anonimas_y_dan_pistas(api, registrar):
     assert all(set(d) <= {"_id", "ruta", "ubicacion", "en", "expira_en"} for d in get_database().boardings.find())
 
 
-def test_viaje_de_mapeo_marca_confirma_y_contradice(api, registrar):
+def test_viaje_de_mapeo_marca_confirma_y_contradice(api, registrar, paraderos_sin_ubicar):
     from shapely.geometry import LineString, Point
     from src.domain.geo import a_grados, a_metros
 

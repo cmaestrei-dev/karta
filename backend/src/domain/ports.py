@@ -94,6 +94,10 @@ class IncidentRepository(Protocol):
         """Lo da por vencido ya: deja de verse y el índice TTL lo elimina."""
         ...
 
+    def update_details(self, incidente_id: str, detalles: dict[str, str]) -> Incidente:
+        """Reemplaza los detalles (ya validados con el catálogo) y devuelve el reporte actualizado."""
+        ...
+
     def reward_voters(self, incidente_id: str, sigue: bool, excepto: str | None = None) -> list[str]:
         """Quienes votaron [sigue] y aún no recibieron su punto (salvo [excepto]); quedan marcados como premiados."""
         ...

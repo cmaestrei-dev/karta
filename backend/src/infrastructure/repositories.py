@@ -263,6 +263,11 @@ class MongoIncidentRepository:
     def retire(self, incidente_id: str, ahora: datetime) -> None:
         self._incidents.update_one({"_id": ObjectId(incidente_id)}, {"$set": {"expira_en": ahora}})
 
+    def update_details(self, incidente_id: str, detalles: dict[str, str]) -> Incidente:
+        doc = self._incidents.find_one_and_update({"_id": ObjectId(incidente_id)}, {"$set": {"detalles": detalles}},
+                                                  return_document=ReturnDocument.AFTER)
+        return _to_incidente(doc)
+
     def vote_of(self, incidente_id: str, usuario_id: str) -> bool | None:
         if not (ObjectId.is_valid(incidente_id) and ObjectId.is_valid(usuario_id)):
             return None

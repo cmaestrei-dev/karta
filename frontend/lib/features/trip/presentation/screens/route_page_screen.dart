@@ -72,7 +72,9 @@ class _RoutePageScreenState extends State<RoutePageScreen> {
                   ParaderosDeLaRuta(ruta: pagina.codigo, tipoRuta: pagina.tipo, recorrido: pagina.puntos),
                   const SizedBox(height: 24),
                   Text(
-                    'Recorrido y estaciones: © colaboradores de OpenStreetMap (ODbL). Horarios: «Rutas_Transcaribe '
+                    'Recorrido y estaciones: © colaboradores de OpenStreetMap (ODbL). Paraderos y horarios: '
+                    'Transcaribe S.A., GTFS oficial entregado el 18 de noviembre de 2026 en respuesta a un derecho '
+                    'de petición; licencia de reutilización en trámite. Horarios de fin de semana: «Rutas_Transcaribe '
                     '2025», Portal de Datos Abiertos de Cartagena (CC-BY 4.0).',
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(color: b.textoSuave),
                   ),
