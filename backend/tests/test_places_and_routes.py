@@ -212,12 +212,20 @@ def test_reportes_fuera_de_cartagena_se_rechazan(api, registrar):
     assert respuesta.status_code == 422
 
 
-def test_los_paraderos_fuera_de_la_troncal_se_nombran_por_el_cruce(api):
+def test_fuera_de_la_troncal_se_sube_en_paraderos_oficiales_con_su_nombre_y_su_cruce(api):
+    import json
+    from pathlib import Path
+    oficiales = {p["nombre"] for p in json.loads((Path(__file__).parents[1] / "data/paraderos.json").read_text())[
+        "paraderos"] if p["precision"] == "oficial"}
     cuerpo = api.post("/api/v1/routes/suggest", json={
         "origen": MANDELA, "destino": BOCAGRANDE, "salida": MARTES_10_AM}).json()
     paradas = [t[clave] for o in cuerpo["opciones"] for t in o["tramos"] if t["modo"] == "bus"
                for clave in ("desde", "hasta")]
-    assert any(p.startswith("Paradero ") and " con " in p for p in paradas), paradas
+    fuera = [p for p in paradas if p.startswith("Paradero ")]
+    assert fuera, paradas
+    # «Paradero Coca Cola (Av. Pedro de Heredia con Calle 50)»: el nombre de Transcaribe y, para ubicarlo, el cruce.
+    assert all(p.removeprefix("Paradero ").split(" (")[0] in oficiales for p in fuera), fuera
+    assert any(" (" in p and " con " in p for p in fuera), fuera
 
 
 def test_pagina_de_una_ruta_con_sus_estaciones_en_orden_y_su_horario(api):

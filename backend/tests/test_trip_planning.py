@@ -81,6 +81,48 @@ def test_la_pretroncal_para_en_la_calle_cuando_sale_del_carril_de_la_troncal():
     assert not muestrear(sobre, estaciones, carril).abordable.all()
 
 
+# Paraderos oficiales de la A999 sobre la recta (como los del GTFS de Transcaribe, a pocos metros de la vía).
+PARADEROS = [(-75.540, 10.40), (-75.520, 10.40), (-75.510, 10.40)]
+
+
+def test_con_paraderos_oficiales_solo_se_sube_y_se_baja_en_ellos():
+    # El origen queda a la altura de -75.545 y el destino de -75.505: el bus no para ahí, sino en sus paraderos.
+    opcion = mejor_opcion_en_ruta(_ruta("alimentadora", "A999"), [], _al_norte(-75.545, 200), _al_norte(-75.505, 200),
+                                  PARADEROS)
+
+    bus = opcion.tramos[1]
+    assert bus.coordenadas[0][0] == pytest.approx(-75.540, abs=0.0003)   # el paradero más cercano al origen
+    assert bus.coordenadas[-1][0] == pytest.approx(-75.510, abs=0.0003)  # y el más cercano al destino
+
+
+def test_los_paraderos_tambien_valen_en_el_sentido_contrario():
+    opcion = mejor_opcion_en_ruta(_ruta("alimentadora", "A999"), [], _al_norte(-75.505, 200), _al_norte(-75.545, 200),
+                                  PARADEROS)
+
+    bus = opcion.tramos[1]
+    assert bus.coordenadas[0][0] == pytest.approx(-75.510, abs=0.0003)
+    assert bus.coordenadas[-1][0] == pytest.approx(-75.540, abs=0.0003)
+
+
+def test_si_ningun_paradero_queda_sobre_la_ruta_se_sube_donde_pase_el_bus():
+    # Paraderos de otra calle (a 500 m): no son de este recorrido, así que no lo restringen.
+    lejos = [_al_norte(-75.530, 500)]
+    opcion = mejor_opcion_en_ruta(_ruta("alimentadora", "A999"), [], _al_norte(-75.545, 200), _al_norte(-75.505, 200),
+                                  lejos)
+
+    assert opcion.tramos[1].coordenadas[0][0] == pytest.approx(-75.545, abs=0.001)
+
+
+def test_las_estaciones_siguen_siendo_paradas_aunque_haya_paraderos():
+    from src.domain.trip_planning import muestrear
+    estaciones = [Estacion(id="e", nombre="Estación E", latitud=10.40, longitud=-75.530, rutas=["A999"])]
+    m = muestrear(_ruta("alimentadora", "A999"), estaciones, paraderos=PARADEROS)
+
+    en_la_estacion = m.estacion == "e"
+    assert m.abordable[en_la_estacion].all()
+    assert m.abordable.sum() < len(m.abordable) / 4   # el resto de la recta ya no
+
+
 def test_troncal_sin_estaciones_no_sirve():
     assert mejor_opcion_en_ruta(_ruta("troncal", "T999"), [], _al_norte(-75.545, 100), _al_norte(-75.505, 100)) is None
 

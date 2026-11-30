@@ -33,6 +33,9 @@ RADIO_DE_ESTACION_M = 60            # en el corredor de la troncal solo se sube 
 ANCHO_CORREDOR_TRONCAL_M = 700      # más lejos de toda estación, la troncal va en vía mixta con paraderos
 EN_EL_CARRIL_M = 25                 # a menos de esto del recorrido de la troncal, una pretroncal va por su carril
 MAX_CORTES_CONFIABLES = 2           # rutas con más huecos en OSM no se usan para planificar
+# Los paraderos oficiales (GTFS de Transcaribe) quedan sobre el recorrido de OSM: mediana de 2 m, todos a menos de 60 m.
+RADIO_PARADERO_EN_RUTA_M = 60       # el punto del recorrido más cercano a un paradero, si está a menos de esto
+MISMA_CALLE_M = 25                  # y también los de la otra pasada por la misma calle (las rutas de ida y vuelta)
 TRANSBORDO_MAXIMO_M = 300           # lo máximo que se camina entre una ruta y la otra
 PENALIZACION_TRANSBORDO_MIN = 4     # cambiar de bus cuesta más que los minutos que dura
 PENALIZACION_TRANSBORDO_INTEGRADO_MIN = 2  # en la misma estación o en una integración oficial: menos incómodo
@@ -242,7 +245,13 @@ def carril_de_la_troncal(rutas: list[RutaTransporte]):
     return shapely.union_all(lineas) if lineas else None
 
 
-def muestrear(ruta: RutaTransporte, estaciones: list[Estacion], carril=None) -> RutaMuestreada | None:
+def muestrear(ruta: RutaTransporte, estaciones: list[Estacion], carril=None,
+              paraderos: list[tuple[float, float]] | None = None) -> RutaMuestreada | None:
+    """
+    La ruta cada 25 m, con dónde se puede subir o bajar. Con [paraderos] (lon, lat de los paraderos oficiales de la
+    ruta fuera de las estaciones), fuera de las estaciones solo se sube y se baja en ellos, como en la calle: el bus
+    no para en cualquier esquina. Sin paraderos (una ruta que no los tiene publicados), se sube donde pase el bus.
+    """
     linea = a_metros(LineString(ruta.coordenadas))
     posiciones = np.append(np.arange(0, linea.length, PASO_DE_MUESTREO_M), linea.length)
     puntos = shapely.get_coordinates(shapely.line_interpolate_point(linea, posiciones))
@@ -266,6 +275,10 @@ def muestrear(ruta: RutaTransporte, estaciones: list[Estacion], carril=None) -> 
             abordable |= ~en_el_carril
     velocidad = VELOCIDAD_BUS_KMH[ruta.tipo] * 1000 / 60
     estacion = _estacion_propia(puntos, ruta, estaciones)
+    if paraderos:
+        en_paradero = _en_paraderos(puntos, paraderos)
+        if en_paradero.any():
+            abordable &= en_paradero | (estacion != "")
     por_metro = np.full(len(posiciones), 1 / velocidad)
     if ruta.tipo == "troncal":
         por_metro[fuera_del_corredor] = 60 / (VELOCIDAD_TRONCAL_EN_VIA_MIXTA_KMH * 1000)
@@ -278,6 +291,20 @@ def muestrear(ruta: RutaTransporte, estaciones: list[Estacion], carril=None) -> 
         entra = (estacion != "") & (np.concatenate(([""], estacion[:-1])) != estacion)
         minutos = minutos + PARADA_EN_ESTACION_MIN * np.cumsum(entra)
     return RutaMuestreada(ruta, linea, posiciones, puntos, abordable, velocidad, estacion, minutos)
+
+
+def _en_paraderos(puntos: np.ndarray, paraderos: list[tuple[float, float]]) -> np.ndarray:
+    """
+    Los puntos de la ruta (en metros) donde hay un paradero: el más cercano a cada uno, si está a menos de 60 m, y
+    los que quedan a menos de 25 m, que son los de la otra pasada cuando la ruta va y vuelve por la misma calle.
+    """
+    en_metros = shapely.get_coordinates(a_metros(shapely.points(paraderos)))
+    distancias = np.hypot(puntos[None, :, 0] - en_metros[:, None, 0], puntos[None, :, 1] - en_metros[:, None, 1])
+    cercano = distancias.argmin(axis=1)
+    dentro = distancias[np.arange(len(en_metros)), cercano] <= RADIO_PARADERO_EN_RUTA_M
+    marca = (distancias <= MISMA_CALLE_M).any(axis=0)
+    marca[cercano[dentro]] = True
+    return marca
 
 
 def _estacion_propia(puntos: np.ndarray, ruta: RutaTransporte, estaciones: list[Estacion]) -> np.ndarray:
@@ -387,12 +414,13 @@ class PasoCercano:
 
 
 def donde_pasa_cerca(ruta: RutaTransporte, estaciones: list[Estacion], punto: tuple[float, float],
-                     radio_m: float) -> PasoCercano | None:
+                     radio_m: float, paraderos: list[tuple[float, float]] | None = None) -> PasoCercano | None:
     """
-    El punto más cercano de la vía donde se puede tomar la ruta, si está a menos de [radio_m]. No cuenta las
-    estaciones (ya salen en la lista de estaciones) ni el carril de la troncal, donde las rutas T y X no paran.
+    El punto más cercano de la vía donde se puede tomar la ruta, si está a menos de [radio_m]: con [paraderos], el
+    paradero oficial más cercano. No cuenta las estaciones (ya salen en la lista de estaciones) ni el carril de la
+    troncal, donde las rutas T y X no paran.
     """
-    m = muestrear(ruta, estaciones)
+    m = muestrear(ruta, estaciones, paraderos=paraderos)
     if m is None:
         return None
     distancias = np.where(m.abordable & (m.estacion == ""), _distancias(m, punto), np.inf)
@@ -404,9 +432,10 @@ def donde_pasa_cerca(ruta: RutaTransporte, estaciones: list[Estacion], punto: tu
 
 
 def mejor_opcion_en_ruta(ruta: RutaTransporte, estaciones: list[Estacion],
-                         origen: tuple[float, float], destino: tuple[float, float]) -> OpcionViaje | None:
-    """Dónde subirse y bajarse de una sola ruta para llegar lo antes posible."""
-    m = muestrear(ruta, estaciones)
+                         origen: tuple[float, float], destino: tuple[float, float],
+                         paraderos: list[tuple[float, float]] | None = None) -> OpcionViaje | None:
+    """Dónde subirse y bajarse de una sola ruta para llegar lo antes posible (con [paraderos], solo en ellos)."""
+    m = muestrear(ruta, estaciones, paraderos=paraderos)
     if m is None:
         return None
     return _directa(m, origen, destino, _distancias(m, origen), _distancias(m, destino))
