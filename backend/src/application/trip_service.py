@@ -7,12 +7,12 @@ from src.domain.geo import circulo, corredor_de_ruta, distancia_m
 from src.domain.horarios import HorarioRuta, cuando, en_colombia, opera, proximo_servicio, tipo_de_dia
 from src.domain.models import Estacion, RutaTransporte
 from src.domain.modulos import ESTACIONES_DOBLES, LadoDeModulo, lados_de_la_estacion
-from src.domain.paraderos import abordaje
+from src.domain.paraderos import ParaderoOficial, abordaje
 from src.domain.ports import IncidentRepository, PlaceRepository, StopMappingRepository, TransitRepository
 from src.domain.route_risk import PENALIZACION_RIESGO_MIN, RADIO_BUSQUEDA_M, ResultadoRiesgo, evaluar_riesgo
 from src.domain.trip_planning import (
-    CAMINATA_MAXIMA_DE_ACCESO_M, MAX_CORTES_CONFIABLES, OpcionViaje, PasoCercano, RutaMuestreada, advertencia_de_estacion,
-    caminata_entre, carril_de_la_troncal, costo_percibido, con_alternativas, donde_pasa_cerca, el_que_pase_primero,
+    CAMINATA_MAXIMA_DE_ACCESO_M, MAX_CORTES_CONFIABLES, RADIO_PARADERO_EN_RUTA_M, OpcionViaje, PasoCercano,
+    RutaMuestreada, advertencia_de_estacion, caminata_entre, carril_de_la_troncal, costo_percibido, con_alternativas, donde_pasa_cerca, el_que_pase_primero,
     estaciones_en_orden, muestrear, paradas_del_tramo, planificar,
 )
 
@@ -41,8 +41,8 @@ class _Muestreos:
         self._carril = None
         self._por_ruta: dict[str, tuple[int, RutaMuestreada | None]] = {}
 
-    def de(self, rutas: list[RutaTransporte], troncales: list[RutaTransporte],
-           estaciones: list[Estacion]) -> list[RutaMuestreada]:
+    def de(self, rutas: list[RutaTransporte], troncales: list[RutaTransporte], estaciones: list[Estacion],
+           paraderos: dict[str, tuple[tuple[float, float], ...]] | None = None) -> list[RutaMuestreada]:
         comun = hash((tuple((e.id, e.longitud, e.latitud, tuple(e.rutas)) for e in estaciones),
                       tuple(_huella_de_ruta(t) for t in troncales)))
         with self._candado:
@@ -52,10 +52,11 @@ class _Muestreos:
             for r in rutas:
                 if r.cortes_en_osm > MAX_CORTES_CONFIABLES:
                     continue
-                huella = _huella_de_ruta(r)
+                suyos = (paraderos or {}).get(r.id, ())
+                huella = hash((_huella_de_ruta(r), suyos))
                 guardado = self._por_ruta.get(r.id)
                 if guardado is None or guardado[0] != huella:
-                    guardado = self._por_ruta[r.id] = (huella, muestrear(r, estaciones, self._carril))
+                    guardado = self._por_ruta[r.id] = (huella, muestrear(r, estaciones, self._carril, list(suyos)))
                 if guardado[1] is not None:
                     muestras.append(guardado[1])
             return muestras
@@ -90,6 +91,8 @@ class TripService:
     RADIO_CRUCE_M = 120
     RADIO_REFERENCIA_M = 300
     RADIO_PARADERO_OFICIAL_M = 150
+    # Se sube y se baja en los paraderos con coordenadas confiables del GTFS de Transcaribe (o ubicados por su dirección).
+    PRECISION_PARA_SUBIR = ("oficial", "direccion")
 
     def __init__(self, transit: TransitRepository, places: PlaceRepository, incidents: IncidentRepository,
                  subidas: StopMappingRepository | None = None):
@@ -98,6 +101,7 @@ class TripService:
         self.incidents = incidents
         self.subidas = subidas
         self._subidas_por_vagon: dict[tuple[str, str], list[tuple[float, float]]] | None = None  # una vez por consulta
+        self._para_subir: dict[str, tuple[tuple[float, float], ...]] | None = None                # también
 
     def suggest(self, origen: tuple[float, float], destino: tuple[float, float],
                 nombre_origen: str | None = None, nombre_destino: str | None = None,
@@ -169,7 +173,17 @@ class TripService:
         return cercanas, en_servicio, evaluadas
 
     def _muestras(self, rutas: list[RutaTransporte], estaciones: list[Estacion]) -> list[RutaMuestreada]:
-        return _MUESTREOS.de(rutas, self.transit.list_routes("troncal"), estaciones)
+        return _MUESTREOS.de(rutas, self.transit.list_routes("troncal"), estaciones, self._paraderos_para_subir())
+
+    def _paraderos_para_subir(self) -> dict[str, tuple[tuple[float, float], ...]]:
+        """Por ruta, dónde quedan sus paraderos oficiales fuera de las estaciones (lon, lat), en orden."""
+        if self._para_subir is None:
+            por_ruta: dict[str, list[tuple[float, float]]] = {}
+            for p in sorted(self.transit.official_stops(), key=lambda p: (p.ruta, p.sentido, p.orden)):
+                if not p.estacion and p.precision in self.PRECISION_PARA_SUBIR:
+                    por_ruta.setdefault(p.ruta, []).append((p.longitud, p.latitud))
+            self._para_subir = {ruta: tuple(puntos) for ruta, puntos in por_ruta.items()}
+        return self._para_subir
 
     def _aviso_de_horario(self, cercanas, en_servicio, horarios, estaciones, origen, destino,
                           criterio: Criterio, salida: datetime) -> str | None:
@@ -219,8 +233,9 @@ class TripService:
         """
         estaciones = self.transit.list_stations()
         cercanas = self.transit.routes_intersecting_any([circulo(lon, lat, radio_m)])
+        para_subir = self._paraderos_para_subir()
         pasos = sorted((p for r in cercanas if r.cortes_en_osm <= MAX_CORTES_CONFIABLES
-                        if (p := donde_pasa_cerca(r, estaciones, (lon, lat), radio_m))),
+                        if (p := donde_pasa_cerca(r, estaciones, (lon, lat), radio_m, list(para_subir.get(r.id, ()))))),
                        key=lambda p: p.distancia_m)[:limite]
         oficiales = [o for o in self.transit.official_stops([p.ruta.id for p in pasos])
                      if o.precision in ("oficial", "direccion")]
@@ -252,6 +267,20 @@ class TripService:
             ruta = tramos[k].ruta
             subida, estacion_subida = self._parada(tramos[k].coordenadas[0], ruta, estaciones)
             bajada, estacion_bajada = self._parada(tramos[k].coordenadas[-1], ruta, estaciones)
+            # Fuera de las estaciones, el paradero oficial donde se sube y donde se baja, en el sentido del viaje.
+            # La caminata llega al paradero mismo, no al punto de la vía.
+            paradero_subida, paradero_bajada = self._paraderos_del_tramo(tramos[k], estacion_subida, estacion_bajada,
+                                                                         paraderos)
+            if paradero_subida and not estacion_subida:
+                subida = self._nombre_de_paradero(paradero_subida)
+                if not tramos[k - 1].integrado:
+                    tramos[k - 1] = caminata_entre(tramos[k - 1].coordenadas[0],
+                                                   (paradero_subida.longitud, paradero_subida.latitud))
+            if paradero_bajada and not estacion_bajada:
+                bajada = self._nombre_de_paradero(paradero_bajada)
+                if not tramos[k + 1].integrado:
+                    tramos[k + 1] = caminata_entre((paradero_bajada.longitud, paradero_bajada.latitud),
+                                                   tramos[k + 1].coordenadas[-1])
             # Si se sube o se baja en una estación, la caminata llega a la estación misma: así su distancia
             # coincide con la que muestra /stops/nearby para esa estación.
             # Las caminatas de una integración (Santa Lucía ↔ Madre Bernarda) ya miden lo que se camina de verdad.
@@ -286,6 +315,36 @@ class TripService:
                 hasta = tramos[k + 1].desde if k + 1 < len(tramos) else fin
                 tramos[k] = replace(tramo, desde=desde, hasta=hasta)
         return OpcionViaje(tramos=tuple(tramos))
+
+    def _paraderos_del_tramo(self, tramo, estacion_subida: Estacion | None, estacion_bajada: Estacion | None,
+                             paraderos: list[ParaderoOficial]) -> tuple[ParaderoOficial | None, ParaderoOficial | None]:
+        """
+        Los paraderos oficiales de la ruta donde empieza y termina el tramo: los que quedan a menos de 60 m (o la
+        estación, si es una). Si hay de los dos sentidos, como en una calle de doble vía, el del sentido en que el de
+        subida va antes que el de bajada.
+        """
+        propios = [p for p in paraderos if p.ruta == tramo.ruta.id and p.longitud is not None]
+
+        def candidatos(punto, estacion: Estacion | None):
+            if estacion:
+                return [(0.0, p) for p in propios if p.estacion == estacion.id]
+            cerca = ((distancia_m(punto, (p.longitud, p.latitud)), p) for p in propios
+                     if not p.estacion and p.precision in self.PRECISION_PARA_SUBIR)
+            return sorted((par for par in cerca if par[0] <= RADIO_PARADERO_EN_RUTA_M), key=lambda par: par[0])
+
+        subidas = candidatos(tramo.coordenadas[0], estacion_subida)
+        bajadas = candidatos(tramo.coordenadas[-1], estacion_bajada)
+        pares = [(ds + db, s, b) for ds, s in subidas for db, b in bajadas
+                 if s.sentido == b.sentido and (s.orden < b.orden or s.sentido == "circular")]
+        if pares:
+            _, subida, bajada = min(pares, key=lambda par: par[0])
+            return subida, bajada
+        return (subidas[0][1] if subidas else None), (bajadas[0][1] if bajadas else None)
+
+    def _nombre_de_paradero(self, paradero: ParaderoOficial) -> str:
+        """«Paradero Coca Cola (Av. Pedro de Heredia con Calle 50)»: el nombre de Transcaribe y, para ubicarlo, el cruce."""
+        cruce = self.transit.intersection_near(paradero.longitud, paradero.latitud, self.RADIO_CRUCE_M)
+        return f"Paradero {paradero.nombre} ({cruce})" if cruce else f"Paradero {paradero.nombre}"
 
     def _vagones(self, estacion: Estacion, modulo: str, estaciones: list[Estacion]) -> tuple[LadoDeModulo, ...]:
         """De qué lado de la estación queda el vagón del módulo, y el otro, según las subidas de los viajeros (D18).
@@ -323,8 +382,8 @@ class TripService:
                 estaciones: list[Estacion]) -> tuple[str, Estacion | None]:
         """
         Nombre legible del punto de subida o bajada y, si es una estación de la ruta, la estación.
-        Fuera de las estaciones, el paradero se nombra por el cruce de calles más cercano: los paraderos
-        oficiales no tienen coordenadas publicadas.
+        Fuera de las estaciones, el cruce de calles más cercano: es el respaldo cuando no hay un paradero oficial
+        cerca (ese lo nombra `_nombre_de_paradero`).
         """
         propias = [(distancia_m(punto, (e.longitud, e.latitud)), e) for e in estaciones if ruta.id in e.rutas]
         if propias:

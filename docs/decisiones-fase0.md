@@ -55,6 +55,7 @@ Se revisó el [Portal de Datos Abiertos de Cartagena](https://datosabiertos.cart
   - fuera de la troncal, el punto de subida se nombra por el **cruce de calles más cercano** (calles de OSM);
   - la descripción oficial del paradero se muestra cuando se pueda emparejar por ruta y sentido;
   - **los paraderos reales los marcará la comunidad** («aquí para el X104»), después de la entrega final, junto con las busetas.
+- **Actualización (29 de noviembre de 2026):** con el GTFS oficial de Transcaribe, los 1.012 paraderos tienen coordenadas. Fuera de las estaciones, el planificador ya solo sube y baja en ellos y los nombra por su nombre oficial y el cruce; el cruce solo queda como respaldo donde una ruta no tenga paraderos.
 
 ## F0-3 · Despliegue para el piloto
 

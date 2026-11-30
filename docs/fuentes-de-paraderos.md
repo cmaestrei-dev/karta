@@ -59,7 +59,7 @@ Búsqueda del 25 de octubre de 2026 (D16, D18). De los 948 paraderos del archivo
 
 **Después:**
 - Usar los lados oficiales de los vagones en lugar de aprenderlos de las subidas (ver [Módulos](#módulos-de-las-estaciones)).
-- Que el planificador suba y baje en paraderos reales.
+- ~~Que el planificador suba y baje en paraderos reales.~~ Hecho el 29 de noviembre de 2026: fuera de las estaciones solo se sube y se baja en los paraderos del GTFS, y el paso a paso los nombra con su nombre oficial y el cruce («Paradero Frente Berlitz (Cra. 3 con Calle 7)»).
 - Estimar la espera con las salidas por hora, que ya se importan.
 - Decidir qué hacen los Kartógrafos cuando ya no queden paraderos por ubicar.
 
