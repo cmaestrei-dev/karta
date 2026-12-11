@@ -414,21 +414,26 @@ class PasoCercano:
 
 
 def donde_pasa_cerca(ruta: RutaTransporte, estaciones: list[Estacion], punto: tuple[float, float],
-                     radio_m: float, paraderos: list[tuple[float, float]] | None = None) -> PasoCercano | None:
+                     radio_m: float, paraderos: list[tuple[float, float]] | None = None,
+                     carril=None) -> PasoCercano | None:
     """
     El punto más cercano de la vía donde se puede tomar la ruta, si está a menos de [radio_m]: con [paraderos], el
     paradero oficial más cercano. No cuenta las estaciones (ya salen en la lista de estaciones) ni el carril de la
-    troncal, donde las rutas T y X no paran.
+    troncal, donde las rutas T y X no paran. Sin [carril], una pretroncal cerca de las estaciones cuenta como si fuera
+    por él: hay que pasarlo para que salgan sus paraderos de calle (el X103 en Piedra de Bolívar).
     """
-    m = muestrear(ruta, estaciones, paraderos=paraderos)
-    if m is None:
-        return None
+    m = muestrear(ruta, estaciones, carril, paraderos=paraderos)
+    return None if m is None else paso_cercano(m, punto, radio_m)
+
+
+def paso_cercano(m: RutaMuestreada, punto: tuple[float, float], radio_m: float) -> PasoCercano | None:
+    """Lo mismo que [donde_pasa_cerca] sobre una ruta ya muestreada (con su carril y sus paraderos)."""
     distancias = np.where(m.abordable & (m.estacion == ""), _distancias(m, punto), np.inf)
     k = int(np.argmin(distancias))
     if not np.isfinite(distancias[k]) or distancias[k] > radio_m:
         return None
     lon, lat = m.lonlat(k)
-    return PasoCercano(ruta, lon, lat, float(distancias[k]))
+    return PasoCercano(m.ruta, lon, lat, float(distancias[k]))
 
 
 def mejor_opcion_en_ruta(ruta: RutaTransporte, estaciones: list[Estacion],

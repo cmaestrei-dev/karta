@@ -81,6 +81,22 @@ def test_la_pretroncal_para_en_la_calle_cuando_sale_del_carril_de_la_troncal():
     assert not muestrear(sobre, estaciones, carril).abordable.all()
 
 
+def test_la_pretroncal_que_sale_del_carril_tambien_pasa_cerca():
+    from src.domain.trip_planning import carril_de_la_troncal, donde_pasa_cerca
+    # Como el X103 frente a la Universidad de Cartagena: una calle a 150 m de la troncal, a ~400 m de la estación
+    # más cercana. «Rutas que pasan cerca» no la mostraba porque muestreaba sin el carril.
+    paralela = [(-75.55, 10.40 + 150 / METROS_POR_GRADO_LAT), (-75.50, 10.40 + 150 / METROS_POR_GRADO_LAT)]
+    pretroncal = RutaTransporte(id="X999", nombre="X", tipo="pretroncal", coordenadas=paralela, cortes_en_osm=0)
+    estaciones = [Estacion(id=e.id, nombre=e.nombre, latitud=e.latitud, longitud=e.longitud, rutas=["T999", "X999"])
+                  for e in ESTACIONES]
+    carril = carril_de_la_troncal([_ruta("troncal", "T999")])
+    junto_a_la_calle = _al_norte(-75.5355, 250)  # entre dos estaciones, a 100 m de la calle de la X999
+
+    assert donde_pasa_cerca(pretroncal, estaciones, junto_a_la_calle, 500) is None
+    paso = donde_pasa_cerca(pretroncal, estaciones, junto_a_la_calle, 500, carril=carril)
+    assert paso is not None and paso.distancia_m == pytest.approx(100, abs=15)
+
+
 # Paraderos oficiales de la A999 sobre la recta (como los del GTFS de Transcaribe, a pocos metros de la vía).
 PARADEROS = [(-75.540, 10.40), (-75.520, 10.40), (-75.510, 10.40)]
 
