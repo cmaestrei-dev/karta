@@ -154,6 +154,13 @@ aws logs put-retention-policy --log-group-name "/aws/lambda/$FUNCION" --retentio
 echo "4/7 · Publicando la versión…"
 version="$(aws lambda publish-version --function-name "$FUNCION" --query Version --output text)"
 echo "    Versión $version."
+# La versión recién publicada tarda unos segundos en poder invocarse (el 11 de diciembre falló la prueba con
+# «Function not found» aunque ya existía): se espera a que AWS la muestre activa, hasta un minuto.
+for _ in $(seq 1 30); do
+  [[ "$(aws lambda get-function-configuration --function-name "$FUNCION" --qualifier "$version" \
+        --query State --output text 2>/dev/null)" == "Active" ]] && break
+  sleep 2
+done
 
 echo "5/7 · Preparando la base y probando la versión $version antes de abrirla…"
 # Preparar: los índices y los datos de referencia, que antes se hacían en cada arranque en frío.
