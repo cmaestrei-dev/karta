@@ -279,3 +279,13 @@ def test_rutas_que_pasan_cerca_y_donde_tomarlas(api):
     junto_a_la_troncal = api.get("/api/v1/routes/nearby", params={"lat": 10.39514, "lon": -75.47861, "radio_m": 100})
     assert not any(r["ruta"].startswith("T") for r in junto_a_la_troncal.json())
     assert api.get("/api/v1/routes/nearby", params={"lat": 11.24, "lon": -74.2}).status_code == 422
+
+
+def test_rutas_que_pasan_cerca_incluye_la_pretroncal_fuera_del_carril(api):
+    # En la Universidad de Cartagena (sede Piedra de Bolívar) el X103 va por la Calle 30, fuera del carril de la
+    # troncal pero a menos de 700 m de Cuatro Vientos, y para en «Universidad De Cartagena»: antes no salía.
+    cercanas = api.get("/api/v1/routes/nearby", params={"lat": 10.402061, "lon": -75.505577}).json()
+    x103 = next((r for r in cercanas if r["ruta"] == "X103"), None)
+    assert x103 is not None, [r["ruta"] for r in cercanas]
+    assert "Universidad De Cartagena" in x103["paradero"] or "Hospital Universitario" in x103["paradero"]
+    assert x103["distancia_m"] <= 250

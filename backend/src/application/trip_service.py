@@ -12,8 +12,8 @@ from src.domain.ports import IncidentRepository, PlaceRepository, StopMappingRep
 from src.domain.route_risk import PENALIZACION_RIESGO_MIN, RADIO_BUSQUEDA_M, ResultadoRiesgo, evaluar_riesgo
 from src.domain.trip_planning import (
     CAMINATA_MAXIMA_DE_ACCESO_M, MAX_CORTES_CONFIABLES, RADIO_PARADERO_EN_RUTA_M, OpcionViaje, PasoCercano,
-    RutaMuestreada, advertencia_de_estacion, caminata_entre, carril_de_la_troncal, costo_percibido, con_alternativas, donde_pasa_cerca, el_que_pase_primero,
-    estaciones_en_orden, muestrear, paradas_del_tramo, planificar,
+    RutaMuestreada, advertencia_de_estacion, caminata_entre, carril_de_la_troncal, costo_percibido, con_alternativas, el_que_pase_primero,
+    estaciones_en_orden, muestrear, paradas_del_tramo, paso_cercano, planificar,
 )
 
 Criterio = Literal["rapida", "segura", "sin_transbordo"]
@@ -233,9 +233,10 @@ class TripService:
         """
         estaciones = self.transit.list_stations()
         cercanas = self.transit.routes_intersecting_any([circulo(lon, lat, radio_m)])
-        para_subir = self._paraderos_para_subir()
-        pasos = sorted((p for r in cercanas if r.cortes_en_osm <= MAX_CORTES_CONFIABLES
-                        if (p := donde_pasa_cerca(r, estaciones, (lon, lat), radio_m, list(para_subir.get(r.id, ()))))),
+        # Los mismos muestreos que el planificador, con el carril de la troncal: sin él, una pretroncal en la calle
+        # cerca de las estaciones (el X103 frente a la Universidad de Cartagena) no salía aunque pare ahí.
+        pasos = sorted((p for m in self._muestras(cercanas, estaciones)
+                        if (p := paso_cercano(m, (lon, lat), radio_m))),
                        key=lambda p: p.distancia_m)[:limite]
         oficiales = [o for o in self.transit.official_stops([p.ruta.id for p in pasos])
                      if o.precision in ("oficial", "direccion")]
