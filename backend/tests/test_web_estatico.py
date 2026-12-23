@@ -61,6 +61,18 @@ def test_los_assets_y_los_archivos_de_la_raiz(api, web):
     assert api.get("/assets/no-existe.js").json() == {"detail": "Not Found"}
 
 
+def test_la_web_se_puede_instalar_desde_el_navegador(api, web):
+    """El manifiesto y los íconos de la raíz: «Agregar a la pantalla principal» mientras la app no esté en Play."""
+    (web / "manifest.webmanifest").write_text('{"name": "Karta", "start_url": "/"}', encoding="utf-8")
+    (web / "icon-512.png").write_bytes(b"\x89PNG\r\n\x1a\n" + LETRA)
+    manifiesto = api.get("/manifest.webmanifest")
+    assert manifiesto.status_code == 200 and manifiesto.json()["start_url"] == "/"
+    assert manifiesto.headers["content-type"].startswith("application/manifest+json")
+    icono = api.get("/icon-512.png")
+    assert icono.status_code == 200 and icono.headers["content-type"] == "image/png"
+    assert icono.content.endswith(LETRA)
+
+
 def test_la_api_no_cambia_con_el_cliente(api, web):
     salud = api.get("/api/v1/health")
     assert salud.status_code == 200 and salud.json()["database"] == "up"
