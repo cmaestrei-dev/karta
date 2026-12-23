@@ -26,7 +26,7 @@ export function Inicio() {
   const irA = useIrA();
   const { plan } = usePlan();
   useEffect(() => {
-    document.title = 'Karta · Cartagena en Transcaribe';
+    document.title = 'Karta · Cartagena en bus';
   }, []);
 
   return (
@@ -36,7 +36,7 @@ export function Inicio() {
           <Icon nombre="lugar" tamano={22} />
         </span>
         <span>
-          <strong>Karta</strong> · Cartagena en Transcaribe
+          <strong>Karta</strong> · Cartagena en bus
         </span>
       </div>
       <h1 className="sr-only" tabIndex={-1}>
