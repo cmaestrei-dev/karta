@@ -4,7 +4,7 @@ import 'package:latlong2/latlong.dart';
 import '../../../../core/design/ilustracion.dart';
 
 /// Códigos de Transcaribe que acepta el backend: T103, X104, A110, C001, T101E.
-final patronDeRuta = RegExp(r'^[ATXC]\d{3}E?$');
+final patronDeRuta = RegExp(r'^(?:[ATXC]\d{3}E?|B[0-9A-Z]{2,4})$');
 
 /// Una opción de respuesta a una pregunta del reporte («20 min», «No se puede»).
 class OpcionDeRespuesta extends Equatable {

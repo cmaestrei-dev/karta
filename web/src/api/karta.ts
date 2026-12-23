@@ -94,7 +94,7 @@ export function createKartaApi(client: ApiClient) {
       request<Stop[]>('/stops/nearby', { query: { lat, lon, radio_m, limite }, signal }),
     nearbyRoutes: (lat: number, lon: number, radio_m = 500, limite = 8, signal?: AbortSignal) =>
       request<NearbyRoute[]>('/routes/nearby', { query: { lat, lon, radio_m, limite }, signal }),
-    routes: (tipo?: 'troncal' | 'pretroncal' | 'alimentadora' | 'complementaria') =>
+    routes: (tipo?: 'troncal' | 'pretroncal' | 'alimentadora' | 'complementaria' | 'buseta') =>
       request<RouteGeometry[]>('/routes/', { query: { tipo } }),
     suggest: (datos: RouteSuggestRequest, signal?: AbortSignal) =>
       request<RouteSuggestResponse>('/routes/suggest', { method: 'POST', body: datos, signal }),

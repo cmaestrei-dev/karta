@@ -12,7 +12,7 @@ from src.domain.ports import IncidentRepository, PlaceRepository, StopMappingRep
 from src.domain.route_risk import PENALIZACION_RIESGO_MIN, RADIO_BUSQUEDA_M, ResultadoRiesgo, evaluar_riesgo
 from src.domain.trip_planning import (
     CAMINATA_MAXIMA_DE_ACCESO_M, MAX_CORTES_CONFIABLES, RADIO_PARADERO_EN_RUTA_M, OpcionViaje, PasoCercano,
-    RutaMuestreada, advertencia_de_estacion, caminata_entre, carril_de_la_troncal, costo_percibido, con_alternativas, el_que_pase_primero,
+    RutaMuestreada, advertencia_de_estacion, aviso_de_buseta, caminata_entre, carril_de_la_troncal, costo_percibido, con_alternativas, el_que_pase_primero,
     estaciones_en_orden, muestrear, paradas_del_tramo, paso_cercano, planificar,
 )
 
@@ -24,8 +24,17 @@ CAMINATA_LARGA_M = 2500   # si ninguna ruta pasa cerca, se busca caminando hasta
 MotivoDelAviso = Literal["horario", "caminata", "caminata_larga"]
 
 
+def planificable(r: RutaTransporte) -> bool:
+    """
+    Una buseta trazada con confianza baja (un acto de 1981 o un recorrido que no se pudo seguir) se muestra en el mapa
+    y en su página, pero no se sugiere para viajar hasta que la comunidad confirme por dónde pasa.
+    """
+    return not (r.ficha and r.ficha.get("confianza") == "baja")
+
+
 def _huella_de_ruta(r: RutaTransporte) -> int:
-    return hash((r.id, r.nombre, r.tipo, r.desde, r.hasta, r.cortes_en_osm, tuple(map(tuple, r.coordenadas))))
+    return hash((r.id, r.nombre, r.tipo, r.desde, r.hasta, r.cortes_en_osm, r.circular, r.espera_min,
+                 tuple(map(tuple, r.coordenadas))))
 
 
 class _Muestreos:
@@ -50,7 +59,7 @@ class _Muestreos:
                 self._comun, self._carril, self._por_ruta = comun, carril_de_la_troncal(troncales), {}
             muestras = []
             for r in rutas:
-                if r.cortes_en_osm > MAX_CORTES_CONFIABLES:
+                if r.cortes_en_osm > MAX_CORTES_CONFIABLES or not planificable(r):
                     continue
                 suyos = (paraderos or {}).get(r.id, ())
                 huella = hash((_huella_de_ruta(r), suyos))
@@ -82,6 +91,7 @@ class PaginaDeRuta:
     horario: HorarioRuta | None      # None si Transcaribe no lo publica (C018)
     hoy: str                         # tipo de día de hoy en Cartagena
     opera_ahora: bool | None         # None si no hay horario para saberlo
+    buseta: dict | None = None       # de una buseta: su ficha (acto, empresas, frecuencias…) y el aviso
 
 
 class TripService:
@@ -199,7 +209,7 @@ class TripService:
                                     if r.id in rutas_utiles and r.id in horarios], salida)
         if proximo is None:
             return None
-        texto = f"A esta hora no pasa ninguna ruta de Transcaribe que te sirva. La primera sale {cuando(proximo, salida)}"
+        texto = f"A esta hora no pasa ninguna ruta de Transcaribe ni de buseta que te sirva. La primera sale {cuando(proximo, salida)}"
         return texto if texto.endswith(".") else f"{texto}."   # «… a las 5:30 a. m.» ya trae su punto
 
     def route_page(self, codigo: str, ahora: datetime | None = None) -> PaginaDeRuta | None:
@@ -215,6 +225,7 @@ class TripService:
             horario=horario,
             hoy=tipo_de_dia(en_colombia(ahora).date()),
             opera_ahora=opera(horario, ahora) if horario else None,
+            buseta={**ruta.ficha, "aviso": aviso_de_buseta(ruta)} if ruta.ficha else None,
         )
 
     def routes(self, tipo: str | None = None) -> list[RutaTransporte]:

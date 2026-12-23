@@ -1,0 +1,5292 @@
+{
+  "atribucion": "Recorridos según los actos administrativos que el DATT entregó con el oficio AMC-OFI-0190310-2026 (18 de diciembre de 2026), los proyectos de decreto de 2025 publicados por la Alcaldía de Cartagena y sus comunicados de 2024 a 2026, y relaciones de OpenStreetMap mapeadas en campo; trazados por Karta sobre OpenStreetMap (© colaboradores de OpenStreetMap, ODbL) con OSRM. Pasajes: Decreto 0016 de 2026.",
+  "tarifas": {
+    "urbana": 4000,
+    "fuente": "Decreto 0016 de 2026, art. 2 (buses y busetas de servicio básico)"
+  },
+  "rutas": [
+    {
+      "_id": "B47",
+      "codigo": "47",
+      "nombre": "San José de los Campanos – Av. Pedro de Heredia – La Boquilla",
+      "desde": "San José de los Campanos",
+      "hasta": "La Boquilla (Boquillita)",
+      "modo": "bus",
+      "empresas": [
+        "VEHITRANS"
+      ],
+      "vehiculos": 53,
+      "fuente": {
+        "acto": "Comunicado n.º 763 de la Alcaldía de Cartagena (DATT)",
+        "fecha": "2025-05-16",
+        "url": "https://www.cartagena.gov.co/noticias/datt-reorganiza-rutas-transporte-para-el-beneficio-cartageneros-conozca-recorridos-ruta-47-boquilla-sus-veredas",
+        "ruta_en_el_acto": "47"
+      },
+      "servicio": {
+        "inicio": "05:20",
+        "fin": "18:22",
+        "frecuencias": [
+          {
+            "desde": "05:20",
+            "hasta": "18:22",
+            "cada_min": 6
+          }
+        ]
+      },
+      "confianza": "media",
+      "notas": [
+        "Variante a La Boquilla de la ruta 47, reorganizada por el DATT con Vehitrans y la comunidad (comunicado n.º 763 de 2025). Reemplaza el recorrido de la Resolución 1826 de 1997, que entraba por la Calle 70 de Crespo y volvía por la Av. Blas de Lezo y la Daniel Lemaitre.",
+        "Tramo común del comunicado n.º 763 (16 de mayo de 2025), igual en El Universal del mismo día: San José de los Campanos → Troncal de Occidente → Bomba El Amparo → Transversal 54 → CAI de Ceballos → Nuevo Bosque → CAI de María Auxiliadora → Av. Pedro de Heredia → India Catalina → Av. Santander → Hotel Las Américas. Entre India Catalina y la Santander se tomó la Av. Rafael Núñez y Las Tenazas, como en el patrón oficial del Centro.",
+        "Terminal «Manzana G, Lote 139» de San José de los Campanos (Resolución 1826 de 1997): punto del barrio en OSM; sale a la Troncal por la Calle 39 y la Carrera 100. Aproximado.",
+        "El Amparo: de la Troncal a la Transversal 54 OSM no tiene giro directo; OSRM da la vuelta por el retorno de la Av. de La Cordialidad junto a Santa Lucía.",
+        "Nuevo Bosque: el comunicado solo dice «CAI de Ceballos, Nuevo Bosque, CAI de María Auxiliadora». Se conservó el paso de la Resolución 1826 de 1997: Diagonal 29B → Diagonal 30 → Carrera 51 → Calle 30 (Hospital Universitario, Piedra de Bolívar, España, Amberes) → Av. Pedro de Heredia en María Auxiliadora. Supuesto.",
+        "Regreso: el comunicado solo dice «para regresar a su destino inicial». Se tomó la salida del patrón oficial: Av. Santander → Calle 47 → Carrera 14 (Torices) → Calle Real del Espinal → Calle 30 → Carrera 18 → Av. del Lago → Bazurto → Av. Pedro de Heredia → María Auxiliadora → Calle 30 → Carrera 51 → Diagonal 30 → Transversal 54 → El Amparo → Troncal → San José de los Campanos. Supuesto.",
+        "Vehículos: 53 de Vehitrans según el DATT (2026), compartidos entre las tres variantes de la ruta 47 (B47, B47T y B47M). No sumarlos. El comunicado da 156 despachos al día en total: 130 a La Boquilla, 8 a Tierra Baja / Puerto Rey y 18 a Manzanillo del Mar.",
+        "No hay tiempo de recorrido ni longitud en el comunicado. Fuente secundaria: https://www.eluniversal.com.co/cartagena/2025/05/16/datt-reorganiza-ruta-47-en-la-boquilla-estos-son-los-cambios/",
+        "La Boquilla: «avanza por debajo del puente del viaducto, entra al corregimiento, pasa por la playa hasta Boquillita, llega hasta la cancha de Sóftbol». Se trazó: Av. Santander → Carrera 9 por debajo del arranque del viaducto, frente al Hotel Las Américas → Calle 22 → vía de la playa (vía OSM 168986338, sin nombre, de arena) hacia el norte → Boquillita.",
+        "Cancha de sóftbol: OSM no tiene ninguna cancha de sóftbol en La Boquilla. Se tomó la cancha sin nombre del extremo norte (vía OSM 168738694), donde termina la vía de la playa en Boquillita. La otra candidata (vía OSM 108180215) está rotulada «Cancha de Béisbol» y queda en el centro del pueblo, junto a la Calle 78. Un oficio del IDER (2021) ubica el campo de sóftbol en la «Cra. 4 # 69-304», dirección que no se pudo ubicar. Dudoso.",
+        "Salida de La Boquilla: Carrera 9 del pueblo → Calle 79 → Carrera 11 → Calle 78 → vía vieja (Vía Barranquilla – Cartagena, de un solo sentido hacia el sur) → Av. Santander. Supuesto.",
+        "Frecuencia: el comunicado dice 130 despachos «con frecuencia de 5 a 7 minutos», de 5:20 a. m. a 6:22 p. m.; se tomó 6 minutos. Pasaje: La Boquilla paga $4.000 (Decreto 0016 de 2026), igual que la tarifa urbana.",
+        "Longitud trazada: 47,7 km por vuelta (sin longitud oficial)."
+      ],
+      "sentidos": {
+        "circuito": [
+          {
+            "lugar": "San José de los Campanos"
+          },
+          {
+            "punto": [
+              -75.464028,
+              10.380569
+            ],
+            "nota": "Troncal de Occidente hacia El Amparo, frente a San José de los Campanos"
+          },
+          {
+            "punto": [
+              -75.480159,
+              10.391545
+            ],
+            "nota": "Av. Pedro de Heredia llegando a la glorieta de El Amparo"
+          },
+          {
+            "punto": [
+              -75.4867,
+              10.391785
+            ],
+            "nota": "Transversal 54 saliendo de la glorieta de El Amparo, hacia el occidente"
+          },
+          {
+            "punto": [
+              -75.499452,
+              10.389021
+            ],
+            "nota": "Transversal 54 hacia el occidente"
+          },
+          {
+            "punto": [
+              -75.50292,
+              10.388403
+            ],
+            "nota": "Transversal 54 en el CAI de Ceballos"
+          },
+          {
+            "punto": [
+              -75.504969,
+              10.388565
+            ],
+            "nota": "Diagonal 29B hacia el norte, entrada al Nuevo Bosque"
+          },
+          {
+            "via": "Diagonal 30",
+            "cerca": [
+              -75.5043,
+              10.395
+            ]
+          },
+          {
+            "via": "Carrera 51",
+            "cerca": [
+              -75.5026,
+              10.3979
+            ]
+          },
+          {
+            "punto": [
+              -75.50461,
+              10.40263
+            ],
+            "nota": "Calle 30 frente al Hospital Universitario"
+          },
+          {
+            "punto": [
+              -75.51282,
+              10.40702
+            ],
+            "nota": "Calle 30 (Carretera de Amberes)"
+          },
+          {
+            "punto": [
+              -75.517083,
+              10.409742
+            ],
+            "nota": "Av. Pedro de Heredia hacia el occidente, en el CAI de María Auxiliadora"
+          },
+          {
+            "punto": [
+              -75.52125,
+              10.4122
+            ],
+            "nota": "Rotonda El Prado"
+          },
+          {
+            "punto": [
+              -75.530308,
+              10.419591
+            ],
+            "nota": "Av. Pedro de Heredia hacia el Centro, en Pie de la Popa"
+          },
+          {
+            "punto": [
+              -75.540702,
+              10.426225
+            ],
+            "nota": "Av. Pedro de Heredia en Chambacú, hacia India Catalina"
+          },
+          {
+            "punto": [
+              -75.544704,
+              10.429003
+            ],
+            "nota": "Av. Rafael Núñez (Calle 40) hacia Las Tenazas"
+          },
+          {
+            "punto": [
+              -75.543663,
+              10.432394
+            ],
+            "nota": "Av. Santander pasando Las Tenazas, hacia Marbella"
+          },
+          {
+            "punto": [
+              -75.52943,
+              10.44005
+            ],
+            "nota": "Av. Santander hacia el norte, en Crespo"
+          },
+          {
+            "punto": [
+              -75.506219,
+              10.459626
+            ],
+            "nota": "Carrera 9 por debajo del arranque del viaducto, frente al Hotel Las Américas"
+          },
+          {
+            "punto": [
+              -75.506908,
+              10.461332
+            ],
+            "nota": "vía de la playa (sin nombre en OSM), hacia el norte"
+          },
+          {
+            "punto": [
+              -75.504397,
+              10.464322
+            ],
+            "nota": "vía de la playa"
+          },
+          {
+            "punto": [
+              -75.49961,
+              10.47107
+            ],
+            "nota": "vía de la playa"
+          },
+          {
+            "punto": [
+              -75.49482,
+              10.47915
+            ],
+            "nota": "vía de la playa"
+          },
+          {
+            "punto": [
+              -75.49225,
+              10.48656
+            ],
+            "nota": "Boquillita: vuelta en la cancha del extremo norte (vía OSM 168738694), supuesta cancha de sóftbol"
+          },
+          {
+            "punto": [
+              -75.4915,
+              10.4795
+            ],
+            "nota": "Carrera 9 de La Boquilla hacia el sur"
+          },
+          {
+            "punto": [
+              -75.49359,
+              10.474015
+            ],
+            "nota": "Vía Barranquilla – Cartagena (vía vieja) hacia el sur, junto a La Boquilla"
+          },
+          {
+            "punto": [
+              -75.530106,
+              10.439701
+            ],
+            "nota": "Av. Santander hacia el sur, en Crespo"
+          },
+          {
+            "punto": [
+              -75.535027,
+              10.434578
+            ],
+            "nota": "Calle 47 desde la Av. Santander hacia Torices"
+          },
+          {
+            "punto": [
+              -75.537189,
+              10.430096
+            ],
+            "nota": "Carrera 14 (Calle Real de Torices)"
+          },
+          {
+            "punto": [
+              -75.540565,
+              10.423215
+            ],
+            "nota": "Calle Real del Espinal hacia el Reloj"
+          },
+          {
+            "punto": [
+              -75.53925,
+              10.42097
+            ],
+            "nota": "Calle 30 por San Felipe, hacia el oriente"
+          },
+          {
+            "punto": [
+              -75.538305,
+              10.42019
+            ],
+            "nota": "Carrera 18, de la Calle 30 a la Av. del Lago"
+          },
+          {
+            "punto": [
+              -75.532032,
+              10.414951
+            ],
+            "nota": "Av. del Lago (Calle 29B) hacia Bazurto"
+          },
+          {
+            "punto": [
+              -75.519326,
+              10.410812
+            ],
+            "nota": "Av. Pedro de Heredia hacia el oriente, en María Auxiliadora"
+          },
+          {
+            "punto": [
+              -75.51282,
+              10.40702
+            ],
+            "nota": "Calle 30 (Carretera de Amberes)"
+          },
+          {
+            "punto": [
+              -75.50461,
+              10.40263
+            ],
+            "nota": "Calle 30 frente al Hospital Universitario"
+          },
+          {
+            "via": "Carrera 51",
+            "cerca": [
+              -75.5026,
+              10.3979
+            ]
+          },
+          {
+            "punto": [
+              -75.503379,
+              10.389504
+            ],
+            "nota": "Diagonal 30, calzada hacia el sur, bajando a la Transversal 54"
+          },
+          {
+            "punto": [
+              -75.499519,
+              10.388885
+            ],
+            "nota": "Transversal 54 hacia el oriente"
+          },
+          {
+            "punto": [
+              -75.480202,
+              10.391484
+            ],
+            "nota": "Troncal de Occidente saliendo de la glorieta de El Amparo"
+          },
+          {
+            "punto": [
+              -75.464038,
+              10.38046
+            ],
+            "nota": "Troncal de Occidente hacia San José de los Campanos"
+          },
+          {
+            "lugar": "San José de los Campanos"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "B47T",
+      "codigo": "47",
+      "nombre": "San José de los Campanos – Av. Pedro de Heredia – Tierra Baja – Puerto Rey",
+      "desde": "San José de los Campanos",
+      "hasta": "Tierra Baja / Puerto Rey",
+      "modo": "bus",
+      "empresas": [
+        "VEHITRANS"
+      ],
+      "vehiculos": 53,
+      "fuente": {
+        "acto": "Comunicado n.º 763 de la Alcaldía de Cartagena (DATT)",
+        "fecha": "2025-05-16",
+        "url": "https://www.cartagena.gov.co/noticias/datt-reorganiza-rutas-transporte-para-el-beneficio-cartageneros-conozca-recorridos-ruta-47-boquilla-sus-veredas",
+        "ruta_en_el_acto": "47"
+      },
+      "servicio": {
+        "inicio": "05:30",
+        "fin": "17:23",
+        "frecuencias": [
+          {
+            "desde": "05:30",
+            "hasta": "17:23",
+            "cada_min": 50
+          }
+        ]
+      },
+      "confianza": "media",
+      "notas": [
+        "Variante a Tierra Baja y Puerto Rey de la ruta 47 (comunicado n.º 763 de 2025): mismo recorrido hasta el Hotel Las Américas y luego «sube por el puente del viaducto» hasta sus destinos finales.",
+        "Tramo común del comunicado n.º 763 (16 de mayo de 2025), igual en El Universal del mismo día: San José de los Campanos → Troncal de Occidente → Bomba El Amparo → Transversal 54 → CAI de Ceballos → Nuevo Bosque → CAI de María Auxiliadora → Av. Pedro de Heredia → India Catalina → Av. Santander → Hotel Las Américas. Entre India Catalina y la Santander se tomó la Av. Rafael Núñez y Las Tenazas, como en el patrón oficial del Centro.",
+        "Terminal «Manzana G, Lote 139» de San José de los Campanos (Resolución 1826 de 1997): punto del barrio en OSM; sale a la Troncal por la Calle 39 y la Carrera 100. Aproximado.",
+        "El Amparo: de la Troncal a la Transversal 54 OSM no tiene giro directo; OSRM da la vuelta por el retorno de la Av. de La Cordialidad junto a Santa Lucía.",
+        "Nuevo Bosque: el comunicado solo dice «CAI de Ceballos, Nuevo Bosque, CAI de María Auxiliadora». Se conservó el paso de la Resolución 1826 de 1997: Diagonal 29B → Diagonal 30 → Carrera 51 → Calle 30 (Hospital Universitario, Piedra de Bolívar, España, Amberes) → Av. Pedro de Heredia en María Auxiliadora. Supuesto.",
+        "Regreso: el comunicado solo dice «para regresar a su destino inicial». Se tomó la salida del patrón oficial: Av. Santander → Calle 47 → Carrera 14 (Torices) → Calle Real del Espinal → Calle 30 → Carrera 18 → Av. del Lago → Bazurto → Av. Pedro de Heredia → María Auxiliadora → Calle 30 → Carrera 51 → Diagonal 30 → Transversal 54 → El Amparo → Troncal → San José de los Campanos. Supuesto.",
+        "Vehículos: 53 de Vehitrans según el DATT (2026), compartidos entre las tres variantes de la ruta 47 (B47, B47T y B47M). No sumarlos. El comunicado da 156 despachos al día en total: 130 a La Boquilla, 8 a Tierra Baja / Puerto Rey y 18 a Manzanillo del Mar.",
+        "No hay tiempo de recorrido ni longitud en el comunicado. Fuente secundaria: https://www.eluniversal.com.co/cartagena/2025/05/16/datt-reorganiza-ruta-47-en-la-boquilla-estos-son-los-cambios/",
+        "Norte: viaducto del Gran Manglar (solo tiene la calzada hacia el norte) → Vía al Mar → retorno en el cruce con la Vía al Mar, al norte de Tierra Baja → entrada norte de Tierra Baja → La Principal → Vía a Puerto Rey. El comunicado no da las calles: supuesto.",
+        "Puerto Rey: el trazado llega solo al borde sur de Tierra Baja. Los últimos 1,7 km por sentido del camino a Puerto Rey (vías OSM 108179856, destapada, y 108179950) están unidos en OSM, pero el OSRM público no los tiene en su red de carros y solo llega a Puerto Rey dando un rodeo de 40 km por Bayunca. El bus sí llega a Puerto Rey.",
+        "Regreso desde Tierra Baja: misma entrada → Vía al Mar hacia el norte hasta el retorno → vía vieja hacia el sur junto a La Boquilla → Av. Santander. Supuesto.",
+        "Frecuencia: 8 despachos al día, 5 en la mañana y 3 en la tarde, «con frecuencia de 50 minutos en el día» (El Universal: «de hasta 50 minutos»), de 5:30 a. m. a 5:23 p. m. Las horas exactas no se publicaron.",
+        "Pasaje (Decreto 0016 de 2026): Cartagena – Tierra Baja $4.200. Puerto Rey no tiene tarifa propia en el decreto.",
+        "Longitud trazada: 54,5 km por vuelta, sin el tramo final a Puerto Rey (sin longitud oficial)."
+      ],
+      "sentidos": {
+        "circuito": [
+          {
+            "lugar": "San José de los Campanos"
+          },
+          {
+            "punto": [
+              -75.464028,
+              10.380569
+            ],
+            "nota": "Troncal de Occidente hacia El Amparo, frente a San José de los Campanos"
+          },
+          {
+            "punto": [
+              -75.480159,
+              10.391545
+            ],
+            "nota": "Av. Pedro de Heredia llegando a la glorieta de El Amparo"
+          },
+          {
+            "punto": [
+              -75.4867,
+              10.391785
+            ],
+            "nota": "Transversal 54 saliendo de la glorieta de El Amparo, hacia el occidente"
+          },
+          {
+            "punto": [
+              -75.499452,
+              10.389021
+            ],
+            "nota": "Transversal 54 hacia el occidente"
+          },
+          {
+            "punto": [
+              -75.50292,
+              10.388403
+            ],
+            "nota": "Transversal 54 en el CAI de Ceballos"
+          },
+          {
+            "punto": [
+              -75.504969,
+              10.388565
+            ],
+            "nota": "Diagonal 29B hacia el norte, entrada al Nuevo Bosque"
+          },
+          {
+            "via": "Diagonal 30",
+            "cerca": [
+              -75.5043,
+              10.395
+            ]
+          },
+          {
+            "via": "Carrera 51",
+            "cerca": [
+              -75.5026,
+              10.3979
+            ]
+          },
+          {
+            "punto": [
+              -75.50461,
+              10.40263
+            ],
+            "nota": "Calle 30 frente al Hospital Universitario"
+          },
+          {
+            "punto": [
+              -75.51282,
+              10.40702
+            ],
+            "nota": "Calle 30 (Carretera de Amberes)"
+          },
+          {
+            "punto": [
+              -75.517083,
+              10.409742
+            ],
+            "nota": "Av. Pedro de Heredia hacia el occidente, en el CAI de María Auxiliadora"
+          },
+          {
+            "punto": [
+              -75.52125,
+              10.4122
+            ],
+            "nota": "Rotonda El Prado"
+          },
+          {
+            "punto": [
+              -75.530308,
+              10.419591
+            ],
+            "nota": "Av. Pedro de Heredia hacia el Centro, en Pie de la Popa"
+          },
+          {
+            "punto": [
+              -75.540702,
+              10.426225
+            ],
+            "nota": "Av. Pedro de Heredia en Chambacú, hacia India Catalina"
+          },
+          {
+            "punto": [
+              -75.544704,
+              10.429003
+            ],
+            "nota": "Av. Rafael Núñez (Calle 40) hacia Las Tenazas"
+          },
+          {
+            "punto": [
+              -75.543663,
+              10.432394
+            ],
+            "nota": "Av. Santander pasando Las Tenazas, hacia Marbella"
+          },
+          {
+            "punto": [
+              -75.52943,
+              10.44005
+            ],
+            "nota": "Av. Santander hacia el norte, en Crespo"
+          },
+          {
+            "punto": [
+              -75.499297,
+              10.466374
+            ],
+            "nota": "Viaducto del Gran Manglar, calzada hacia el norte"
+          },
+          {
+            "punto": [
+              -75.48752,
+              10.47765
+            ],
+            "nota": "Viaducto, calzada hacia el norte"
+          },
+          {
+            "via": "La Principal",
+            "cerca": [
+              -75.4776,
+              10.489
+            ]
+          },
+          {
+            "punto": [
+              -75.4767553,
+              10.4898348
+            ],
+            "nota": "Tierra Baja: de La Principal a la Vía a Puerto Rey"
+          },
+          {
+            "punto": [
+              -75.4745761,
+              10.4863456
+            ],
+            "nota": "Vía a Puerto Rey, borde sur de Tierra Baja: hasta aquí llega el trazado (el resto del camino a Puerto Rey no está en OSRM)"
+          },
+          {
+            "punto": [
+              -75.4767553,
+              10.4898348
+            ],
+            "nota": "Vía a Puerto Rey de vuelta a La Principal"
+          },
+          {
+            "via": "La Principal",
+            "cerca": [
+              -75.4776,
+              10.489
+            ]
+          },
+          {
+            "punto": [
+              -75.49359,
+              10.474015
+            ],
+            "nota": "Vía Barranquilla – Cartagena (vía vieja) hacia el sur, junto a La Boquilla"
+          },
+          {
+            "punto": [
+              -75.530106,
+              10.439701
+            ],
+            "nota": "Av. Santander hacia el sur, en Crespo"
+          },
+          {
+            "punto": [
+              -75.535027,
+              10.434578
+            ],
+            "nota": "Calle 47 desde la Av. Santander hacia Torices"
+          },
+          {
+            "punto": [
+              -75.537189,
+              10.430096
+            ],
+            "nota": "Carrera 14 (Calle Real de Torices)"
+          },
+          {
+            "punto": [
+              -75.540565,
+              10.423215
+            ],
+            "nota": "Calle Real del Espinal hacia el Reloj"
+          },
+          {
+            "punto": [
+              -75.53925,
+              10.42097
+            ],
+            "nota": "Calle 30 por San Felipe, hacia el oriente"
+          },
+          {
+            "punto": [
+              -75.538305,
+              10.42019
+            ],
+            "nota": "Carrera 18, de la Calle 30 a la Av. del Lago"
+          },
+          {
+            "punto": [
+              -75.532032,
+              10.414951
+            ],
+            "nota": "Av. del Lago (Calle 29B) hacia Bazurto"
+          },
+          {
+            "punto": [
+              -75.519326,
+              10.410812
+            ],
+            "nota": "Av. Pedro de Heredia hacia el oriente, en María Auxiliadora"
+          },
+          {
+            "punto": [
+              -75.51282,
+              10.40702
+            ],
+            "nota": "Calle 30 (Carretera de Amberes)"
+          },
+          {
+            "punto": [
+              -75.50461,
+              10.40263
+            ],
+            "nota": "Calle 30 frente al Hospital Universitario"
+          },
+          {
+            "via": "Carrera 51",
+            "cerca": [
+              -75.5026,
+              10.3979
+            ]
+          },
+          {
+            "punto": [
+              -75.503379,
+              10.389504
+            ],
+            "nota": "Diagonal 30, calzada hacia el sur, bajando a la Transversal 54"
+          },
+          {
+            "punto": [
+              -75.499519,
+              10.388885
+            ],
+            "nota": "Transversal 54 hacia el oriente"
+          },
+          {
+            "punto": [
+              -75.480202,
+              10.391484
+            ],
+            "nota": "Troncal de Occidente saliendo de la glorieta de El Amparo"
+          },
+          {
+            "punto": [
+              -75.464038,
+              10.38046
+            ],
+            "nota": "Troncal de Occidente hacia San José de los Campanos"
+          },
+          {
+            "lugar": "San José de los Campanos"
+          }
+        ]
+      },
+      "pasajes_rurales": {
+        "Tierra Baja": 4200
+      }
+    },
+    {
+      "_id": "B47M",
+      "codigo": "47",
+      "nombre": "San José de los Campanos – Av. Pedro de Heredia – Manzanillo del Mar",
+      "desde": "San José de los Campanos",
+      "hasta": "Manzanillo del Mar",
+      "modo": "bus",
+      "empresas": [
+        "VEHITRANS"
+      ],
+      "vehiculos": 53,
+      "fuente": {
+        "acto": "Comunicado n.º 763 de la Alcaldía de Cartagena (DATT)",
+        "fecha": "2025-05-16",
+        "url": "https://www.cartagena.gov.co/noticias/datt-reorganiza-rutas-transporte-para-el-beneficio-cartageneros-conozca-recorridos-ruta-47-boquilla-sus-veredas",
+        "ruta_en_el_acto": "47"
+      },
+      "servicio": {
+        "inicio": "05:25",
+        "fin": "18:17",
+        "frecuencias": [
+          {
+            "desde": "05:25",
+            "hasta": "18:17",
+            "cada_min": 30
+          }
+        ]
+      },
+      "confianza": "media",
+      "notas": [
+        "Variante a Manzanillo del Mar de la ruta 47 (comunicado n.º 763 de 2025): mismo recorrido hasta el Hotel Las Américas y luego «sube por el puente del viaducto» hasta su destino final.",
+        "Tramo común del comunicado n.º 763 (16 de mayo de 2025), igual en El Universal del mismo día: San José de los Campanos → Troncal de Occidente → Bomba El Amparo → Transversal 54 → CAI de Ceballos → Nuevo Bosque → CAI de María Auxiliadora → Av. Pedro de Heredia → India Catalina → Av. Santander → Hotel Las Américas. Entre India Catalina y la Santander se tomó la Av. Rafael Núñez y Las Tenazas, como en el patrón oficial del Centro.",
+        "Terminal «Manzana G, Lote 139» de San José de los Campanos (Resolución 1826 de 1997): punto del barrio en OSM; sale a la Troncal por la Calle 39 y la Carrera 100. Aproximado.",
+        "El Amparo: de la Troncal a la Transversal 54 OSM no tiene giro directo; OSRM da la vuelta por el retorno de la Av. de La Cordialidad junto a Santa Lucía.",
+        "Nuevo Bosque: el comunicado solo dice «CAI de Ceballos, Nuevo Bosque, CAI de María Auxiliadora». Se conservó el paso de la Resolución 1826 de 1997: Diagonal 29B → Diagonal 30 → Carrera 51 → Calle 30 (Hospital Universitario, Piedra de Bolívar, España, Amberes) → Av. Pedro de Heredia en María Auxiliadora. Supuesto.",
+        "Regreso: el comunicado solo dice «para regresar a su destino inicial». Se tomó la salida del patrón oficial: Av. Santander → Calle 47 → Carrera 14 (Torices) → Calle Real del Espinal → Calle 30 → Carrera 18 → Av. del Lago → Bazurto → Av. Pedro de Heredia → María Auxiliadora → Calle 30 → Carrera 51 → Diagonal 30 → Transversal 54 → El Amparo → Troncal → San José de los Campanos. Supuesto.",
+        "Vehículos: 53 de Vehitrans según el DATT (2026), compartidos entre las tres variantes de la ruta 47 (B47, B47T y B47M). No sumarlos. El comunicado da 156 despachos al día en total: 130 a La Boquilla, 8 a Tierra Baja / Puerto Rey y 18 a Manzanillo del Mar.",
+        "No hay tiempo de recorrido ni longitud en el comunicado. Fuente secundaria: https://www.eluniversal.com.co/cartagena/2025/05/16/datt-reorganiza-ruta-47-en-la-boquilla-estos-son-los-cambios/",
+        "Norte: viaducto del Gran Manglar → Vía al Mar → Vía Manzanillo del Mar (desde el cruce con la Transversal Vía al Mar – Cordialidad) → Manzanillo del Mar. Desde el sur OSM no permite girar a la izquierda en ese cruce: OSRM sigue hasta un retorno 1 km al norte. El comunicado no da las calles: supuesto.",
+        "Terminal en Manzanillo del Mar: punto del corregimiento en OSM. Aproximado.",
+        "Regreso: Vía Manzanillo del Mar → Vía al Mar hacia el sur → vía vieja junto a La Boquilla → Av. Santander. Supuesto.",
+        "Frecuencia: 18 recorridos al día «con frecuencia de 30 minutos dependiendo de las horas picos», de 5:25 a. m. a 6:17 p. m. Repartidos en esa franja salen cada 43 minutos en promedio.",
+        "Pasaje (Decreto 0016 de 2026): Cartagena – Manzanillo del Mar $4.100.",
+        "Longitud trazada: 64,4 km por vuelta (sin longitud oficial)."
+      ],
+      "sentidos": {
+        "circuito": [
+          {
+            "lugar": "San José de los Campanos"
+          },
+          {
+            "punto": [
+              -75.464028,
+              10.380569
+            ],
+            "nota": "Troncal de Occidente hacia El Amparo, frente a San José de los Campanos"
+          },
+          {
+            "punto": [
+              -75.480159,
+              10.391545
+            ],
+            "nota": "Av. Pedro de Heredia llegando a la glorieta de El Amparo"
+          },
+          {
+            "punto": [
+              -75.4867,
+              10.391785
+            ],
+            "nota": "Transversal 54 saliendo de la glorieta de El Amparo, hacia el occidente"
+          },
+          {
+            "punto": [
+              -75.499452,
+              10.389021
+            ],
+            "nota": "Transversal 54 hacia el occidente"
+          },
+          {
+            "punto": [
+              -75.50292,
+              10.388403
+            ],
+            "nota": "Transversal 54 en el CAI de Ceballos"
+          },
+          {
+            "punto": [
+              -75.504969,
+              10.388565
+            ],
+            "nota": "Diagonal 29B hacia el norte, entrada al Nuevo Bosque"
+          },
+          {
+            "via": "Diagonal 30",
+            "cerca": [
+              -75.5043,
+              10.395
+            ]
+          },
+          {
+            "via": "Carrera 51",
+            "cerca": [
+              -75.5026,
+              10.3979
+            ]
+          },
+          {
+            "punto": [
+              -75.50461,
+              10.40263
+            ],
+            "nota": "Calle 30 frente al Hospital Universitario"
+          },
+          {
+            "punto": [
+              -75.51282,
+              10.40702
+            ],
+            "nota": "Calle 30 (Carretera de Amberes)"
+          },
+          {
+            "punto": [
+              -75.517083,
+              10.409742
+            ],
+            "nota": "Av. Pedro de Heredia hacia el occidente, en el CAI de María Auxiliadora"
+          },
+          {
+            "punto": [
+              -75.52125,
+              10.4122
+            ],
+            "nota": "Rotonda El Prado"
+          },
+          {
+            "punto": [
+              -75.530308,
+              10.419591
+            ],
+            "nota": "Av. Pedro de Heredia hacia el Centro, en Pie de la Popa"
+          },
+          {
+            "punto": [
+              -75.540702,
+              10.426225
+            ],
+            "nota": "Av. Pedro de Heredia en Chambacú, hacia India Catalina"
+          },
+          {
+            "punto": [
+              -75.544704,
+              10.429003
+            ],
+            "nota": "Av. Rafael Núñez (Calle 40) hacia Las Tenazas"
+          },
+          {
+            "punto": [
+              -75.543663,
+              10.432394
+            ],
+            "nota": "Av. Santander pasando Las Tenazas, hacia Marbella"
+          },
+          {
+            "punto": [
+              -75.52943,
+              10.44005
+            ],
+            "nota": "Av. Santander hacia el norte, en Crespo"
+          },
+          {
+            "punto": [
+              -75.499297,
+              10.466374
+            ],
+            "nota": "Viaducto del Gran Manglar, calzada hacia el norte"
+          },
+          {
+            "punto": [
+              -75.48752,
+              10.47765
+            ],
+            "nota": "Viaducto, calzada hacia el norte"
+          },
+          {
+            "via": "Vía Manzanillo del Mar",
+            "cerca": [
+              -75.49,
+              10.5143
+            ]
+          },
+          {
+            "lugar": "Manzanillo del Mar"
+          },
+          {
+            "via": "Vía Manzanillo del Mar",
+            "cerca": [
+              -75.49,
+              10.5143
+            ]
+          },
+          {
+            "punto": [
+              -75.49359,
+              10.474015
+            ],
+            "nota": "Vía Barranquilla – Cartagena (vía vieja) hacia el sur, junto a La Boquilla"
+          },
+          {
+            "punto": [
+              -75.530106,
+              10.439701
+            ],
+            "nota": "Av. Santander hacia el sur, en Crespo"
+          },
+          {
+            "punto": [
+              -75.535027,
+              10.434578
+            ],
+            "nota": "Calle 47 desde la Av. Santander hacia Torices"
+          },
+          {
+            "punto": [
+              -75.537189,
+              10.430096
+            ],
+            "nota": "Carrera 14 (Calle Real de Torices)"
+          },
+          {
+            "punto": [
+              -75.540565,
+              10.423215
+            ],
+            "nota": "Calle Real del Espinal hacia el Reloj"
+          },
+          {
+            "punto": [
+              -75.53925,
+              10.42097
+            ],
+            "nota": "Calle 30 por San Felipe, hacia el oriente"
+          },
+          {
+            "punto": [
+              -75.538305,
+              10.42019
+            ],
+            "nota": "Carrera 18, de la Calle 30 a la Av. del Lago"
+          },
+          {
+            "punto": [
+              -75.532032,
+              10.414951
+            ],
+            "nota": "Av. del Lago (Calle 29B) hacia Bazurto"
+          },
+          {
+            "punto": [
+              -75.519326,
+              10.410812
+            ],
+            "nota": "Av. Pedro de Heredia hacia el oriente, en María Auxiliadora"
+          },
+          {
+            "punto": [
+              -75.51282,
+              10.40702
+            ],
+            "nota": "Calle 30 (Carretera de Amberes)"
+          },
+          {
+            "punto": [
+              -75.50461,
+              10.40263
+            ],
+            "nota": "Calle 30 frente al Hospital Universitario"
+          },
+          {
+            "via": "Carrera 51",
+            "cerca": [
+              -75.5026,
+              10.3979
+            ]
+          },
+          {
+            "punto": [
+              -75.503379,
+              10.389504
+            ],
+            "nota": "Diagonal 30, calzada hacia el sur, bajando a la Transversal 54"
+          },
+          {
+            "punto": [
+              -75.499519,
+              10.388885
+            ],
+            "nota": "Transversal 54 hacia el oriente"
+          },
+          {
+            "punto": [
+              -75.480202,
+              10.391484
+            ],
+            "nota": "Troncal de Occidente saliendo de la glorieta de El Amparo"
+          },
+          {
+            "punto": [
+              -75.464038,
+              10.38046
+            ],
+            "nota": "Troncal de Occidente hacia San José de los Campanos"
+          },
+          {
+            "lugar": "San José de los Campanos"
+          }
+        ]
+      },
+      "pasajes_rurales": {
+        "Manzanillo del Mar": 4100
+      }
+    },
+    {
+      "_id": "BVM",
+      "codigo": "Bayunca – Vía al Mar",
+      "nombre": "Bayunca – Vía al Mar",
+      "desde": "Arroyo Grande",
+      "hasta": "Centro (India Catalina)",
+      "modo": "bus",
+      "empresas": [
+        "RENACIENTE"
+      ],
+      "vehiculos": 9,
+      "fuente": {
+        "acto": "Comunicado n.º 1.689 de la Alcaldía de Cartagena (DATT)",
+        "fecha": "2024-08-28",
+        "url": "https://www.cartagena.gov.co/noticias/reestructura-recorrido-ruta-buses-transporte-publico-que-cubren-zona-norte-rural-cartagena-salen-arroyo-grande-toman-via-mar-hacia-avenida-santander",
+        "ruta_en_el_acto": "Arroyo Grande – Vía al Mar – Cartagena – Bayunca – Arroyo Grande"
+      },
+      "servicio": {
+        "inicio": "04:30",
+        "fin": "21:00",
+        "frecuencias": [
+          {
+            "desde": "04:30",
+            "hasta": "21:00",
+            "cada_min": 20
+          }
+        ]
+      },
+      "confianza": "media",
+      "notas": [
+        "Circuito de un solo sentido que reemplaza a BAY2 (Arroyo Grande) y BAY3 (Arroyo de Piedra) del Decreto 0769 de 2011. Lo reestructuró el DATT con la Empresa de Transportes Renaciente (comunicado n.º 1.689, 28 de agosto de 2024). El comunicado n.º 972 (17 de junio de 2025) dice que sigue operando: https://www.cartagena.gov.co/noticias/datt-impulsa-el-uso-ruta-bayunca-via-mar-para-una-mejor-movilidad",
+        "Recorrido del n.º 1.689: Terminal de Arroyo Grande → Arroyo de las Canoas → Arroyo de Piedra → Vía al Mar → La Boquilla → Av. Santander → Las Tenazas → Av. Rafael Núñez → India Catalina → Puerto Duro (Av. Luis Carlos López) → «hasta las antiguas Botas», gira a la izquierda en el Puente Heredia → Calle 30 → Reloj Solar → Mercado de Bazurto → Av. Pedro de Heredia → Bomba El Amparo → Troncal de Occidente → retorno de Santa Lucía → Transversal 54 (la Av. de La Cordialidad) → Terminal de Transportes → El Pozón → Urbanización India Catalina → Bicentenario → Cordialidad → Bayunca → vía a Pontezuela → Y de Marahuaco → Vía al Mar → Arroyo de Piedra → Arroyo de las Canoas → La Europa → Arroyo Grande.",
+        "Puente Heredia: se trazó por la calzada «Puente de Heredia» hacia el Pie de la Popa (vía OSM 325589691). OSM tiene al lado un segundo puente, rotulado «Calle de la Media Luna», que viene de Getsemaní: no se usa. No se pasa por la Calle de la Media Luna de Getsemaní ni por la Av. Venezuela.",
+        "«Las antiguas Botas» no se ubicó. «Reloj Solar» = Parque Reloj Solar (Calle 30, frente al Castillo de San Felipe). De la Calle 30 a Bazurto se siguió el patrón oficial: Carrera 18 → Av. del Lago.",
+        "Terminal de Arroyo Grande: centro del corregimiento, sobre la Vía al Mar. «La Europa» no se incluyó: el único La Europa de OSM (Las Europas) queda unos 4 km después de Arroyo Grande por la Vía al Mar.",
+        "Diferencias con el comunicado n.º 972: nombra «Punta de las Canoas» y «Punta Canoa» (Punta Canoa queda fuera de la Vía al Mar, hacia la costa), «Centro (Sector la Transformación)» y «Bomba El Gallo», y pone Pontezuela al comienzo. Se siguió el n.º 1.689, que es más detallado.",
+        "Servicio: de 4:30 a. m. a 9:00 p. m. (n.º 1.689), cada 20 minutos aproximadamente con 9 buses (n.º 972). El n.º 1.689 dice en cambio que el operador debía «aumentar en 9 vehículos más la flota»: no se sabe si 9 es la flota total. Salidas de la mañana publicadas en el n.º 972: 5:20, 5:30, 5:45, 6:00, 6:15, 6:30, 6:45, 7:00 y 7:47 a. m.",
+        "Tiempo: el n.º 1.689 da 1 h 20 min de recorrido; el n.º 972 dice que el viaje al Centro bajó de dos horas a 45 minutos y, en palabras del director del DATT, de 80 a 40 minutos. Con 101,5 km por vuelta, la 1 h 20 min debe ser un solo sentido.",
+        "Pasajes (Decreto 0016 de 2026, los mismos de BAY2 y BAY3): Arroyo Grande $5.600; Arroyo de Piedra y Arroyo de las Canoas $5.000; Bayunca y Pontezuela $4.200; La Boquilla $4.000, como la urbana. El n.º 972 dice que «hoy solo pagan 4 mil»; se dejan las tarifas del decreto.",
+        "Longitud trazada: 101,5 km por vuelta (sin longitud oficial; BAY2 tenía «83+600» km en el Decreto 0769 de 2011)."
+      ],
+      "sentidos": {
+        "circuito": [
+          {
+            "punto": [
+              -75.348,
+              10.656036
+            ],
+            "nota": "Terminal en Arroyo Grande (centro del corregimiento)"
+          },
+          {
+            "punto": [
+              -75.40638,
+              10.640597
+            ],
+            "nota": "Arroyo de las Canoas"
+          },
+          {
+            "punto": [
+              -75.447219,
+              10.608899
+            ],
+            "nota": "Arroyo de Piedra"
+          },
+          {
+            "punto": [
+              -75.49359,
+              10.474015
+            ],
+            "nota": "Vía Barranquilla – Cartagena (vía vieja) hacia el sur, junto a La Boquilla"
+          },
+          {
+            "punto": [
+              -75.530106,
+              10.439701
+            ],
+            "nota": "Av. Santander hacia el sur, en Crespo"
+          },
+          {
+            "punto": [
+              -75.544769,
+              10.429046
+            ],
+            "nota": "Av. Rafael Núñez (Calle 40) desde Las Tenazas hacia India Catalina; de ahí baja por la Av. Luis Carlos López (Puerto Duro)"
+          },
+          {
+            "punto": [
+              -75.542451,
+              10.422807
+            ],
+            "nota": "Puente Heredia, calzada hacia el Pie de la Popa (vía OSM 325589691)"
+          },
+          {
+            "punto": [
+              -75.54072,
+              10.42152
+            ],
+            "nota": "Calle 30 en el Reloj"
+          },
+          {
+            "punto": [
+              -75.53925,
+              10.42097
+            ],
+            "nota": "Calle 30 por San Felipe, hacia el oriente"
+          },
+          {
+            "punto": [
+              -75.538305,
+              10.42019
+            ],
+            "nota": "Carrera 18, de la Calle 30 a la Av. del Lago"
+          },
+          {
+            "punto": [
+              -75.532032,
+              10.414951
+            ],
+            "nota": "Av. del Lago (Calle 29B) hacia Bazurto"
+          },
+          {
+            "punto": [
+              -75.519326,
+              10.410812
+            ],
+            "nota": "Av. Pedro de Heredia hacia El Amparo, en María Auxiliadora"
+          },
+          {
+            "punto": [
+              -75.508032,
+              10.407326
+            ],
+            "nota": "Av. Pedro de Heredia hacia El Amparo, en España"
+          },
+          {
+            "punto": [
+              -75.500469,
+              10.405706
+            ],
+            "nota": "Av. Pedro de Heredia hacia El Amparo, en Los Ejecutivos"
+          },
+          {
+            "punto": [
+              -75.492046,
+              10.396499
+            ],
+            "nota": "Av. Pedro de Heredia hacia El Amparo"
+          },
+          {
+            "punto": [
+              -75.485787,
+              10.394283
+            ],
+            "nota": "Av. Pedro de Heredia llegando a El Amparo"
+          },
+          {
+            "punto": [
+              -75.48142,
+              10.39222
+            ],
+            "nota": "Troncal de Occidente pasando la glorieta de El Amparo"
+          },
+          {
+            "punto": [
+              -75.481074,
+              10.393
+            ],
+            "nota": "retorno de Santa Lucía"
+          },
+          {
+            "punto": [
+              -75.478713,
+              10.394841
+            ],
+            "nota": "Av. de La Cordialidad hacia el Terminal de Transportes"
+          },
+          {
+            "via": "Avenida de La Cordialidad",
+            "cerca": [
+              -75.459137,
+              10.402889
+            ]
+          },
+          {
+            "via": "Vía Cartagena - Bayunca",
+            "cerca": [
+              -75.400165,
+              10.524928
+            ]
+          },
+          {
+            "punto": [
+              -75.398912,
+              10.535543
+            ],
+            "nota": "Bayunca: Carrera 10, por donde la vía de Pontezuela sale de la Cordialidad"
+          },
+          {
+            "punto": [
+              -75.44067,
+              10.543707
+            ],
+            "nota": "Pontezuela, vía principal (Calle 3)"
+          },
+          {
+            "punto": [
+              -75.45118,
+              10.55723
+            ],
+            "nota": "Y de Marahuaco: de la vía de Pontezuela a la Vía al Mar"
+          },
+          {
+            "punto": [
+              -75.447219,
+              10.608899
+            ],
+            "nota": "Arroyo de Piedra"
+          },
+          {
+            "punto": [
+              -75.40638,
+              10.640597
+            ],
+            "nota": "Arroyo de las Canoas"
+          },
+          {
+            "punto": [
+              -75.348,
+              10.656036
+            ],
+            "nota": "Terminal en Arroyo Grande"
+          }
+        ]
+      },
+      "pasajes_rurales": {
+        "Arroyo Grande": 5600,
+        "Arroyo de Piedra": 5000,
+        "Arroyo de las Canoas": 5000,
+        "Bayunca y Pontezuela": 4200
+      }
+    },
+    {
+      "_id": "B15",
+      "codigo": "15",
+      "nombre": "Los Caracoles – Av. Pedro de Heredia – Centro",
+      "desde": "Bellavista (Los Caracoles)",
+      "hasta": "Centro",
+      "modo": "buseta",
+      "empresas": [
+        "Renaciente",
+        "Cootransurb",
+        "Montero",
+        "Vehitrans",
+        "Rodríguez Torices",
+        "Pemape"
+      ],
+      "vehiculos": 131,
+      "fuente": {
+        "acto": "Decreto 1061 de 2009 (modifica la ruta 15 del Decreto 545 de 1986)",
+        "fecha": "2009-09-09",
+        "archivo": "decreto-1061-2009.json",
+        "ruta_en_el_acto": "15",
+        "url": "https://www.openstreetmap.org/relation/21197710"
+      },
+      "servicio": {
+        "inicio": "05:00",
+        "fin": "21:59",
+        "frecuencias": [
+          {
+            "desde": "05:00",
+            "hasta": "05:59",
+            "cada_min": 20
+          },
+          {
+            "desde": "06:00",
+            "hasta": "06:59",
+            "cada_min": 2
+          },
+          {
+            "desde": "07:00",
+            "hasta": "07:59",
+            "cada_min": 1
+          },
+          {
+            "desde": "08:00",
+            "hasta": "18:59",
+            "cada_min": 2
+          },
+          {
+            "desde": "19:00",
+            "hasta": "19:59",
+            "cada_min": 3
+          },
+          {
+            "desde": "20:00",
+            "hasta": "20:59",
+            "cada_min": 4
+          },
+          {
+            "desde": "21:00",
+            "hasta": "21:59",
+            "cada_min": 20
+          }
+        ],
+        "tiempo_vuelta_min": 120
+      },
+      "confianza": "media",
+      "notas": [
+        "El recorrido exacto no está en un acto reciente: el último es el Decreto 1061 de 2009, que la hacía circular desde Membrillal. Según las fuentes recientes ya no entra a Membrillal.",
+        "Ida según la relación 21197710 de OpenStreetMap, «Caracoles R-15» (versión 2, mapeada en campo en agosto de 2026, ODbL; fuente.url): Bellavista (Calle 7A, Carrera 58A) → Vía Mamonal → Carrera 57D → Transversal 56 → Diagonal 49 → Transversal 54 → vuelta por la Av. de La Cordialidad en El Amparo → Av. Pedro de Heredia → Rotonda El Prado → Chambacú. La relación va en un solo sentido y mide unos 12,9 km.",
+        "La relación dice «from Membrillal», pero su trazo empieza en Bellavista; se siguió el trazo.",
+        "Centro, según el patrón oficial: India Catalina → Av. Rafael Núñez → Las Tenazas → Av. Santander → Calle 47 → Carrera 14 (Calle Real de Torices) → Calle Real del Espinal → Calle 30 → Carrera 18 → Av. del Lago → Bazurto. Coincide con el Centro del Decreto 1061 de 2009 hasta la Calle 30.",
+        "Regreso: la relación no lo tiene. Se tomó el inverso por la Av. Pedro de Heredia hasta El Amparo → Transversal 54 → Diagonal 49 → Transversal 56 → Carrera 57D → Vía Mamonal → Carrera 57 → Carrera 58A → Calle 7A. La vuelta final en la Calle 7A, junto a la Vía Mamonal, es un remate de terminal aproximado. Supuesto.",
+        "Fuente: fuente.url apunta a la relación de OSM, de donde sale el recorrido. El acto vigente sigue siendo el Decreto 1061 de 2009. El horario (05:00–21:59), las frecuencias y el tiempo de vuelta (120 min) vienen de la ruta 15 del Decreto 545 de 1986, que el parágrafo del 1061 deja vigentes. Se quitó la longitud del acto (37,13 km): era la del circuito desde Membrillal.",
+        "Vehículos: la hoja «CAPACIDAD ASIGNADA POR EMPRESA» del DATT da 131 para la ruta 15 (Renaciente 7, Cootransurb 101, Montero 5, Vehitrans 2, Rodríguez Torices 8, Pemape 8). El acto fijaba como máximo 63 (Cootransurb 34).",
+        "Operador: la relación de OSM nombra a «ETrans LTDA», que no está en la lista de empresas del DATT para esta ruta.",
+        "Longitud trazada: 28,3 km por vuelta; la relación de OSM, solo de ida, mide unos 12,9 km."
+      ],
+      "sentidos": {
+        "circuito": [
+          {
+            "punto": [
+              -75.5046,
+              10.37267
+            ],
+            "nota": "Bellavista: Calle 7A junto a la Vía Mamonal, donde empieza la relación OSM 21197710"
+          },
+          {
+            "punto": [
+              -75.500186,
+              10.37434
+            ],
+            "nota": "Carrera 58A (Bellavista)"
+          },
+          {
+            "punto": [
+              -75.497334,
+              10.379114
+            ],
+            "nota": "Carrera 57D"
+          },
+          {
+            "punto": [
+              -75.494401,
+              10.38468
+            ],
+            "nota": "Carrera 57D"
+          },
+          {
+            "punto": [
+              -75.49317,
+              10.38672
+            ],
+            "nota": "Transversal 56"
+          },
+          {
+            "punto": [
+              -75.491642,
+              10.389642
+            ],
+            "nota": "Diagonal 49 (Los Caracoles)"
+          },
+          {
+            "punto": [
+              -75.485349,
+              10.392233
+            ],
+            "nota": "Transversal 54 hacia El Amparo"
+          },
+          {
+            "punto": [
+              -75.480869,
+              10.39382
+            ],
+            "nota": "vuelta en El Amparo hacia la Av. de La Cordialidad, como en la relación"
+          },
+          {
+            "punto": [
+              -75.49184,
+              10.396675
+            ],
+            "nota": "Av. Pedro de Heredia hacia el Centro, saliendo de El Amparo"
+          },
+          {
+            "punto": [
+              -75.500382,
+              10.40584
+            ],
+            "nota": "Av. Pedro de Heredia hacia el Centro, en Los Ejecutivos"
+          },
+          {
+            "punto": [
+              -75.512998,
+              10.408903
+            ],
+            "nota": "Av. Pedro de Heredia hacia el Centro, en España"
+          },
+          {
+            "punto": [
+              -75.52125,
+              10.4122
+            ],
+            "nota": "Rotonda El Prado"
+          },
+          {
+            "punto": [
+              -75.530308,
+              10.419591
+            ],
+            "nota": "Av. Pedro de Heredia hacia el Centro, en Pie de la Popa"
+          },
+          {
+            "punto": [
+              -75.540702,
+              10.426225
+            ],
+            "nota": "Av. Pedro de Heredia en Chambacú, hacia India Catalina"
+          },
+          {
+            "punto": [
+              -75.544704,
+              10.429003
+            ],
+            "nota": "Av. Rafael Núñez (Calle 40) hacia Las Tenazas"
+          },
+          {
+            "punto": [
+              -75.543663,
+              10.432394
+            ],
+            "nota": "Av. Santander pasando Las Tenazas, hacia Marbella"
+          },
+          {
+            "punto": [
+              -75.535027,
+              10.434578
+            ],
+            "nota": "Calle 47 desde la Av. Santander hacia Torices"
+          },
+          {
+            "punto": [
+              -75.537189,
+              10.430096
+            ],
+            "nota": "Carrera 14 (Calle Real de Torices)"
+          },
+          {
+            "punto": [
+              -75.540565,
+              10.423215
+            ],
+            "nota": "Calle Real del Espinal hacia el Reloj"
+          },
+          {
+            "punto": [
+              -75.53925,
+              10.42097
+            ],
+            "nota": "Calle 30 por San Felipe, hacia el oriente"
+          },
+          {
+            "punto": [
+              -75.538305,
+              10.42019
+            ],
+            "nota": "Carrera 18, de la Calle 30 a la Av. del Lago"
+          },
+          {
+            "punto": [
+              -75.532032,
+              10.414951
+            ],
+            "nota": "Av. del Lago (Calle 29B) hacia Bazurto"
+          },
+          {
+            "punto": [
+              -75.519326,
+              10.410812
+            ],
+            "nota": "Av. Pedro de Heredia hacia El Amparo, en María Auxiliadora"
+          },
+          {
+            "punto": [
+              -75.508032,
+              10.407326
+            ],
+            "nota": "Av. Pedro de Heredia hacia El Amparo, en España"
+          },
+          {
+            "punto": [
+              -75.500469,
+              10.405706
+            ],
+            "nota": "Av. Pedro de Heredia hacia El Amparo, en Los Ejecutivos"
+          },
+          {
+            "punto": [
+              -75.492046,
+              10.396499
+            ],
+            "nota": "Av. Pedro de Heredia hacia El Amparo"
+          },
+          {
+            "punto": [
+              -75.485787,
+              10.394283
+            ],
+            "nota": "Av. Pedro de Heredia llegando a El Amparo"
+          },
+          {
+            "punto": [
+              -75.483835,
+              10.39298
+            ],
+            "nota": "Transversal 54 saliendo de la glorieta de El Amparo, hacia el occidente"
+          },
+          {
+            "punto": [
+              -75.491511,
+              10.390356
+            ],
+            "nota": "Transversal 54 llegando a la Diagonal 49"
+          },
+          {
+            "punto": [
+              -75.491642,
+              10.389642
+            ],
+            "nota": "Diagonal 49 (Los Caracoles)"
+          },
+          {
+            "punto": [
+              -75.49317,
+              10.38672
+            ],
+            "nota": "Transversal 56"
+          },
+          {
+            "punto": [
+              -75.494401,
+              10.38468
+            ],
+            "nota": "Carrera 57D"
+          },
+          {
+            "punto": [
+              -75.497334,
+              10.379114
+            ],
+            "nota": "Carrera 57D"
+          },
+          {
+            "punto": [
+              -75.500186,
+              10.37434
+            ],
+            "nota": "Carrera 58A (Bellavista)"
+          },
+          {
+            "punto": [
+              -75.5015,
+              10.37243
+            ],
+            "nota": "Calle 7A hacia la Vía Mamonal"
+          },
+          {
+            "punto": [
+              -75.5046,
+              10.37267
+            ],
+            "nota": "Bellavista: Calle 7A junto a la Vía Mamonal"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "B25",
+      "codigo": "25",
+      "nombre": "Socorro – Bosque – Manga – Castillogrande",
+      "desde": "El Socorro",
+      "hasta": "Castillogrande",
+      "modo": "buseta",
+      "empresas": [
+        "RENACIENTE",
+        "COOTRANSURB",
+        "MONTERO",
+        "VEHITRANS",
+        "RODRÍGUEZ TORICES",
+        "PEMAPE",
+        "CASTELLANOS"
+      ],
+      "vehiculos": 90,
+      "fuente": {
+        "acto": "Decreto 383 de 1989",
+        "fecha": "1989-10-10",
+        "archivo": "decreto-383-1989.json",
+        "ruta_en_el_acto": "25"
+      },
+      "servicio": {
+        "inicio": "05:00",
+        "fin": "21:50",
+        "frecuencias": [
+          {
+            "desde": "06:00",
+            "hasta": "08:59",
+            "cada_min": 2
+          },
+          {
+            "desde": "09:00",
+            "hasta": "10:59",
+            "cada_min": 3
+          },
+          {
+            "desde": "11:00",
+            "hasta": "14:59",
+            "cada_min": 2
+          },
+          {
+            "desde": "15:00",
+            "hasta": "16:59",
+            "cada_min": 3
+          },
+          {
+            "desde": "17:00",
+            "hasta": "18:59",
+            "cada_min": 2
+          },
+          {
+            "desde": "19:00",
+            "hasta": "20:00",
+            "cada_min": 3
+          }
+        ],
+        "tiempo_vuelta_min": 80,
+        "longitud_km_acto": 34
+      },
+      "confianza": "media",
+      "notas": [
+        "Centro: el tramo del Centro se ajustó al patrón oficial de 2024–2026 porque el acto original usaba vías que hoy son de Transcaribe (carriles exclusivos del Decreto 1506 de 2015). El acto de 1989 iba por la Av. Venezuela, el Reloj Público y la Av. Blas de Lezo, entraba a Bocagrande por la Av. San Martín y volvía por el Camellón de los Mártires y la Av. Daniel Lemaitre.",
+        "Circuito del art. 1 del Decreto 383 de 1989 (ruta 25), «Buses y Busetas», nivel Ejecutivo. Se cambió el nombre (antes «Socorro – Blas de Lezo – Bosque – Manga – Castillogrande»): ya no pasa por la Av. Blas de Lezo.",
+        "Terminal «barrio El Socorro (Jardines de Cartagena), Carrera 77»: en OSM la Carrera 77 solo existe al sur de la Calle 5 (Los Jardines). Se puso en el cruce de la Calle 15 con la Carrera 80, donde la avenida principal de El Socorro llega a la Calle 15. Aproximado.",
+        "«calle [dudoso: 15 o 13] (Av. El Socorro)»: se tomó la Calle 15, la vía terciaria que llega a la Av. Kennedy.",
+        "«carretera del Bosque (Transversal 54), carretera del Bosque (calle 21)»: hacia el centro OSM solo tiene la Diagonal 21 (Corredor Vial) en sentido sur, así que la ida sube por la Diagonal 22 (Av. Crisanto Luque) hasta el Puente de Bazurto; el regreso baja por el Corredor Vial.",
+        "«Cuarta Avenida de Manga, Av. del Lago de Manga, (puente Las Palmas) Cra. 17»: Calle 29 → Carrera 17 → Puente de Manga (el Puente Las Palmas) → Carrera 17 hasta la Av. Pedro de Heredia en Chambacú.",
+        "Centro y Bocagrande, según el patrón oficial: Chambacú → India Catalina → Av. Rafael Núñez → Las Tenazas → Av. Santander → Glorieta de El Limbo → Carrera 1 → Calle 4 (Decreto 0833 de 2016) → Carrera 6 → Av. Piñango (Calle 5A) hasta el Club Naval de Castillogrande; vuelta por la Carrera 14 y la Calle 6 → Av. Piñango → Carrera 6 → Calle 7 → Carrera 3 → calzada este de la Av. San Martín → El Limbo → Av. Santander.",
+        "Regreso a Manga: no está documentado en ninguna fuente reciente. Se resolvió con la salida del patrón oficial: Av. Santander → Calle 47 → Carrera 14 (Torices) → Calle Real del Espinal → Reloj Floral → Marginal de San Lázaro → Puente de Manga. Desde ahí sigue como el acto: «Cra. 17 (Puente Las Palmas), bajos Puente Román, Calle 25 (Manga), Carrera 23, calle 26, Carrera 25, calle 28». Bajo el Puente Román se usa la gaza sin nombre de OSM. Supuesto.",
+        "Transversal 54 hacia el oriente entre El Bosque y Los Corales: OSM solo tiene la calzada hacia el occidente; OSRM usa calles paralelas (Diagonales 23B, 24, 29B y 30). Probable vacío de OSM.",
+        "Empresas hoy (DATT): Renaciente 6, Cootransurb 6, Montero 30, Vehitrans 6, Rodríguez Torices 6, Pemape 30, Castellanos (Etul) 6.",
+        "La tabla de frecuencias empieza a las 06:00 aunque la jornada empieza a las 05:00; el «8» del tiempo de recorrido sale tenue.",
+        "Longitud trazada: 40,5 km frente a 34 km del acto (80 min)."
+      ],
+      "sentidos": {
+        "circuito": [
+          {
+            "cruce": [
+              "Calle 15",
+              "Carrera 80"
+            ]
+          },
+          {
+            "cruce": [
+              "Calle 15",
+              "Avenida John F. Kennedy"
+            ]
+          },
+          {
+            "punto": [
+              -75.485547,
+              10.386473
+            ],
+            "nota": "Av. Kennedy, calzada hacia el norte"
+          },
+          {
+            "punto": [
+              -75.50523,
+              10.387966
+            ],
+            "nota": "Transversal 54 (Av. El Bosque), calzada hacia el occidente"
+          },
+          {
+            "punto": [
+              -75.517534,
+              10.395707
+            ],
+            "nota": "Diagonal 22 (Av. Crisanto Luque) hacia el norte: la Diagonal 21 solo va hacia el sur"
+          },
+          {
+            "punto": [
+              -75.5257,
+              10.40635
+            ],
+            "nota": "Puente de Bazurto hacia Manga"
+          },
+          {
+            "via": "Calle 29",
+            "cerca": [
+              -75.5365,
+              10.415
+            ]
+          },
+          {
+            "via": "Puente de Manga",
+            "cerca": [
+              -75.5408,
+              10.4196
+            ]
+          },
+          {
+            "via": "Carrera 17",
+            "cerca": [
+              -75.5395,
+              10.4232
+            ]
+          },
+          {
+            "punto": [
+              -75.541204,
+              10.426639
+            ],
+            "nota": "Av. Pedro de Heredia hacia el occidente, en Chambacú"
+          },
+          {
+            "punto": [
+              -75.544704,
+              10.429003
+            ],
+            "nota": "Av. Rafael Núñez (Calle 40) hacia Las Tenazas"
+          },
+          {
+            "punto": [
+              -75.546272,
+              10.431465
+            ],
+            "nota": "Av. Santander en Las Tenazas, hacia Bocagrande"
+          },
+          {
+            "punto": [
+              -75.553185,
+              10.42043
+            ],
+            "nota": "Av. Santander hacia El Limbo"
+          },
+          {
+            "punto": [
+              -75.552172,
+              10.417932
+            ],
+            "nota": "Carrera 1 saliendo de la glorieta de El Limbo"
+          },
+          {
+            "via": "Carrera 1",
+            "cerca": [
+              -75.5559,
+              10.4069
+            ]
+          },
+          {
+            "punto": [
+              -75.5599,
+              10.39828
+            ],
+            "nota": "Calle 4, de la Carrera 1 a la Carrera 3"
+          },
+          {
+            "punto": [
+              -75.55859,
+              10.39651
+            ],
+            "nota": "Calle 4 hacia la Carrera 6"
+          },
+          {
+            "via": "Avenida Pinango",
+            "cerca": [
+              -75.5545,
+              10.3963
+            ]
+          },
+          {
+            "via": "Avenida Pinango",
+            "cerca": [
+              -75.5515,
+              10.3945
+            ]
+          },
+          {
+            "via": "Avenida Pinango",
+            "cerca": [
+              -75.548,
+              10.3924
+            ]
+          },
+          {
+            "punto": [
+              -75.546573,
+              10.392668
+            ],
+            "nota": "cruce de la Carrera 14 con la Calle 6, vuelta junto al Club Naval de Castillogrande"
+          },
+          {
+            "via": "Avenida Pinango",
+            "cerca": [
+              -75.5495,
+              10.3932
+            ]
+          },
+          {
+            "via": "Avenida Pinango",
+            "cerca": [
+              -75.5525,
+              10.395
+            ]
+          },
+          {
+            "via": "Avenida Pinango",
+            "cerca": [
+              -75.555,
+              10.3966
+            ]
+          },
+          {
+            "punto": [
+              -75.55484,
+              10.402255
+            ],
+            "nota": "Carrera 3 hacia la Av. San Martín"
+          },
+          {
+            "punto": [
+              -75.550379,
+              10.411507
+            ],
+            "nota": "Av. San Martín, calzada este (hacia El Limbo)"
+          },
+          {
+            "punto": [
+              -75.553105,
+              10.42046
+            ],
+            "nota": "Av. Santander saliendo de El Limbo hacia Las Tenazas"
+          },
+          {
+            "punto": [
+              -75.546217,
+              10.431399
+            ],
+            "nota": "Av. Santander en Las Tenazas, hacia Marbella"
+          },
+          {
+            "punto": [
+              -75.535027,
+              10.434578
+            ],
+            "nota": "Calle 47 desde la Av. Santander hacia Torices"
+          },
+          {
+            "punto": [
+              -75.537189,
+              10.430096
+            ],
+            "nota": "Carrera 14 (Calle Real de Torices)"
+          },
+          {
+            "punto": [
+              -75.540565,
+              10.423215
+            ],
+            "nota": "Calle Real del Espinal hacia el Reloj"
+          },
+          {
+            "via": "Marginal de San Lazaro",
+            "cerca": [
+              -75.5412,
+              10.4205
+            ]
+          },
+          {
+            "via": "Puente de Manga",
+            "cerca": [
+              -75.5408,
+              10.4196
+            ]
+          },
+          {
+            "punto": [
+              -75.54407,
+              10.41674
+            ],
+            "nota": "gaza sin nombre bajo el Puente Román (Carrera 17 → Calle 25 de Manga)"
+          },
+          {
+            "via": "Calle 25",
+            "cerca": [
+              -75.54,
+              10.414
+            ]
+          },
+          {
+            "via": "Carrera 23",
+            "cerca": [
+              -75.537,
+              10.4105
+            ]
+          },
+          {
+            "via": "Calle 26",
+            "cerca": [
+              -75.5352,
+              10.4096
+            ]
+          },
+          {
+            "via": "Carrera 25",
+            "cerca": [
+              -75.534,
+              10.4097
+            ]
+          },
+          {
+            "via": "Calle 28",
+            "cerca": [
+              -75.532,
+              10.4088
+            ]
+          },
+          {
+            "punto": [
+              -75.5257,
+              10.4058
+            ],
+            "nota": "Puente de Bazurto desde Manga"
+          },
+          {
+            "via": "Corredor Vial de Cartagena",
+            "cerca": [
+              -75.5228,
+              10.3965
+            ]
+          },
+          {
+            "punto": [
+              -75.485736,
+              10.386102
+            ],
+            "nota": "Av. Kennedy, calzada hacia el sur"
+          },
+          {
+            "cruce": [
+              "Avenida John F. Kennedy",
+              "Calle 15"
+            ]
+          },
+          {
+            "cruce": [
+              "Calle 15",
+              "Carrera 80"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "_id": "B34",
+      "codigo": "34",
+      "nombre": "Pasacaballos – Centro",
+      "desde": "Pasacaballos",
+      "hasta": "Centro",
+      "modo": "buseta",
+      "empresas": [
+        "Renaciente"
+      ],
+      "vehiculos": 60,
+      "fuente": {
+        "acto": "Decreto 683 de 1990",
+        "fecha": "1990-11-07",
+        "archivo": "decreto-683-1990.json",
+        "ruta_en_el_acto": "33"
+      },
+      "servicio": {},
+      "confianza": "media",
+      "notas": [
+        "Centro: el tramo del Centro se ajustó al patrón oficial de 2024–2026 porque el acto original usaba vías que hoy son de Transcaribe (carriles exclusivos del Decreto 1506 de 2015). El acto de 1990 entraba por la Av. Luis Carlos López, el Puente Heredia y la Calle 30 (Pie de la Popa); con los sentidos actuales eso obligaba a pasar por la Calle de la Media Luna y la Av. Daniel Lemaitre.",
+        "Numeración: el DATT llama a esta ruta 34, pero el acto que la crea es el art. 3.º del Decreto 683 de 1990, como ruta 33. La ruta 34 de ese decreto es la de la Urbanización 11 de Noviembre. Coinciden el recorrido Pasacaballos–Centro y el máximo de 60 vehículos.",
+        "El acto no fija terminal, horario, frecuencias ni tiempo de recorrido: los deja al DATT. Por eso «servicio» va vacío. El circuito empieza y termina en el centro de Pasacaballos, en un punto aproximado.",
+        "Ida, como el acto: Carretera de Mamonal → Carretera del Bosque (Transversal 54) → Av. Crisanto Luque → bajos del puente de Bazurto → «carretera principal de La Esperanza, La María y San Francisco» (Carrera 30) → Daniel Lemaitre (el barrio) → Carrera 17 de Torices.",
+        "Centro, según el patrón oficial: Carrera 17 → Calle 43 → Carrera 14 → Av. Pedro de Heredia en Chambacú → India Catalina. Retorno corto: Av. Rafael Núñez → Las Tenazas → Av. Santander → Calle 47 → Carrera 14 → Calle Real del Espinal → Calle 30 (Pie de la Popa) → Carrera 18 → Av. del Lago → Bazurto.",
+        "Regreso, como el acto: Bazurto → Av. Crisanto Luque «hasta Purina» → Carretera del Bosque → Carretera de Mamonal. No se ubicó la planta Purina: se tomó la Crisanto Luque hasta cerca de la Transversal 54. En la Crisanto Luque hacia el sur OSRM se desvía por la Transversal 35 y, más abajo, por el Corredor Vial y la Transversal 45A (tramos cortos); así es como OSM dibuja esa calzada.",
+        "Regreso por la Vía Mamonal: OSRM no deja bajar por la calzada sur entre Bellavista y Puerta de Hierro (pasó lo mismo en la B16). El trazo sale por la Calle 7A y la Calle 70 (Villa Rosa, Henequén), pasa por Arroz Barato y Policarpa y toma la Variante hasta la glorieta. Lo más probable es que el bus real baje por la Vía Mamonal: ese tramo del regreso es dudoso.",
+        "Modo «buseta»: el acto admite «buses ejecutivos y ordinarios y busetas y microbuses» y no adjudica empresas. Hoy el DATT asigna los 60 vehículos a Renaciente.",
+        "Longitud trazada: 52,6 km por vuelta; el acto no da longitud."
+      ],
+      "sentidos": {
+        "circuito": [
+          {
+            "punto": [
+              -75.5166,
+              10.2835
+            ],
+            "nota": "Pasacaballos (el acto no fija el terminal)"
+          },
+          {
+            "via": "Vía Mamonal",
+            "cerca": [
+              -75.503,
+              10.32
+            ]
+          },
+          {
+            "punto": [
+              -75.50629,
+              10.36615
+            ],
+            "nota": "Carretera de Mamonal en Albornoz, calzada hacia el Bosque"
+          },
+          {
+            "punto": [
+              -75.51713,
+              10.39432
+            ],
+            "nota": "Av. Crisanto Luque (Diagonal 22), calzada hacia Bazurto"
+          },
+          {
+            "via": "Carrera 30",
+            "cerca": [
+              -75.519,
+              10.424
+            ]
+          },
+          {
+            "via": "Carrera 17",
+            "cerca": [
+              -75.525,
+              10.4365
+            ]
+          },
+          {
+            "via": "Carrera 17",
+            "cerca": [
+              -75.5345,
+              10.43
+            ]
+          },
+          {
+            "punto": [
+              -75.537189,
+              10.430096
+            ],
+            "nota": "Carrera 14 (Torices) hacia Chambacú"
+          },
+          {
+            "punto": [
+              -75.540702,
+              10.426225
+            ],
+            "nota": "Av. Pedro de Heredia en Chambacú, hacia India Catalina"
+          },
+          {
+            "punto": [
+              -75.544704,
+              10.429003
+            ],
+            "nota": "Av. Rafael Núñez (Calle 40) hacia Las Tenazas"
+          },
+          {
+            "punto": [
+              -75.543663,
+              10.432394
+            ],
+            "nota": "Av. Santander pasando Las Tenazas, hacia Marbella"
+          },
+          {
+            "punto": [
+              -75.535027,
+              10.434578
+            ],
+            "nota": "Calle 47 desde la Av. Santander hacia Torices"
+          },
+          {
+            "punto": [
+              -75.537189,
+              10.430096
+            ],
+            "nota": "Carrera 14 (Calle Real de Torices)"
+          },
+          {
+            "punto": [
+              -75.540565,
+              10.423215
+            ],
+            "nota": "Calle Real del Espinal hacia el Reloj"
+          },
+          {
+            "punto": [
+              -75.53925,
+              10.42097
+            ],
+            "nota": "Calle 30 por San Felipe, hacia el oriente"
+          },
+          {
+            "punto": [
+              -75.538305,
+              10.42019
+            ],
+            "nota": "Carrera 18, de la Calle 30 a la Av. del Lago"
+          },
+          {
+            "punto": [
+              -75.532032,
+              10.414951
+            ],
+            "nota": "Av. del Lago (Calle 29B) hacia Bazurto"
+          },
+          {
+            "punto": [
+              -75.521754,
+              10.409133
+            ],
+            "nota": "Av. Crisanto Luque hacia el sur, saliendo de Bazurto"
+          },
+          {
+            "punto": [
+              -75.51722,
+              10.39435
+            ],
+            "nota": "Av. Crisanto Luque, calzada hacia el Bosque, llegando a Purina"
+          },
+          {
+            "via": "Vía Mamonal",
+            "cerca": [
+              -75.503,
+              10.32
+            ]
+          },
+          {
+            "punto": [
+              -75.5166,
+              10.2835
+            ],
+            "nota": "Pasacaballos"
+          }
+        ]
+      },
+      "pasajes_rurales": {
+        "Pasacaballos": 4100
+      }
+    },
+    {
+      "_id": "B46",
+      "codigo": "46",
+      "nombre": "San José de los Campanos – Av. Pedro de Heredia – Bocagrande",
+      "desde": "San José de los Campanos",
+      "hasta": "Bocagrande",
+      "modo": "buseta",
+      "empresas": [
+        "VEHITRANS"
+      ],
+      "vehiculos": 29,
+      "fuente": {
+        "acto": "Resolución 1826 de 1997",
+        "fecha": "1997-07-29",
+        "archivo": "resolucion-1826-1997.json",
+        "ruta_en_el_acto": "46"
+      },
+      "servicio": {
+        "inicio": "05:50",
+        "fin": "22:30",
+        "frecuencias": [
+          {
+            "desde": "05:50",
+            "hasta": "08:30",
+            "cada_min": 5
+          },
+          {
+            "desde": "08:31",
+            "hasta": "11:30",
+            "cada_min": 8
+          },
+          {
+            "desde": "11:31",
+            "hasta": "12:30",
+            "cada_min": 5
+          },
+          {
+            "desde": "12:31",
+            "hasta": "13:30",
+            "cada_min": 8
+          },
+          {
+            "desde": "13:31",
+            "hasta": "14:30",
+            "cada_min": 5
+          },
+          {
+            "desde": "14:31",
+            "hasta": "17:30",
+            "cada_min": 8
+          },
+          {
+            "desde": "17:31",
+            "hasta": "19:30",
+            "cada_min": 5
+          },
+          {
+            "desde": "19:31",
+            "hasta": "22:30",
+            "cada_min": 8
+          }
+        ],
+        "tiempo_vuelta_min": 100
+      },
+      "confianza": "media",
+      "notas": [
+        "Centro: el tramo del Centro se ajustó al patrón oficial de 2024–2026 porque el acto original usaba vías que hoy son de Transcaribe (carriles exclusivos del Decreto 1506 de 2015). La resolución de 1997 entraba a Bocagrande por la Av. San Martín y volvía por la Av. Blas de Lezo, el Camellón de los Mártires y la Av. Daniel Lemaitre.",
+        "Resolución 1826 de 1997, ruta 46, adjudicada a Vehitrans; «Buses y Busetas», «Ejecutivo y de lujo con aire acondicionado». El DATT la llama «… – Centro», pero el recorrido adjudicado llega a Bocagrande.",
+        "Terminal «Manzana G, Lote 139» de San José de los Campanos: se puso en el punto del barrio en OSM; sale y llega a la Troncal por la Calle 39 y la Carrera 100. Aproximado.",
+        "Glorieta de El Amparo → Transversal 54 → «entrada principal del Nuevo Bosque (manzana 73)» → «Diagonal 52»: es la Transversal 52 de OSM, hasta la Av. Crisanto Luque. Su tramo oriental figura de sentido único hacia el oriente, así que OSRM entra desde la T54 por la Diagonal 23B, la Transversal 53C y la Diagonal 24.",
+        "Crisanto Luque → Mercado de Bazurto → Av. Pedro de Heredia: el empalme lo hace OSRM por la Carrera 22 y la Carrera 29A en la Rotonda El Prado.",
+        "Centro y Bocagrande, según el patrón oficial: Av. Pedro de Heredia → India Catalina → Av. Rafael Núñez (la «Av. de El Cabrero» del acto) → Las Tenazas → Av. Santander → Glorieta de El Limbo → Carrera 1 → Calle 4 → Carrera 3 (la «Avenida Tercera» que lleva a la Infantería de Marina) → calzada este de la Av. San Martín (Decreto 0833 de 2016) → El Limbo → Av. Santander.",
+        "Regreso, según el patrón oficial: Av. Santander → Calle 47 → Carrera 14 (Torices) → Calle Real del Espinal → Calle 30 → Carrera 18 → Av. del Lago → Bazurto → Av. Pedro de Heredia → Bomba El Amparo → Troncal de Occidente.",
+        "Empresa hoy (DATT): Vehitrans 29. El acto fija capacidad mínima 24 y máxima 29 vehículos.",
+        "Longitud trazada: 38,8 km por vuelta; el acto no da longitud (100 min por vuelta)."
+      ],
+      "sentidos": {
+        "circuito": [
+          {
+            "lugar": "San José de los Campanos"
+          },
+          {
+            "punto": [
+              -75.464028,
+              10.380569
+            ],
+            "nota": "Troncal de Occidente hacia El Amparo, frente a San José de los Campanos"
+          },
+          {
+            "punto": [
+              -75.480159,
+              10.391545
+            ],
+            "nota": "Av. Pedro de Heredia llegando a la glorieta de El Amparo"
+          },
+          {
+            "punto": [
+              -75.4867,
+              10.391785
+            ],
+            "nota": "Transversal 54 saliendo de la glorieta de El Amparo, hacia el occidente"
+          },
+          {
+            "punto": [
+              -75.50523,
+              10.387966
+            ],
+            "nota": "Transversal 54 (Av. El Bosque), calzada hacia el occidente"
+          },
+          {
+            "via": "Transversal 52",
+            "cerca": [
+              -75.5118,
+              10.39
+            ]
+          },
+          {
+            "via": "Transversal 52",
+            "cerca": [
+              -75.515,
+              10.3917
+            ]
+          },
+          {
+            "punto": [
+              -75.517534,
+              10.395707
+            ],
+            "nota": "Diagonal 22 (Av. Crisanto Luque) hacia el norte: la Diagonal 21 solo va hacia el sur"
+          },
+          {
+            "punto": [
+              -75.524049,
+              10.413924
+            ],
+            "nota": "Av. Pedro de Heredia hacia el occidente, en Bazurto"
+          },
+          {
+            "punto": [
+              -75.530308,
+              10.419591
+            ],
+            "nota": "Av. Pedro de Heredia hacia el Centro, en Pie de la Popa"
+          },
+          {
+            "punto": [
+              -75.540702,
+              10.426225
+            ],
+            "nota": "Av. Pedro de Heredia en Chambacú, hacia India Catalina"
+          },
+          {
+            "punto": [
+              -75.544704,
+              10.429003
+            ],
+            "nota": "Av. Rafael Núñez (Calle 40) hacia Las Tenazas"
+          },
+          {
+            "punto": [
+              -75.546272,
+              10.431465
+            ],
+            "nota": "Av. Santander en Las Tenazas, hacia Bocagrande"
+          },
+          {
+            "punto": [
+              -75.553185,
+              10.42043
+            ],
+            "nota": "Av. Santander hacia El Limbo"
+          },
+          {
+            "punto": [
+              -75.552172,
+              10.417932
+            ],
+            "nota": "Carrera 1 saliendo de la glorieta de El Limbo"
+          },
+          {
+            "via": "Carrera 1",
+            "cerca": [
+              -75.5559,
+              10.4069
+            ]
+          },
+          {
+            "punto": [
+              -75.5599,
+              10.39828
+            ],
+            "nota": "Calle 4, de la Carrera 1 a la Carrera 3"
+          },
+          {
+            "punto": [
+              -75.55484,
+              10.402255
+            ],
+            "nota": "Carrera 3 hacia la Av. San Martín"
+          },
+          {
+            "punto": [
+              -75.550379,
+              10.411507
+            ],
+            "nota": "Av. San Martín, calzada este (hacia El Limbo)"
+          },
+          {
+            "punto": [
+              -75.553105,
+              10.42046
+            ],
+            "nota": "Av. Santander saliendo de El Limbo hacia Las Tenazas"
+          },
+          {
+            "punto": [
+              -75.546217,
+              10.431399
+            ],
+            "nota": "Av. Santander en Las Tenazas, hacia Marbella"
+          },
+          {
+            "punto": [
+              -75.535027,
+              10.434578
+            ],
+            "nota": "Calle 47 desde la Av. Santander hacia Torices"
+          },
+          {
+            "punto": [
+              -75.537189,
+              10.430096
+            ],
+            "nota": "Carrera 14 (Calle Real de Torices)"
+          },
+          {
+            "punto": [
+              -75.540565,
+              10.423215
+            ],
+            "nota": "Calle Real del Espinal hacia el Reloj"
+          },
+          {
+            "punto": [
+              -75.53925,
+              10.42097
+            ],
+            "nota": "Calle 30 por San Felipe, hacia el oriente"
+          },
+          {
+            "punto": [
+              -75.538305,
+              10.42019
+            ],
+            "nota": "Carrera 18, de la Calle 30 a la Av. del Lago"
+          },
+          {
+            "punto": [
+              -75.532032,
+              10.414951
+            ],
+            "nota": "Av. del Lago (Calle 29B) hacia Bazurto"
+          },
+          {
+            "punto": [
+              -75.519326,
+              10.410812
+            ],
+            "nota": "Av. Pedro de Heredia hacia El Amparo, en María Auxiliadora"
+          },
+          {
+            "punto": [
+              -75.508032,
+              10.407326
+            ],
+            "nota": "Av. Pedro de Heredia hacia El Amparo, en España"
+          },
+          {
+            "punto": [
+              -75.500469,
+              10.405706
+            ],
+            "nota": "Av. Pedro de Heredia hacia El Amparo, en Los Ejecutivos"
+          },
+          {
+            "punto": [
+              -75.492046,
+              10.396499
+            ],
+            "nota": "Av. Pedro de Heredia hacia El Amparo"
+          },
+          {
+            "punto": [
+              -75.480202,
+              10.391484
+            ],
+            "nota": "Troncal de Occidente saliendo de la glorieta de El Amparo"
+          },
+          {
+            "punto": [
+              -75.464038,
+              10.38046
+            ],
+            "nota": "Troncal de Occidente hacia San José de los Campanos"
+          },
+          {
+            "lugar": "San José de los Campanos"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "B29A",
+      "codigo": "29A",
+      "nombre": "Nuevo Bosque Directo: Aguas Prietas – Bicentenario – Centro – Canapote",
+      "desde": "Aguas Prietas (terminal de Cootransurb)",
+      "hasta": "Canapote",
+      "modo": "bus",
+      "empresas": [
+        "Cootransurb"
+      ],
+      "vehiculos": 54,
+      "fuente": {
+        "acto": "Proyecto de decreto que modifica la ruta 29A (publicado el 4 de septiembre de 2025; no se encontró el número del decreto expedido)",
+        "fecha": "2025-09-04",
+        "url": "https://mejoranormativa.cartagena.gov.co/sites/default/files/documentos/normativa/2025-09/Proyecto%20de%20Decreto.pdf",
+        "ruta_en_el_acto": "29 A Pozón – Los Alpes – Avenida Pedro de Heredia y viceversa"
+      },
+      "servicio": {
+        "inicio": "04:00",
+        "fin": "19:00",
+        "frecuencias": [
+          {
+            "desde": "04:00",
+            "hasta": "19:00",
+            "cada_min": 8.5
+          }
+        ],
+        "tiempo_vuelta_min": 195
+      },
+      "confianza": "media",
+      "notas": [
+        "Fuente: proyecto de decreto «Por el cual se modifica la ruta 29 A Pozón – Los Alpes – Avenida Pedro de Heredia y viceversa» y su documento técnico (https://mejoranormativa.cartagena.gov.co/sites/default/files/documentos/normativa/2025-09/Documento%20Tecnico.pdf), publicados por la Alcaldía en mejoranormativa el 4 de septiembre de 2025. Deroga la Resolución 2649 del 15 de septiembre de 1993, que la llevaba por Los Alpes y Chapacuá. No se encontró el número del decreto expedido. Reemplaza a la antigua 29 (B29).",
+        "Horario y frecuencia: comunicado de la Alcaldía (DATT) del 10 de abril de 2026, fechado el 9, de la campaña «Súbete al bus» (https://www.cartagena.gov.co/noticias/economia-seguridad-subete-bus-campana-datt-para-incentivar-el-transporte-publico-colectivo-tpc): «ruta 29A Nuevo Bosque – Directo», de 4:00 a. m. a 7:00 p. m., cada 8 a 9 minutos, por $4.000. Se cargó 8,5 min, el punto medio del rango.",
+        "Tiempo de vuelta: 195 min, el «tiempo del recorrido promedio» del documento técnico (el mismo documento da 184 min de «tiempo de servicio» al recorrido anterior). Ni el proyecto ni el documento técnico dan longitud.",
+        "Vehículos: 54, la capacidad máxima del proyecto (mínima 45). El documento técnico dice que hoy operan 23 («capacidad transportadora real»). La hoja de capacidad del DATT de 2026 (oficio AMC-OFI-0190310-2026) le asigna 5 a la ruta 29.",
+        "El comunicado de 2026 resume el mismo recorrido, pero no menciona el paso por la Calle 70, la Carrera 15, la Calle 64 y la Carrera 17 de Canapote. Se trazó el texto del proyecto.",
+        "Terminal: el comunicado de 2026 la ubica «en el sector de Aguas Prietas» y el de la 30A habla de la «Bomba Terpel Aguas Prietas»; ninguna de las dos está en OSM. Se puso en el Camino a Aguas Prietas, junto a la Variante, porque el retorno del acto termina «en dirección hacia la variante para llegar a la terminal». Si fuera la Terpel de la Cordialidad, el circuito sería unos 7 km más corto. Supuesto.",
+        "«Retorno de Santa Rosa»: se tomó el retorno de la Cordialidad más cercano después de La Sevillana (-75.4279, 10.4234), el mismo que usa la alimentadora A114 de Transcaribe. El cruce de la vía a Santa Rosa queda 2,7 km más allá. Supuesto.",
+        "Bicentenario: el acto solo nombra sectores (La Sevillana, Villas de Aranjuez, Parques de Bolívar, Torres de Bicentenario, Flor del Campo, Colombiatón). Se tomaron la Transversal 81, la Carrera 122, la Transversal 78, la Transversal 74 y la Carrera 113, las mismas vías que la 30A. Aproximado.",
+        "Ceballos – El Prado: «gira a la derecha por la Purina (dirigirse a la avenida del Bosque), entra por el Peñón, Avenida Vélez, Calle del Mamón, Avenida Crisanto Luque hasta llegar al Semáforo del Restaurante Asia, sube por el Prado (Avenida del Matadero)». Se trazó: Transversal 54 → Corredor Vial (Av. Buenos Aires) → Diagonal 20 (Av. Pedro Vélez) → Transversal 45A (Calle del Mamón) → Diagonal 22 y Carrera 22 → Transversal 33 (Calle del Matadero) → Av. Pedro de Heredia. La Purina y el Restaurante Asia no están en OSM.",
+        "Ida por el Centro: Av. Pedro de Heredia (Bazurto, Pie del Cerro, Chambacú) → Av. Rafael Núñez (Parque Apolo) → Las Tenazas → Av. Santander hacia Marbella → Puente Romero Aguirre → Calle 60 de Canapote.",
+        "Puente Romero Aguirre: se tomó el puente sobre el caño Juan Angola por el que la Carrera 1 entra a la Calle 60 de Canapote. Si fuera el viaducto de la Av. Santander, OSRM daría un bucle de 3,6 km por Crespo. Supuesto.",
+        "Canapote: «Calle 60 Canapote, calle 70, carrera 15, girar a la derecha por la calle 64 hacia la carrera 17 de Daniel Lemaitre». Se trazó Calle 60 → Carrera 14 → Calle 70 → Carrera 15 → Calle 64 → Carrera 17 → Carrera 14 de Torices (Mall Plaza). En OSM el giro a la Calle 64 es a la izquierda, no a la derecha.",
+        "Regreso: Carrera 14 → cruza la Av. Pedro de Heredia → Calle Real del Espinal → Calle 30 → Reloj Floral (San Felipe) → Calle 29D → Carrera 18 → Av. del Lago (Calle 29B) → Caribe Plaza → Bazurto → Av. del Bosque (Diagonal 21).",
+        "El Bosque – Nuevo Bosque: «Retorno por la Antigua Báscula, San Isidro, sube por la Esquina No Te Pases, gira a la derecha por la tienda el Bodegón, CAI Nuevo Bosque, Iglesia Nuevo Bosque, Semáforo de la Campiña, CAI Ceballos». Se tomaron el retorno de la Av. Crisanto Luque junto al Corredor Vial como la Antigua Báscula, la Diagonal 22 de San Isidro, la Transversal 52 desde El Bodegón y la Diagonal 29F hasta el semáforo de La Campiña. Luego siguen la Diagonal 30 y la Transversal 54. La Esquina No Te Pases y El Bodegón no están en OSM. Aproximado.",
+        "Centro: no usa la Av. Venezuela ni la Av. Blas de Lezo (carriles de Transcaribe, Decreto 1506 de 2015), ni el Camellón de los Mártires, la Calle de la Media Luna, la Av. Daniel Lemaitre o La Matuna. Pasa por la Av. Pedro de Heredia, la Av. Rafael Núñez y la Av. Santander, por fuera del Centro histórico.",
+        "Pasaje: la tarifa urbana de $4.000 del Decreto 0016 de 2026 (art. 2); el acto no fija una tarifa especial para esta ruta."
+      ],
+      "sentidos": {
+        "circuito": [
+          {
+            "via": "Camino a Aguas Prietas",
+            "cerca": [
+              -75.4462,
+              10.395
+            ],
+            "nota": "terminal de Cootransurb en Aguas Prietas (aproximada)"
+          },
+          {
+            "punto": [
+              -75.4279,
+              10.42335
+            ],
+            "nota": "retorno en la Cordialidad (supuesto: el «retorno de Santa Rosa»)"
+          },
+          {
+            "punto": [
+              -75.440937,
+              10.41889
+            ],
+            "nota": "carretera de La Sevillana"
+          },
+          {
+            "punto": [
+              -75.441748,
+              10.422171
+            ],
+            "nota": "Villas de Aranjuez"
+          },
+          {
+            "punto": [
+              -75.442495,
+              10.42469
+            ],
+            "nota": "Parques de Bolívar / Ciudad del Bicentenario"
+          },
+          {
+            "via": "Transversal 81",
+            "cerca": [
+              -75.4468,
+              10.4254
+            ],
+            "nota": "Torres de Bicentenario"
+          },
+          {
+            "via": "Transversal 78",
+            "cerca": [
+              -75.4482,
+              10.4216
+            ]
+          },
+          {
+            "punto": [
+              -75.447698,
+              10.418775
+            ],
+            "nota": "Flor del Campo"
+          },
+          {
+            "punto": [
+              -75.445992,
+              10.417199
+            ],
+            "nota": "Colombiatón"
+          },
+          {
+            "punto": [
+              -75.44472,
+              10.41111
+            ],
+            "nota": "Cordialidad hacia el Pozón, en la Urbanización La India"
+          },
+          {
+            "punto": [
+              -75.45896,
+              10.40298
+            ],
+            "nota": "Cordialidad frente a la Terminal de Transportes"
+          },
+          {
+            "punto": [
+              -75.4867,
+              10.391785
+            ],
+            "nota": "Transversal 54 saliendo de la glorieta de El Amparo, hacia el occidente"
+          },
+          {
+            "punto": [
+              -75.4963,
+              10.38954
+            ],
+            "nota": "Transversal 54 hacia el occidente, a la altura del INEM"
+          },
+          {
+            "punto": [
+              -75.51002,
+              10.38721
+            ],
+            "nota": "Transversal 54 (Av. Crisanto Luque) hacia el occidente, pasado el CAI de Ceballos"
+          },
+          {
+            "punto": [
+              -75.51902,
+              10.38873
+            ],
+            "nota": "Av. Buenos Aires (Corredor Vial) hacia el occidente"
+          },
+          {
+            "punto": [
+              -75.52352,
+              10.3915
+            ],
+            "nota": "Diagonal 20 (Av. Pedro Vélez), El Peñón"
+          },
+          {
+            "via": "Transversal 45A",
+            "cerca": [
+              -75.5205,
+              10.3996
+            ],
+            "nota": "Calle del Mamón"
+          },
+          {
+            "via": "Carrera 22",
+            "cerca": [
+              -75.5207,
+              10.4065
+            ],
+            "nota": "Av. Crisanto Luque hacia el norte"
+          },
+          {
+            "punto": [
+              -75.51955,
+              10.40882
+            ],
+            "nota": "Transversal 33 (Calle del Matadero), El Prado"
+          },
+          {
+            "punto": [
+              -75.524049,
+              10.413924
+            ],
+            "nota": "Av. Pedro de Heredia hacia el occidente, en Bazurto"
+          },
+          {
+            "punto": [
+              -75.53804,
+              10.42397
+            ],
+            "nota": "Av. Pedro de Heredia hacia el occidente, en Chambacú"
+          },
+          {
+            "punto": [
+              -75.544627,
+              10.429114
+            ],
+            "nota": "Av. Rafael Núñez hacia el norte (Parque Apolo)"
+          },
+          {
+            "punto": [
+              -75.54199,
+              10.43329
+            ],
+            "nota": "Av. Santander hacia el oriente, en El Cabrero"
+          },
+          {
+            "punto": [
+              -75.52605,
+              10.44199
+            ],
+            "nota": "puente de la Carrera 1 a la Calle 60 sobre el caño Juan Angola (supuesto: el Puente Romero Aguirre)"
+          },
+          {
+            "punto": [
+              -75.52557,
+              10.44148
+            ],
+            "nota": "Calle 60 (Canapote)"
+          },
+          {
+            "via": "Carrera 14",
+            "cerca": [
+              -75.5222,
+              10.4412
+            ]
+          },
+          {
+            "via": "Calle 70",
+            "cerca": [
+              -75.5188,
+              10.4405
+            ]
+          },
+          {
+            "via": "Carrera 15",
+            "cerca": [
+              -75.5212,
+              10.44
+            ]
+          },
+          {
+            "via": "Calle 64",
+            "cerca": [
+              -75.5236,
+              10.439
+            ]
+          },
+          {
+            "via": "Carrera 17",
+            "cerca": [
+              -75.525,
+              10.4377
+            ]
+          },
+          {
+            "via": "Carrera 14",
+            "cerca": [
+              -75.533,
+              10.433
+            ],
+            "nota": "Carrera 14 de Torices"
+          },
+          {
+            "via": "Calle Real del Espinal",
+            "cerca": [
+              -75.5395,
+              10.424
+            ]
+          },
+          {
+            "punto": [
+              -75.539101,
+              10.420938
+            ],
+            "nota": "Calle 30 en la Carrera 17 (Reloj Floral)"
+          },
+          {
+            "punto": [
+              -75.5383,
+              10.4202
+            ],
+            "nota": "Carrera 18"
+          },
+          {
+            "punto": [
+              -75.531379,
+              10.41445
+            ],
+            "nota": "Av. del Lago (Calle 29B)"
+          },
+          {
+            "punto": [
+              -75.52215,
+              10.39202
+            ],
+            "nota": "Av. del Bosque (Diagonal 21) hacia el sur"
+          },
+          {
+            "punto": [
+              -75.51881,
+              10.38864
+            ],
+            "nota": "Corredor Vial hacia el oriente"
+          },
+          {
+            "punto": [
+              -75.513,
+              10.38823
+            ],
+            "nota": "Av. Crisanto Luque hacia el occidente, tras el retorno (supuesto: el «retorno por la Antigua Báscula»)"
+          },
+          {
+            "punto": [
+              -75.5143,
+              10.39052
+            ],
+            "nota": "Diagonal 22 subiendo por San Isidro"
+          },
+          {
+            "punto": [
+              -75.5124,
+              10.39015
+            ],
+            "nota": "Transversal 52 hacia el oriente, desde la tienda El Bodegón"
+          },
+          {
+            "via": "Transversal 52",
+            "cerca": [
+              -75.5095,
+              10.3891
+            ],
+            "nota": "Transversal 52 hacia el oriente (Nuevo Bosque)"
+          },
+          {
+            "punto": [
+              -75.5048,
+              10.39021
+            ],
+            "nota": "Diagonal 29F hacia el norte (Iglesia del Nuevo Bosque)"
+          },
+          {
+            "punto": [
+              -75.50421,
+              10.3931
+            ],
+            "nota": "Diagonal 29F llegando al semáforo de La Campiña"
+          },
+          {
+            "punto": [
+              -75.50402,
+              10.3931
+            ],
+            "nota": "Diagonal 30 hacia el sur, desde el semáforo de La Campiña"
+          },
+          {
+            "punto": [
+              -75.49627,
+              10.38943
+            ],
+            "nota": "Transversal 54 hacia el oriente, a la altura del INEM"
+          },
+          {
+            "punto": [
+              -75.48816,
+              10.39108
+            ],
+            "nota": "Transversal 54 hacia la glorieta de El Amparo"
+          },
+          {
+            "punto": [
+              -75.45887,
+              10.40291
+            ],
+            "nota": "Cordialidad hacia el Pozón, frente a la Terminal de Transportes"
+          },
+          {
+            "punto": [
+              -75.4279,
+              10.42335
+            ],
+            "nota": "retorno en la Cordialidad (supuesto: el «retorno de Santa Rosa»)"
+          },
+          {
+            "punto": [
+              -75.440937,
+              10.41889
+            ],
+            "nota": "carretera de La Sevillana"
+          },
+          {
+            "punto": [
+              -75.441748,
+              10.422171
+            ],
+            "nota": "Villas de Aranjuez"
+          },
+          {
+            "punto": [
+              -75.442495,
+              10.42469
+            ],
+            "nota": "Parques de Bolívar / Ciudad del Bicentenario"
+          },
+          {
+            "via": "Transversal 81",
+            "cerca": [
+              -75.4468,
+              10.4254
+            ],
+            "nota": "Torres de Bicentenario"
+          },
+          {
+            "via": "Transversal 78",
+            "cerca": [
+              -75.4482,
+              10.4216
+            ]
+          },
+          {
+            "punto": [
+              -75.447698,
+              10.418775
+            ],
+            "nota": "Flor del Campo"
+          },
+          {
+            "punto": [
+              -75.445992,
+              10.417199
+            ],
+            "nota": "Colombiatón"
+          },
+          {
+            "punto": [
+              -75.44472,
+              10.41111
+            ],
+            "nota": "Cordialidad hacia el Pozón, en la Urbanización La India"
+          },
+          {
+            "via": "Camino a Aguas Prietas",
+            "cerca": [
+              -75.4462,
+              10.395
+            ],
+            "nota": "terminal de Cootransurb en Aguas Prietas (aproximada)"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "B30A",
+      "codigo": "30A",
+      "nombre": "Aguas Prietas – Ciudadela La Paz – Calamares – Nuevo Bosque – Centro – Canapote",
+      "desde": "Aguas Prietas (terminal de Cootransurb)",
+      "hasta": "Canapote",
+      "modo": "bus",
+      "empresas": [
+        "Cootransurb"
+      ],
+      "vehiculos": 23,
+      "fuente": {
+        "acto": "Decreto 2121 de 2025",
+        "fecha": "2025-10-08",
+        "url": "https://www.cartagena.gov.co/noticias/datt-reestructura-ruta-nuevo-bosque-calamares-para-mejorar-cobertura-beneficiar-mas-usuarios",
+        "ruta_en_el_acto": "30 A Nuevo Bosque – Calamares – Avenida Crisanto Luque – Centro y viceversa"
+      },
+      "servicio": {
+        "inicio": "04:00",
+        "fin": "19:00",
+        "frecuencias": [
+          {
+            "desde": "04:00",
+            "hasta": "19:00",
+            "cada_min": 10
+          }
+        ],
+        "tiempo_vuelta_min": 195,
+        "longitud_km_acto": 59.455
+      },
+      "confianza": "media",
+      "notas": [
+        "Fuente: Decreto 2121 del 8 de octubre de 2025, según el comunicado de la Alcaldía (DATT) del 14 de octubre de 2025: rige desde el 15 de octubre de 2025, con 23 buses, cada 10 minutos, de 4:00 a. m. a 7:00 p. m. No se encontró el texto del decreto expedido. El recorrido calle por calle sale del proyecto de decreto (https://mejoranormativa.cartagena.gov.co/sites/default/files/documentos/normativa/2025-09/Proyecto%20de%20Decreto..pdf) y del documento técnico (https://mejoranormativa.cartagena.gov.co/sites/default/files/documentos/normativa/2025-09/Documento%20Tecnico._0.pdf), publicados en septiembre de 2025. El resumen del comunicado coincide con ellos.",
+        "Deroga la Resolución 2649 del 15 de septiembre de 1993. Reemplaza a la antigua 30 (B30). Cambio principal: ahora entra por la Carrera 92 de El Pozón hasta Ciudadela La Paz y sale por la misma carrera, a pedido del Consejo de la Ciudadela La Paz (20 de diciembre de 2024).",
+        "Longitud: el documento técnico da tres cifras, «49.455,00 m» en el texto y «59.455,00 m (54,455 km)» en la ficha final. El recorrido anterior medía 54,30 km y el texto dice que el nuevo lo cambia en un 9,5 %: 54,30 × 1,095 = 59,46 km, así que se tomó 59,455 km. Parece la cifra máxima que permite la ley (10 %), no una medición. El trazado da unos 72 km.",
+        "Tiempo de vuelta: 195 min, el «tiempo del recorrido promedio» del documento técnico.",
+        "Vehículos: 23, los buses que anunció el comunicado del Decreto 2121 (es también la «capacidad transportadora real» del documento técnico). El proyecto fija como máximo 54 (mínimo 45). La hoja de capacidad del DATT de 2026 (oficio AMC-OFI-0190310-2026) le asigna 5 a la ruta 30.",
+        "Terminal: el comunicado de 2026 la ubica «en el sector de Aguas Prietas» y el de la 30A habla de la «Bomba Terpel Aguas Prietas»; ninguna de las dos está en OSM. Se puso en el Camino a Aguas Prietas, junto a la Variante, porque el retorno del acto termina «en dirección hacia la variante para llegar a la terminal». Si fuera la Terpel de la Cordialidad, el circuito sería unos 7 km más corto. Supuesto.",
+        "«Retorno de Santa Rosa»: se tomó el retorno de la Cordialidad más cercano después de La Sevillana (-75.4279, 10.4234), el mismo que usa la alimentadora A114 de Transcaribe. El cruce de la vía a Santa Rosa queda 2,7 km más allá. Supuesto.",
+        "Bicentenario: OSM no tiene nombradas la Carrera 126, la Carrera 125 ni la Transversal 79 del acto. Se siguieron la Transversal 81 (Torres de Bicentenario), la Carrera 122, la Transversal 78 y la Carrera 112 hasta Flor del Campo y Colombiatón. Aproximado.",
+        "Ciudadela La Paz no está en OSM: se recorre la Carrera 92 hasta su final y se da la vuelta a la manzana por la Carrera 91 y la Transversal 73C. Supuesto. La Calle 32 junto a la Terminal de Transportes tampoco está; se siguió por la Cordialidad.",
+        "Calamares: Transversal 54 → Diagonal 62 → Av. del Consulado (Calle 30) → Calle 25 → Iglesia de Los Calamares → Transversal 49 → Diagonal 29E (la Diagonal 29F de OSM) → semáforo de La Campiña. En OSM, la Calle 25 obliga a pasar por las carreras 54, 55 y 56A y la Calle 24.",
+        "Nuevo Bosque y Chile: el acto va calle por calle (Transversal 46, Gordita del Sabor, Diagonal 27B, Transversal 51, Transversal 52 hasta la tienda El Bodegón, Diagonal 22, Diagonal 22A, Transversal 47, Diagonal 26A, Fundación Aluna, Transversal 47D, Transversal 52, Diagonal 22A, Transversal 47A). Se siguieron esos nombres en OSM. Quedan zigzags cortos donde los nombres no coinciden; la «Transversal 52» del final se tomó como la Diagonal 22A. Aproximado.",
+        "Ida por el Centro: Transversal 47A → Diagonal 22 (Av. Crisanto Luque) → El Prado → Av. Pedro de Heredia (Bazurto, Pie del Cerro, Chambacú) → Av. Rafael Núñez (Parque Apolo) → Las Tenazas → Av. Santander (Marbella) → Puente Romero Aguirre → Canapote. El «semáforo Megatiendas» donde gira a la izquierda no se ubicó (la única Megatiendas cercana en OSM está en la Carrera 17 de Torices).",
+        "Puente Romero Aguirre: se tomó el puente sobre el caño Juan Angola por el que la Carrera 1 entra a la Calle 60 de Canapote. Si fuera el viaducto de la Av. Santander, OSRM daría un bucle de 3,6 km por Crespo. Supuesto.",
+        "Regreso: Canapote → Carrera 17 → Carrera 14 de Torices (Mall Plaza) → Calle Real del Espinal → Calle 30 → Reloj Floral → Calle 29D → Carrera 18 → Av. del Lago → Bazurto → El Bosque → Calle El Mamón (Transversal 45A) → Diagonal 22 → Transversal 44C → Paraguay → Diagonal 22A → Chile → El Bodegón → Transversal 52 → CAI del Nuevo Bosque → Diagonal 29B en «contraflujo» → Transversal 46 → Diagonal 30 → Transversal 49 → Calamares → Av. del Consulado → La Castellana → Bomba del Amparo → Cordialidad. Paraguay no está en OSM; se pasó por la Diagonal 23A y la Transversal 45. Aproximado.",
+        "Centro: no usa la Av. Venezuela ni la Av. Blas de Lezo (carriles de Transcaribe, Decreto 1506 de 2015), ni el Camellón de los Mártires, la Calle de la Media Luna, la Av. Daniel Lemaitre o La Matuna. Pasa por la Av. Pedro de Heredia, la Av. Rafael Núñez y la Av. Santander, por fuera del Centro histórico.",
+        "Pasaje: la tarifa urbana de $4.000 del Decreto 0016 de 2026 (art. 2); el acto no fija una tarifa especial para esta ruta. El comunicado de 2025 daba $3.600."
+      ],
+      "sentidos": {
+        "circuito": [
+          {
+            "via": "Camino a Aguas Prietas",
+            "cerca": [
+              -75.4462,
+              10.395
+            ],
+            "nota": "terminal de Cootransurb en Aguas Prietas (aproximada)"
+          },
+          {
+            "punto": [
+              -75.4279,
+              10.42335
+            ],
+            "nota": "retorno en la Cordialidad (supuesto: el «retorno de Santa Rosa»)"
+          },
+          {
+            "punto": [
+              -75.440937,
+              10.41889
+            ],
+            "nota": "carretera de La Sevillana"
+          },
+          {
+            "punto": [
+              -75.441748,
+              10.422171
+            ],
+            "nota": "Villas de Aranjuez"
+          },
+          {
+            "punto": [
+              -75.442495,
+              10.42469
+            ],
+            "nota": "Parques de Bolívar / Ciudad del Bicentenario"
+          },
+          {
+            "via": "Transversal 81",
+            "cerca": [
+              -75.4468,
+              10.4254
+            ],
+            "nota": "Torres de Bicentenario (Transversal 81)"
+          },
+          {
+            "via": "Transversal 78",
+            "cerca": [
+              -75.4482,
+              10.4216
+            ]
+          },
+          {
+            "punto": [
+              -75.447698,
+              10.418775
+            ],
+            "nota": "Flor del Campo"
+          },
+          {
+            "punto": [
+              -75.445992,
+              10.417199
+            ],
+            "nota": "Colombiatón"
+          },
+          {
+            "via": "Carrera 112",
+            "cerca": [
+              -75.44542,
+              10.41597
+            ]
+          },
+          {
+            "punto": [
+              -75.44472,
+              10.41111
+            ],
+            "nota": "Cordialidad hacia el Pozón, en la Urbanización La India"
+          },
+          {
+            "punto": [
+              -75.450743,
+              10.407605
+            ],
+            "nota": "Carrera 92 desde la glorieta del Pozón"
+          },
+          {
+            "punto": [
+              -75.454369,
+              10.413934
+            ],
+            "nota": "Carrera 92 hacia Ciudadela La Paz"
+          },
+          {
+            "via": "Carrera 91",
+            "cerca": [
+              -75.457,
+              10.41697
+            ],
+            "nota": "vuelta a la manzana al final de la Carrera 92 (supuesto: Ciudadela La Paz no está en OSM)"
+          },
+          {
+            "punto": [
+              -75.452481,
+              10.409852
+            ],
+            "nota": "Carrera 92 de salida"
+          },
+          {
+            "punto": [
+              -75.450561,
+              10.407307
+            ],
+            "nota": "Carrera 92 saliendo a la Cordialidad"
+          },
+          {
+            "punto": [
+              -75.45896,
+              10.40298
+            ],
+            "nota": "Cordialidad frente a la Terminal de Transportes"
+          },
+          {
+            "punto": [
+              -75.4867,
+              10.391785
+            ],
+            "nota": "Transversal 54 saliendo de la glorieta de El Amparo, hacia el occidente"
+          },
+          {
+            "punto": [
+              -75.49139,
+              10.39263
+            ],
+            "nota": "Diagonal 62"
+          },
+          {
+            "punto": [
+              -75.49667,
+              10.39759
+            ],
+            "nota": "Av. del Consulado (Calle 30)"
+          },
+          {
+            "via": "Calle 25",
+            "cerca": [
+              -75.50062,
+              10.39663
+            ],
+            "nota": "Calle 25 (Los Calamares)"
+          },
+          {
+            "punto": [
+              -75.4997,
+              10.39179
+            ],
+            "nota": "Transversal 49 en la Iglesia de Los Calamares"
+          },
+          {
+            "punto": [
+              -75.50105,
+              10.39162
+            ],
+            "nota": "Transversal 49"
+          },
+          {
+            "punto": [
+              -75.50461,
+              10.39115
+            ],
+            "nota": "Diagonal 29F (Diagonal 29E del decreto) hacia el norte"
+          },
+          {
+            "punto": [
+              -75.50481,
+              10.39367
+            ],
+            "nota": "Transversal 46 desde el semáforo de La Campiña"
+          },
+          {
+            "punto": [
+              -75.50672,
+              10.39259
+            ],
+            "nota": "Transversal 46 (Nuevo Bosque)"
+          },
+          {
+            "punto": [
+              -75.5076,
+              10.3911
+            ],
+            "nota": "Diagonal 27B"
+          },
+          {
+            "punto": [
+              -75.50976,
+              10.38994
+            ],
+            "nota": "Transversal 51"
+          },
+          {
+            "punto": [
+              -75.5124,
+              10.39015
+            ],
+            "nota": "Transversal 52 hacia la tienda El Bodegón"
+          },
+          {
+            "punto": [
+              -75.51395,
+              10.39199
+            ],
+            "nota": "Diagonal 22, desde la tienda El Bodegón hacia Chile"
+          },
+          {
+            "punto": [
+              -75.51254,
+              10.39283
+            ],
+            "nota": "Diagonal 22A"
+          },
+          {
+            "punto": [
+              -75.51243,
+              10.39432
+            ],
+            "nota": "Transversal 47"
+          },
+          {
+            "via": "Transversal 50B",
+            "cerca": [
+              -75.514,
+              10.3945
+            ]
+          },
+          {
+            "punto": [
+              -75.51518,
+              10.39587
+            ],
+            "nota": "Diagonal 26A (Fundación Aluna)"
+          },
+          {
+            "punto": [
+              -75.51552,
+              10.3971
+            ],
+            "nota": "Transversal 47D"
+          },
+          {
+            "punto": [
+              -75.5176,
+              10.3979
+            ],
+            "nota": "Diagonal 22A («Transversal 52» del decreto)"
+          },
+          {
+            "punto": [
+              -75.51757,
+              10.39818
+            ],
+            "nota": "Transversal 47A"
+          },
+          {
+            "via": "Carrera 22",
+            "cerca": [
+              -75.5207,
+              10.4065
+            ],
+            "nota": "Av. Crisanto Luque hacia el norte"
+          },
+          {
+            "punto": [
+              -75.524049,
+              10.413924
+            ],
+            "nota": "Av. Pedro de Heredia hacia el occidente, en Bazurto"
+          },
+          {
+            "punto": [
+              -75.53804,
+              10.42397
+            ],
+            "nota": "Av. Pedro de Heredia hacia el occidente, en Chambacú"
+          },
+          {
+            "punto": [
+              -75.544627,
+              10.429114
+            ],
+            "nota": "Av. Rafael Núñez hacia el norte (Parque Apolo)"
+          },
+          {
+            "punto": [
+              -75.54199,
+              10.43329
+            ],
+            "nota": "Av. Santander hacia el oriente, en El Cabrero"
+          },
+          {
+            "punto": [
+              -75.52605,
+              10.44199
+            ],
+            "nota": "puente de la Carrera 1 a la Calle 60 sobre el caño Juan Angola (supuesto: el Puente Romero Aguirre)"
+          },
+          {
+            "punto": [
+              -75.52557,
+              10.44148
+            ],
+            "nota": "Calle 60 (Canapote)"
+          },
+          {
+            "via": "Carrera 17",
+            "cerca": [
+              -75.525,
+              10.4377
+            ],
+            "nota": "Carrera 17 (Canapote, Torices)"
+          },
+          {
+            "via": "Carrera 14",
+            "cerca": [
+              -75.533,
+              10.433
+            ],
+            "nota": "Carrera 14 de Torices"
+          },
+          {
+            "via": "Calle Real del Espinal",
+            "cerca": [
+              -75.5395,
+              10.424
+            ]
+          },
+          {
+            "punto": [
+              -75.539101,
+              10.420938
+            ],
+            "nota": "Calle 30 en la Carrera 17 (Reloj Floral)"
+          },
+          {
+            "punto": [
+              -75.5383,
+              10.4202
+            ],
+            "nota": "Carrera 18"
+          },
+          {
+            "punto": [
+              -75.531379,
+              10.41445
+            ],
+            "nota": "Av. del Lago (Calle 29)"
+          },
+          {
+            "punto": [
+              -75.52149,
+              10.40317
+            ],
+            "nota": "Av. del Bosque (Diagonal 21) hacia el sur"
+          },
+          {
+            "via": "Transversal 45A",
+            "cerca": [
+              -75.5205,
+              10.3996
+            ],
+            "nota": "Calle El Mamón"
+          },
+          {
+            "via": "Transversal 44C",
+            "cerca": [
+              -75.518,
+              10.401
+            ],
+            "nota": "Transversal 44C"
+          },
+          {
+            "punto": [
+              -75.5176,
+              10.3979
+            ],
+            "nota": "Diagonal 22A («Transversal 52» del decreto) bajando hacia Chile"
+          },
+          {
+            "punto": [
+              -75.51515,
+              10.39404
+            ],
+            "nota": "Diagonal 22A en Chile"
+          },
+          {
+            "punto": [
+              -75.5124,
+              10.39015
+            ],
+            "nota": "Transversal 52 hacia el oriente, desde la tienda El Bodegón"
+          },
+          {
+            "via": "Transversal 52",
+            "cerca": [
+              -75.5095,
+              10.3891
+            ],
+            "nota": "Transversal 52 hacia el oriente (CAI del Nuevo Bosque)"
+          },
+          {
+            "punto": [
+              -75.50496,
+              10.3886
+            ],
+            "nota": "Diagonal 29B hacia el norte («contraflujo»)"
+          },
+          {
+            "punto": [
+              -75.50654,
+              10.3916
+            ],
+            "nota": "Diagonal 29B"
+          },
+          {
+            "punto": [
+              -75.50481,
+              10.39367
+            ],
+            "nota": "Transversal 46 hacia el semáforo de La Campiña"
+          },
+          {
+            "punto": [
+              -75.50402,
+              10.3931
+            ],
+            "nota": "Diagonal 30 hacia el sur"
+          },
+          {
+            "punto": [
+              -75.50105,
+              10.39162
+            ],
+            "nota": "Transversal 49 hacia Los Calamares"
+          },
+          {
+            "punto": [
+              -75.49829,
+              10.3985
+            ],
+            "nota": "Av. del Consulado (Calle 30) hacia el oriente"
+          },
+          {
+            "punto": [
+              -75.48865,
+              10.39312
+            ],
+            "nota": "Calle 30 hacia La Castellana"
+          },
+          {
+            "punto": [
+              -75.48816,
+              10.39108
+            ],
+            "nota": "Transversal 54 hacia la glorieta de El Amparo"
+          },
+          {
+            "punto": [
+              -75.45887,
+              10.40291
+            ],
+            "nota": "Cordialidad hacia el Pozón, frente a la Terminal de Transportes"
+          },
+          {
+            "punto": [
+              -75.450743,
+              10.407605
+            ],
+            "nota": "Carrera 92 desde la glorieta del Pozón"
+          },
+          {
+            "punto": [
+              -75.454369,
+              10.413934
+            ],
+            "nota": "Carrera 92 hacia Ciudadela La Paz"
+          },
+          {
+            "via": "Carrera 91",
+            "cerca": [
+              -75.457,
+              10.41697
+            ],
+            "nota": "vuelta a la manzana al final de la Carrera 92 (supuesto: Ciudadela La Paz no está en OSM)"
+          },
+          {
+            "punto": [
+              -75.452481,
+              10.409852
+            ],
+            "nota": "Carrera 92 de salida"
+          },
+          {
+            "punto": [
+              -75.450561,
+              10.407307
+            ],
+            "nota": "Carrera 92 saliendo a la Cordialidad"
+          },
+          {
+            "punto": [
+              -75.4279,
+              10.42335
+            ],
+            "nota": "retorno en la Cordialidad (supuesto: el «retorno de Santa Rosa»)"
+          },
+          {
+            "punto": [
+              -75.440937,
+              10.41889
+            ],
+            "nota": "carretera de La Sevillana"
+          },
+          {
+            "punto": [
+              -75.441748,
+              10.422171
+            ],
+            "nota": "Villas de Aranjuez"
+          },
+          {
+            "punto": [
+              -75.442495,
+              10.42469
+            ],
+            "nota": "Parques de Bolívar / Ciudad del Bicentenario"
+          },
+          {
+            "via": "Transversal 81",
+            "cerca": [
+              -75.4468,
+              10.4254
+            ],
+            "nota": "Torres de Bicentenario (Transversal 81)"
+          },
+          {
+            "via": "Transversal 78",
+            "cerca": [
+              -75.4482,
+              10.4216
+            ]
+          },
+          {
+            "punto": [
+              -75.447698,
+              10.418775
+            ],
+            "nota": "Flor del Campo"
+          },
+          {
+            "punto": [
+              -75.445992,
+              10.417199
+            ],
+            "nota": "Colombiatón"
+          },
+          {
+            "via": "Carrera 112",
+            "cerca": [
+              -75.44542,
+              10.41597
+            ]
+          },
+          {
+            "punto": [
+              -75.44472,
+              10.41111
+            ],
+            "nota": "Cordialidad hacia el Pozón, en la Urbanización La India"
+          },
+          {
+            "via": "Camino a Aguas Prietas",
+            "cerca": [
+              -75.4462,
+              10.395
+            ],
+            "nota": "terminal de Cootransurb en Aguas Prietas (aproximada)"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "B37",
+      "codigo": "37",
+      "nombre": "El Pozón – San Fernando – El Socorro – Centro – Canapote",
+      "desde": "El Pozón (glorieta)",
+      "hasta": "Canapote",
+      "modo": "bus",
+      "empresas": [
+        "Coointracar"
+      ],
+      "vehiculos": 94,
+      "fuente": {
+        "acto": "Proyecto de decreto que modifica la ruta 37 (publicado el 17 de septiembre de 2025; expedido como Decreto 2124 o 2127 de 2025, según El Universal)",
+        "fecha": "2025-09-17",
+        "url": "https://mejoranormativa.cartagena.gov.co/sites/default/files/documentos/normativa/2025-09/PROYECTO%20DECRETO%20RUTA%2037.pdf",
+        "ruta_en_el_acto": "Ruta 37, primer recorrido: Villagrande – San Fernando – Socorro y viceversa"
+      },
+      "servicio": {
+        "inicio": "04:00",
+        "longitud_km_acto": 33.25
+      },
+      "confianza": "media",
+      "notas": [
+        "Fuente: proyecto de decreto que modifica la ruta 37 de Coointracar e informe técnico V3 del DATT (https://mejoranormativa.cartagena.gov.co/sites/default/files/documentos/normativa/2025-09/INFORME%20TECNICO%20MODIFICACION%20RUTA%2037-V3.pdf), publicados en mejoranormativa el 17 de septiembre de 2025. Deroga la Resolución 3310 de 1999 y reemplaza a la B37 de Karta.",
+        "El Universal (14 de octubre de 2025, https://www.eluniversal.com.co/cartagena/2025/10/14/coointracar-lanza-nueva-ruta-de-buses-en-cartagena-asi-quedaran-los-recorridos/) dice que el Distrito, «mediante los decretos 2124 y 2127», autorizó a Coointracar a operar una ruta nueva y a ampliar un recorrido que llega a El Socorro. No da fechas ni dice qué decreto es de cuál ruta (37 o 37B). No se encontró el texto de los decretos expedidos, así que las fechas 8 y 9 de octubre de 2025 no se pudieron verificar; el recorrido sale del proyecto publicado.",
+        "Recorrido: rotonda de El Pozón (EDS Petromil San Rafael) → Variante hacia el puente de Turbaco → Troncal del Caribe (Calle 31) → Carrera 84 (C. C. San Fernando) → Carrera 83 (Home Center) → Calle 15 → Carrera 74 → Carrera 76A → Calle 19E → Carrera 79 → Calle 20 → Carrera 76B → Calle 25 → Carrera 71 (La Roan) → Troncal en La Plazuela → Transversal 53 (Ronda Real) → Diagonal 31A → Av. Pedro de Heredia → Puente de la Transformación (India Catalina) → Av. Rafael Núñez → Las Tenazas → Av. Santander → Puente Romero Aguirre → Calle 60 de Canapote. Regreso: Carrera 17 → Carrera 14 de Torices → cruza la Av. Pedro de Heredia → Calle Real del Espinal → Calle 30 → Av. Pedro de Heredia por la Calle 31A → Bomba del Amparo → Troncal → Carrera 71 → Calle 25 → Carrera 76A → Calle 20 → Carrera 79 → Calle 19E → Carrera 76A → Carrera 74 → Calle 15 → Carrera 83 → Troncal → Variante → glorieta de El Pozón.",
+        "Diferencia con el resumen de la investigación: entre la Calle 15 y la Carrera 71 el decreto no va derecho, sino que entra a El Socorro por la Carrera 74, la Carrera 76A, la Calle 19E, la Carrera 79, la Carrera 76B y la Calle 25. En el regreso, la Carrera 17 de Canapote empalma con la Carrera 14 de Torices y la Calle Real del Espinal.",
+        "El Socorro: en OSM las calles no tienen los nombres del acto. La pareja de vías que OSM llama «Calle 25» son las carreras 76A y 76B del acto, y la Calle 19E y las carreras 74 y 79 al norte de la Calle 15 no tienen nombre. Se ubicaron por la geometría. Aproximado.",
+        "Puente Romero Aguirre: se tomó el puente sobre el caño Juan Angola por el que la Carrera 1 entra a la Calle 60 de Canapote. Si fuera el viaducto de la Av. Santander, OSRM daría un bucle de 3,6 km por Crespo. Supuesto.",
+        "Canapote: OSRM pasa por la Carrera 15 y la Calle 62 para ir de la Calle 60 a la Carrera 17.",
+        "Longitud: el informe da 33,25 km para toda la ruta modificada, que es la longitud original (30,30 km) más un 9,7 %, casi el máximo legal del 10 %. No parece una medición del recorrido descrito, y es una sola cifra para las dos subrutas. El trazado da unos 46 km.",
+        "Vehículos: 94, la capacidad máxima del proyecto (mínima 79) para toda la ruta 37, que la empresa reparte entre las dos subrutas según su plan de rodamiento. B37 y B37R comparten esa flota: no sumarlas. La hoja de capacidad del DATT de 2026 también le asigna 94 a la 37.",
+        "Servicio: el informe dice que este recorrido lo cubren hoy 33 vehículos desde las 4:00 a. m., cada 10 minutos. No da hora de cierre, así que no se cargaron la frecuencia ni la hora de fin.",
+        "Centro: no usa la Av. Venezuela ni la Av. Blas de Lezo (carriles de Transcaribe, Decreto 1506 de 2015), ni el Camellón de los Mártires, la Calle de la Media Luna, la Av. Daniel Lemaitre o La Matuna. Pasa por la Av. Pedro de Heredia, la Av. Rafael Núñez y la Av. Santander, por fuera del Centro histórico.",
+        "Pasaje: el acto autoriza buses, busetas y microbuses. Tarifa urbana del Decreto 0016 de 2026 (art. 2): $4.000 en bus o buseta y $3.900 en microbús; Karta muestra la de $4.000."
+      ],
+      "sentidos": {
+        "circuito": [
+          {
+            "punto": [
+              -75.44911,
+              10.40755
+            ],
+            "nota": "Rotonda de El Pozón, junto a la EDS Petromil San Rafael"
+          },
+          {
+            "punto": [
+              -75.45024,
+              10.38401
+            ],
+            "nota": "Variante de Cartagena hacia el sur (Puente de Turbaco)"
+          },
+          {
+            "punto": [
+              -75.46312,
+              10.379563
+            ],
+            "nota": "Troncal del Caribe (Av. Pedro de Heredia) hacia el occidente, en Ternera"
+          },
+          {
+            "punto": [
+              -75.46807,
+              10.38374
+            ],
+            "nota": "Troncal del Caribe hacia el occidente, en el C. C. San Fernando (Carrera 84)"
+          },
+          {
+            "via": "Carrera 83",
+            "cerca": [
+              -75.4695,
+              10.3817
+            ],
+            "nota": "Carrera 83 (Home Center)"
+          },
+          {
+            "via": "Calle 15",
+            "cerca": [
+              -75.476,
+              10.3791
+            ],
+            "nota": "Calle 15 hacia el occidente"
+          },
+          {
+            "punto": [
+              -75.48173,
+              10.38072
+            ],
+            "nota": "Carrera 74 y Carrera 76A hacia el norte desde la Calle 15 (sin nombre en OSM)"
+          },
+          {
+            "punto": [
+              -75.48032,
+              10.38124
+            ],
+            "nota": "Calle 19E (sin nombre en OSM)"
+          },
+          {
+            "punto": [
+              -75.47951,
+              10.383
+            ],
+            "nota": "Carrera 79 hacia el norte, cruzando la Calle 20 (sin nombre en OSM)"
+          },
+          {
+            "punto": [
+              -75.48083,
+              10.38621
+            ],
+            "nota": "Calle 25 hacia el occidente, hasta el semáforo de la Carrera 71 (La Roan, Colegio Juan José Nieto)"
+          },
+          {
+            "punto": [
+              -75.481515,
+              10.388001
+            ],
+            "nota": "Carrera 71 hacia el norte, hasta La Plazuela"
+          },
+          {
+            "punto": [
+              -75.48071,
+              10.3919
+            ],
+            "nota": "Troncal del Caribe (Calle 31) hacia el occidente, entre La Plazuela y Ronda Real"
+          },
+          {
+            "via": "Diagonal 31A",
+            "cerca": [
+              -75.48103,
+              10.39263
+            ],
+            "nota": "Ronda Real: Transversal 54 y Diagonal 31A hacia la Av. Pedro de Heredia"
+          },
+          {
+            "punto": [
+              -75.498736,
+              10.404689
+            ],
+            "nota": "Av. Pedro de Heredia hacia el occidente, en Los Ejecutivos"
+          },
+          {
+            "punto": [
+              -75.513392,
+              10.408981
+            ],
+            "nota": "Av. Pedro de Heredia hacia el occidente, en Tesca"
+          },
+          {
+            "punto": [
+              -75.523419,
+              10.41353
+            ],
+            "nota": "Av. Pedro de Heredia hacia el occidente, en Bazurto"
+          },
+          {
+            "punto": [
+              -75.53804,
+              10.42397
+            ],
+            "nota": "Av. Pedro de Heredia hacia el occidente, en Chambacú"
+          },
+          {
+            "punto": [
+              -75.544627,
+              10.429114
+            ],
+            "nota": "Av. Rafael Núñez hacia el norte, desde la India Catalina"
+          },
+          {
+            "punto": [
+              -75.54199,
+              10.43329
+            ],
+            "nota": "Av. Santander hacia el oriente, en Las Tenazas y El Cabrero"
+          },
+          {
+            "punto": [
+              -75.52605,
+              10.44199
+            ],
+            "nota": "puente de la Carrera 1 a la Calle 60 sobre el caño Juan Angola (supuesto: el Puente Romero Aguirre de Crespo)"
+          },
+          {
+            "punto": [
+              -75.52557,
+              10.44148
+            ],
+            "nota": "Calle 60 (Canapote)"
+          },
+          {
+            "via": "Carrera 17",
+            "cerca": [
+              -75.525,
+              10.4377
+            ],
+            "nota": "Carrera 17 (Canapote, Torices)"
+          },
+          {
+            "via": "Carrera 14",
+            "cerca": [
+              -75.533,
+              10.433
+            ],
+            "nota": "Carrera 14 de Torices"
+          },
+          {
+            "via": "Calle Real del Espinal",
+            "cerca": [
+              -75.5395,
+              10.424
+            ],
+            "nota": "Carrera 14 (Calle Real del Espinal)"
+          },
+          {
+            "punto": [
+              -75.5371,
+              10.4209
+            ],
+            "nota": "Calle 30 (Calle Real del Pie de la Popa) hacia la Av. Pedro de Heredia"
+          },
+          {
+            "punto": [
+              -75.525363,
+              10.414477
+            ],
+            "nota": "Av. Pedro de Heredia hacia el oriente, en Bazurto"
+          },
+          {
+            "punto": [
+              -75.51187,
+              10.408
+            ],
+            "nota": "Av. Pedro de Heredia hacia el oriente, en Tesca"
+          },
+          {
+            "punto": [
+              -75.499212,
+              10.404832
+            ],
+            "nota": "Av. Pedro de Heredia hacia el oriente, en Los Ejecutivos"
+          },
+          {
+            "punto": [
+              -75.48185,
+              10.39248
+            ],
+            "nota": "Troncal del Caribe (Calle 31) hacia el oriente, en la Bomba del Amparo"
+          },
+          {
+            "punto": [
+              -75.481594,
+              10.388044
+            ],
+            "nota": "Carrera 71 hacia el sur, hasta la Calle 25"
+          },
+          {
+            "punto": [
+              -75.4815,
+              10.38647
+            ],
+            "nota": "Calle 25 hacia el oriente"
+          },
+          {
+            "punto": [
+              -75.4805,
+              10.383
+            ],
+            "nota": "Calle 25 hacia el sur («Carrera 76A» del decreto)"
+          },
+          {
+            "punto": [
+              -75.48032,
+              10.38124
+            ],
+            "nota": "Calle 19E (sin nombre en OSM)"
+          },
+          {
+            "punto": [
+              -75.48173,
+              10.38072
+            ],
+            "nota": "Carrera 76A y Carrera 74 hacia el sur, hasta la Calle 15 (sin nombre en OSM)"
+          },
+          {
+            "via": "Calle 15",
+            "cerca": [
+              -75.476,
+              10.3791
+            ],
+            "nota": "Calle 15 hacia el oriente"
+          },
+          {
+            "via": "Carrera 83",
+            "cerca": [
+              -75.4695,
+              10.3817
+            ],
+            "nota": "Carrera 83 (Home Center)"
+          },
+          {
+            "punto": [
+              -75.462906,
+              10.379208
+            ],
+            "nota": "Troncal del Caribe hacia el oriente, en Ternera"
+          },
+          {
+            "punto": [
+              -75.44985,
+              10.38525
+            ],
+            "nota": "Variante de Cartagena hacia el norte"
+          },
+          {
+            "punto": [
+              -75.44911,
+              10.40755
+            ],
+            "nota": "Glorieta de El Pozón (fin del recorrido)"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "B37R",
+      "codigo": "37",
+      "nombre": "El Rodeo – Nelson Mandela – Av. Pedro de Heredia – Centro (Calle 47)",
+      "desde": "El Rodeo (terminal de Coointracar)",
+      "hasta": "Torices (Calle 47)",
+      "modo": "bus",
+      "empresas": [
+        "Coointracar"
+      ],
+      "vehiculos": 94,
+      "fuente": {
+        "acto": "Proyecto de decreto que modifica la ruta 37 (publicado el 17 de septiembre de 2025; expedido como Decreto 2124 o 2127 de 2025, según El Universal)",
+        "fecha": "2025-09-17",
+        "url": "https://mejoranormativa.cartagena.gov.co/sites/default/files/documentos/normativa/2025-09/PROYECTO%20DECRETO%20RUTA%2037.pdf",
+        "ruta_en_el_acto": "Ruta 37, segundo recorrido: Socorro – San Fernando – Mandela y viceversa"
+      },
+      "servicio": {
+        "inicio": "04:00"
+      },
+      "confianza": "media",
+      "notas": [
+        "Fuente: el mismo proyecto de decreto e informe técnico V3 de la ruta 37 (https://mejoranormativa.cartagena.gov.co/sites/default/files/documentos/normativa/2025-09/INFORME%20TECNICO%20MODIFICACION%20RUTA%2037-V3.pdf), publicados el 17 de septiembre de 2025. Es la segunda subruta de la 37.",
+        "El Universal (14 de octubre de 2025, https://www.eluniversal.com.co/cartagena/2025/10/14/coointracar-lanza-nueva-ruta-de-buses-en-cartagena-asi-quedaran-los-recorridos/) dice que el Distrito, «mediante los decretos 2124 y 2127», autorizó a Coointracar a operar una ruta nueva y a ampliar un recorrido que llega a El Socorro. No da fechas ni dice qué decreto es de cuál ruta (37 o 37B). No se encontró el texto de los decretos expedidos, así que las fechas 8 y 9 de octubre de 2025 no se pudieron verificar; el recorrido sale del proyecto publicado.",
+        "Recorrido: terminal de Coointracar → Troncal → Carrera 84 → Carrera 83 → Calle 4 → Carrera 84 → Calle 3 → Carrera 89 hasta la Calle 3 con Calle 70 de Policarpa, donde da la vuelta → Carrera 89 → Calle 3 → Carrera 85 → «Esquina del Bombeo» de Nelson Mandela → vía a Nueva Venecia → Carrera 78 → Carrera 80 → Calle 15 → Carrera 71 → Troncal en La Plazuela → Ronda Real → Av. Pedro de Heredia → India Catalina → Av. Rafael Núñez → Av. Santander → Calle 47. Regreso: Calle 47 → Carrera 14 de Torices → Calle Real del Espinal → Calle 30 → Av. Pedro de Heredia → Bomba del Amparo → Carrera 71 → Calle 15 → Carrera 80 → Carrera 78 (El Nazareno) → Esquina del Bombeo → Carrera 85 → Calle 1D → Carrera 88 → Calle 1 → Carrera 89 → Policarpa → Carrera 89 → Calle 3 → Carrera 84 → Calle 4 → Carrera 83 → Troncal → terminal.",
+        "El texto oficial pasa por Nelson Mandela y da la vuelta en Policarpa, en la ida y en el regreso. No pasa por las calles internas de El Socorro: va derecho por la Calle 15 y la Carrera 71.",
+        "Terminal de despacho de Coointracar: «Troncal del Caribe K99+000 aprox., al lado de las bodegas del barrio El Rodeo». No está en OSM; se ubicó sobre la Troncal, al oriente de Ternera. Aproximado.",
+        "Nelson Mandela: en OSM varias calles del barrio se llaman «Vía Mamonal», la Carrera 89 parece ser la «Calle los Virreyes» y la Carrera 84 no tiene nombre. La «Esquina del Bombeo» no está en OSM; se ubicó en el cruce de la Carrera 85 con la vía a Nueva Venecia. La vuelta en Policarpa se hace por la Calle 70 y una calle sin nombre. Aproximado.",
+        "Regreso por Mandela: la Calle 1D, la Carrera 88 y la Calle 1 no aparecen en OSM. Se volvió por la Carrera 85 y la Carrera 89, como en la ida. Aproximado.",
+        "Termina en la Calle 47: sube por la Av. Santander y gira a la derecha en la Calle 47 hacia la Carrera 14. No entra a Canapote.",
+        "Longitud: el informe da una sola cifra, 33,25 km, para toda la ruta 37 (ver B37). No hay una longitud propia de esta subruta. El trazado da unos 49 km.",
+        "Vehículos: 94, la capacidad máxima de toda la ruta 37, compartida con B37 según el plan de rodamiento: no sumarlas.",
+        "Servicio: el informe dice que este recorrido lo cubren hoy 20 vehículos desde las 4:00 a. m., cada 15 minutos. No da hora de cierre, así que no se cargaron la frecuencia ni la hora de fin.",
+        "Centro: no usa la Av. Venezuela ni la Av. Blas de Lezo (carriles de Transcaribe, Decreto 1506 de 2015), ni el Camellón de los Mártires, la Calle de la Media Luna, la Av. Daniel Lemaitre o La Matuna. Pasa por la Av. Pedro de Heredia, la Av. Rafael Núñez y la Av. Santander, por fuera del Centro histórico.",
+        "Pasaje: el acto autoriza buses, busetas y microbuses. Tarifa urbana del Decreto 0016 de 2026 (art. 2): $4.000 en bus o buseta y $3.900 en microbús; Karta muestra la de $4.000."
+      ],
+      "sentidos": {
+        "circuito": [
+          {
+            "punto": [
+              -75.45801,
+              10.37179
+            ],
+            "nota": "Terminal de Coointracar junto a las bodegas de El Rodeo (Troncal del Caribe, K99 aprox.)"
+          },
+          {
+            "punto": [
+              -75.46312,
+              10.379563
+            ],
+            "nota": "Troncal del Caribe (Av. Pedro de Heredia) hacia el occidente, en Ternera"
+          },
+          {
+            "punto": [
+              -75.46807,
+              10.38374
+            ],
+            "nota": "Troncal del Caribe hacia el occidente, en el C. C. San Fernando (Carrera 84)"
+          },
+          {
+            "via": "Carrera 83",
+            "cerca": [
+              -75.4695,
+              10.3817
+            ],
+            "nota": "Carrera 83 (Home Center)"
+          },
+          {
+            "via": "Carrera 83",
+            "cerca": [
+              -75.4735,
+              10.372
+            ],
+            "nota": "Carrera 83 hacia el sur, pasando la Calle 15"
+          },
+          {
+            "punto": [
+              -75.4747,
+              10.36922
+            ],
+            "nota": "Calle 4 (Ciudadela 2000)"
+          },
+          {
+            "punto": [
+              -75.47611,
+              10.36802
+            ],
+            "nota": "Carrera 84 (Nelson Mandela; sin nombre en OSM)"
+          },
+          {
+            "punto": [
+              -75.4769,
+              10.36505
+            ],
+            "nota": "Calle 3 (Nelson Mandela; «Vía Mamonal» en OSM)"
+          },
+          {
+            "punto": [
+              -75.48142,
+              10.3575
+            ],
+            "nota": "Carrera 89 (Calle los Virreyes en OSM)"
+          },
+          {
+            "punto": [
+              -75.4883,
+              10.34902
+            ],
+            "nota": "Carrera 89 con la Calle 70 en Policarpa: vuelta"
+          },
+          {
+            "punto": [
+              -75.48142,
+              10.3575
+            ],
+            "nota": "Carrera 89 (Calle los Virreyes en OSM)"
+          },
+          {
+            "punto": [
+              -75.4769,
+              10.36505
+            ],
+            "nota": "Calle 3 (Nelson Mandela; «Vía Mamonal» en OSM)"
+          },
+          {
+            "punto": [
+              -75.48043,
+              10.36531
+            ],
+            "nota": "Carrera 85 (Nelson Mandela; «Vía Mamonal» en OSM)"
+          },
+          {
+            "punto": [
+              -75.48317,
+              10.36458
+            ],
+            "nota": "Esquina del Bombeo (supuesto)"
+          },
+          {
+            "punto": [
+              -75.48394,
+              10.36649
+            ],
+            "nota": "vía de Nelson Mandela a Nueva Venecia («Vía Mamonal» en OSM)"
+          },
+          {
+            "punto": [
+              -75.48434,
+              10.3687
+            ],
+            "nota": "Carrera 78 (El Nazareno)"
+          },
+          {
+            "via": "Carrera 78",
+            "cerca": [
+              -75.4812,
+              10.373
+            ],
+            "nota": "Carrera 78 y Carrera 80 (El Nazareno)"
+          },
+          {
+            "via": "Calle 15",
+            "cerca": [
+              -75.4822,
+              10.3796
+            ],
+            "nota": "Calle 15 hacia el occidente"
+          },
+          {
+            "punto": [
+              -75.4842,
+              10.3808
+            ],
+            "nota": "Carrera 71 hacia el norte"
+          },
+          {
+            "punto": [
+              -75.481515,
+              10.388001
+            ],
+            "nota": "Carrera 71 hacia el norte, hasta La Plazuela"
+          },
+          {
+            "punto": [
+              -75.48071,
+              10.3919
+            ],
+            "nota": "Troncal del Caribe (Calle 31) hacia el occidente, entre La Plazuela y Ronda Real"
+          },
+          {
+            "via": "Diagonal 31A",
+            "cerca": [
+              -75.48103,
+              10.39263
+            ],
+            "nota": "Ronda Real: Transversal 54 y Diagonal 31A hacia la Av. Pedro de Heredia"
+          },
+          {
+            "punto": [
+              -75.498736,
+              10.404689
+            ],
+            "nota": "Av. Pedro de Heredia hacia el occidente, en Los Ejecutivos"
+          },
+          {
+            "punto": [
+              -75.513392,
+              10.408981
+            ],
+            "nota": "Av. Pedro de Heredia hacia el occidente, en Tesca"
+          },
+          {
+            "punto": [
+              -75.523419,
+              10.41353
+            ],
+            "nota": "Av. Pedro de Heredia hacia el occidente, en Bazurto"
+          },
+          {
+            "punto": [
+              -75.53804,
+              10.42397
+            ],
+            "nota": "Av. Pedro de Heredia hacia el occidente, en Chambacú"
+          },
+          {
+            "punto": [
+              -75.544627,
+              10.429114
+            ],
+            "nota": "Av. Rafael Núñez hacia el norte, desde la India Catalina"
+          },
+          {
+            "punto": [
+              -75.54199,
+              10.43329
+            ],
+            "nota": "Av. Santander hacia el oriente, en Las Tenazas y El Cabrero"
+          },
+          {
+            "via": "Calle 47",
+            "cerca": [
+              -75.535,
+              10.4345
+            ],
+            "nota": "Calle 47"
+          },
+          {
+            "via": "Carrera 14",
+            "cerca": [
+              -75.536,
+              10.431
+            ],
+            "nota": "Carrera 14 de Torices"
+          },
+          {
+            "via": "Calle Real del Espinal",
+            "cerca": [
+              -75.5395,
+              10.424
+            ],
+            "nota": "Carrera 14 (Calle Real del Espinal)"
+          },
+          {
+            "punto": [
+              -75.5371,
+              10.4209
+            ],
+            "nota": "Calle 30 (Calle Real del Pie de la Popa) hacia la Av. Pedro de Heredia"
+          },
+          {
+            "punto": [
+              -75.525363,
+              10.414477
+            ],
+            "nota": "Av. Pedro de Heredia hacia el oriente, en Bazurto"
+          },
+          {
+            "punto": [
+              -75.51187,
+              10.408
+            ],
+            "nota": "Av. Pedro de Heredia hacia el oriente, en Tesca"
+          },
+          {
+            "punto": [
+              -75.499212,
+              10.404832
+            ],
+            "nota": "Av. Pedro de Heredia hacia el oriente, en Los Ejecutivos"
+          },
+          {
+            "punto": [
+              -75.48185,
+              10.39248
+            ],
+            "nota": "Troncal del Caribe (Calle 31) hacia el oriente, en la Bomba del Amparo"
+          },
+          {
+            "punto": [
+              -75.481594,
+              10.388044
+            ],
+            "nota": "Carrera 71 hacia el sur"
+          },
+          {
+            "punto": [
+              -75.4842,
+              10.3808
+            ],
+            "nota": "Carrera 71 hacia el sur, hasta la Calle 15"
+          },
+          {
+            "via": "Calle 15",
+            "cerca": [
+              -75.4822,
+              10.3796
+            ],
+            "nota": "Calle 15 hacia el oriente"
+          },
+          {
+            "via": "Carrera 78",
+            "cerca": [
+              -75.4812,
+              10.373
+            ],
+            "nota": "Carrera 80 y Carrera 78 (subida a El Nazareno)"
+          },
+          {
+            "punto": [
+              -75.48434,
+              10.3687
+            ],
+            "nota": "Carrera 78 (El Nazareno)"
+          },
+          {
+            "punto": [
+              -75.48394,
+              10.36649
+            ],
+            "nota": "vía de Nelson Mandela a Nueva Venecia («Vía Mamonal» en OSM)"
+          },
+          {
+            "punto": [
+              -75.48317,
+              10.36458
+            ],
+            "nota": "Esquina del Bombeo (supuesto)"
+          },
+          {
+            "punto": [
+              -75.48043,
+              10.36531
+            ],
+            "nota": "Carrera 85 (Nelson Mandela; «Vía Mamonal» en OSM)"
+          },
+          {
+            "punto": [
+              -75.48142,
+              10.3575
+            ],
+            "nota": "Carrera 89 (Calle los Virreyes en OSM)"
+          },
+          {
+            "punto": [
+              -75.4883,
+              10.34902
+            ],
+            "nota": "Carrera 89 con la Calle 70 en Policarpa: vuelta"
+          },
+          {
+            "punto": [
+              -75.48142,
+              10.3575
+            ],
+            "nota": "Carrera 89 (Calle los Virreyes en OSM)"
+          },
+          {
+            "punto": [
+              -75.4769,
+              10.36505
+            ],
+            "nota": "Calle 3 (Nelson Mandela; «Vía Mamonal» en OSM)"
+          },
+          {
+            "punto": [
+              -75.47611,
+              10.36802
+            ],
+            "nota": "Carrera 84 (Nelson Mandela; sin nombre en OSM)"
+          },
+          {
+            "punto": [
+              -75.4747,
+              10.36922
+            ],
+            "nota": "Calle 4 (Ciudadela 2000)"
+          },
+          {
+            "via": "Carrera 83",
+            "cerca": [
+              -75.4735,
+              10.372
+            ],
+            "nota": "Carrera 83 hacia el norte"
+          },
+          {
+            "via": "Carrera 83",
+            "cerca": [
+              -75.4695,
+              10.3817
+            ],
+            "nota": "Carrera 83 (Home Center)"
+          },
+          {
+            "punto": [
+              -75.462906,
+              10.379208
+            ],
+            "nota": "Troncal del Caribe hacia el oriente, en Ternera"
+          },
+          {
+            "punto": [
+              -75.45801,
+              10.37179
+            ],
+            "nota": "Terminal de Coointracar junto a las bodegas de El Rodeo (Troncal del Caribe, K99 aprox.)"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "B37B",
+      "codigo": "37B",
+      "nombre": "Ruta de la Salud: El Rodeo – Campestre – Zaragocilla – Bocagrande – Castillogrande",
+      "desde": "El Rodeo (terminal de Coointracar)",
+      "hasta": "Castillogrande",
+      "modo": "bus",
+      "empresas": [
+        "Coointracar"
+      ],
+      "vehiculos": 84,
+      "fuente": {
+        "acto": "Proyecto de decreto que modifica la ruta 37B (publicado el 1 de octubre de 2025; no se encontró el número del decreto expedido)",
+        "fecha": "2025-10-01",
+        "url": "https://mejoranormativa.cartagena.gov.co/sites/default/files/documentos/normativa/2025-10/PROYECTO%20DECRETO%20RUTA%2037B.pdf",
+        "ruta_en_el_acto": "Ruta 37B, primer recorrido (Ruta de la Salud): Campestre – Zaragocilla – Avenida Pedro de Heredia – Castillogrande y viceversa"
+      },
+      "servicio": {
+        "inicio": "04:00",
+        "longitud_km_acto": 37.52
+      },
+      "confianza": "alta",
+      "notas": [
+        "Fuente: proyecto de decreto que modifica la ruta 37B «El Campestre – Santa Clara – Zaragocilla – Avenida Pedro de Heredia – Bocagrande – Castillo» de Coointracar e informe técnico del DATT (https://mejoranormativa.cartagena.gov.co/sites/default/files/documentos/normativa/2025-10/INFORME%20TECNICO%20RUTA%2037B.pdf), publicados en mejoranormativa el 1 de octubre de 2025. Deroga la Resolución 3310 de 1999. Antes la ruta se rigió por las Resoluciones 2251 de 1994 y 298 de 1995. Es la ruta que Karta tiene como BCC «Campestre – Castillo»; el informe dice que lleva más de 25 años en este recorrido.",
+        "No se encontró el decreto expedido. Los decretos 2124 y 2127 que cita El Universal (https://www.eluniversal.com.co/cartagena/2025/10/14/coointracar-lanza-nueva-ruta-de-buses-en-cartagena-asi-quedaran-los-recorridos/) podrían incluir esta ruta, pero la nota no lo dice.",
+        "Recorrido: terminal → Troncal → Carrera 81C → Calle 15 → Carrera 63 → Calle 14 → Carrera 65A → Calle 9 → Carrera 60E → Diagonal 29 → Carrera 57E → Diagonal 28A → Carrera 57D → Calle 14 → Diagonal 30A → Transversal 54 por la Diagonal 29E → Diagonal 30 → Carrera 51 → Calle 30 (Zaragocilla, Carrera 49) → CAI de María Auxiliadora → Av. Pedro de Heredia por la Calle 31A → Puente de la Transformación (India Catalina) → Calle 40 (Av. Rafael Núñez) → Las Tenazas → Av. Santander → Carrera 1 → Calle 4 → Carrera 6 → Calle 5A → Carrera 13 → Calle 6 → Carrera 12 → Calle 5A → Carrera 6 → Calle 5. Regreso: Calle 5 → Carrera 3 → Av. San Martín → Av. Santander → Calle 47 → Carrera 14 → cruza la Av. Pedro de Heredia → Calle 30 → Av. Pedro de Heredia por la Calle 31A → Calle 30 → Carrera 51 → Diagonal 30 → Cordialidad hacia la Bomba del Amparo → vía de Almirante Colón → Calle 14 → Carrera 57E → Diagonal 29 → Carrera 60E → Calle 9 → Carrera 65A → Calle 14 → Calle 15 → Carrera 81C → Troncal → terminal.",
+        "Para ubicar los puntos de paso se usó la relación 19228044 de OpenStreetMap (https://www.openstreetmap.org/relation/19228044, Coointracar, mapeada en campo), que coincide con este recorrido salvo en Castillogrande, donde va por la Carrera 14; ahí se siguió el decreto. Equivalencias en OSM: la Carrera 81C es la «Carrera 82», la Carrera 57E es la «Carrera 57», la Diagonal 30A es la «Calle 16», el empalme con la Transversal 54 es la «Vía Mamonal», la Diagonal 29E es la «Diagonal 29F» y la vía de Almirante Colón es la vía «Campestre».",
+        "Terminal de despacho de Coointracar: «Troncal del Caribe K99+000 aprox., al lado de las bodegas del barrio El Rodeo». No está en OSM; se ubicó sobre la Troncal, al oriente de Ternera. Aproximado.",
+        "Zaragocilla: «gira a la izquierda hasta llegar a la carrera 49 girando a la izquierda permaneciendo en la calle 30» se tomó como seguir por la Calle 30, como la relación de OSM. Supuesto.",
+        "Bocagrande: el decreto entra por la Carrera 1 y la Calle 4, pero sigue a la Carrera 6 en vez de girar a la Carrera 3, como pide el Decreto 0833 de 2016. Se trazó el decreto de la ruta. La salida por la Carrera 3 y la calzada este de la Av. San Martín sí coincide con el 0833.",
+        "Longitud: el informe da 37,52 km, la longitud anterior (35,40 km) más un 6 %. El trazado da unos 47 km: el acto parece medir otra cosa o redondear a lo que permite la ley.",
+        "Vehículos: 84, la capacidad máxima del proyecto para toda la ruta 37B (mínima 70). El informe la reparte en 35 a 42 vehículos por subruta. B37B y B37BM comparten esa flota: no sumarlas. La hoja de capacidad del DATT de 2026 también le asigna 84 a «Campestre – Castillo».",
+        "Servicio: el informe describe la operación anterior de la Ruta de la Salud: 70 vehículos desde las 4:00 a. m., cada 10 minutos, hasta 4 vueltas al día de 3 h 30 min, en 35,40 km. No da hora de cierre ni datos del recorrido nuevo; por eso solo se cargó la hora de inicio.",
+        "Centro: no usa la Av. Venezuela ni la Av. Blas de Lezo (carriles de Transcaribe, Decreto 1506 de 2015), ni el Camellón de los Mártires, la Calle de la Media Luna, la Av. Daniel Lemaitre o La Matuna. Pasa por la Av. Pedro de Heredia, la Av. Rafael Núñez y la Av. Santander, por fuera del Centro histórico.",
+        "Pasaje: el acto autoriza buses, busetas y microbuses. Tarifa urbana del Decreto 0016 de 2026 (art. 2): $4.000 en bus o buseta y $3.900 en microbús; Karta muestra la de $4.000."
+      ],
+      "sentidos": {
+        "circuito": [
+          {
+            "punto": [
+              -75.45801,
+              10.37179
+            ],
+            "nota": "Terminal de Coointracar junto a las bodegas de El Rodeo (Troncal del Caribe, K99 aprox.)"
+          },
+          {
+            "punto": [
+              -75.46312,
+              10.379563
+            ],
+            "nota": "Troncal del Caribe (Av. Pedro de Heredia) hacia el occidente, en Ternera"
+          },
+          {
+            "punto": [
+              -75.469028,
+              10.384386
+            ],
+            "nota": "Troncal del Caribe hacia el occidente, llegando a la Carrera 81C"
+          },
+          {
+            "punto": [
+              -75.471425,
+              10.381835
+            ],
+            "nota": "Carrera 81C (Carrera 82 en OSM)"
+          },
+          {
+            "punto": [
+              -75.482223,
+              10.379702
+            ],
+            "nota": "Calle 15 hacia el occidente"
+          },
+          {
+            "punto": [
+              -75.4901,
+              10.380132
+            ],
+            "nota": "Calle 15 hacia la Carrera 63"
+          },
+          {
+            "punto": [
+              -75.490953,
+              10.379437
+            ],
+            "nota": "Calle 14"
+          },
+          {
+            "punto": [
+              -75.490635,
+              10.377873
+            ],
+            "nota": "Carrera 65A"
+          },
+          {
+            "punto": [
+              -75.493539,
+              10.375589
+            ],
+            "nota": "Calle 9"
+          },
+          {
+            "punto": [
+              -75.496418,
+              10.376656
+            ],
+            "nota": "Diagonal 29"
+          },
+          {
+            "punto": [
+              -75.497879,
+              10.377178
+            ],
+            "nota": "Diagonal 28A"
+          },
+          {
+            "punto": [
+              -75.496995,
+              10.37982
+            ],
+            "nota": "Carrera 57D"
+          },
+          {
+            "punto": [
+              -75.49652,
+              10.382189
+            ],
+            "nota": "Calle 14 / vía de El Campestre"
+          },
+          {
+            "punto": [
+              -75.499209,
+              10.383438
+            ],
+            "nota": "Diagonal 30A (Calle 16 en OSM)"
+          },
+          {
+            "punto": [
+              -75.501296,
+              10.38607
+            ],
+            "nota": "vía a la Transversal 54 («Vía Mamonal» en OSM)"
+          },
+          {
+            "punto": [
+              -75.50457,
+              10.391317
+            ],
+            "nota": "Diagonal 29E (Diagonal 29F en OSM) hacia el norte"
+          },
+          {
+            "punto": [
+              -75.501805,
+              10.398777
+            ],
+            "nota": "Carrera 51"
+          },
+          {
+            "punto": [
+              -75.504671,
+              10.402557
+            ],
+            "nota": "Calle 30 hacia el occidente (Zaragocilla)"
+          },
+          {
+            "punto": [
+              -75.507136,
+              10.404395
+            ],
+            "nota": "Calle 30 hacia el occidente, en la Carrera 49"
+          },
+          {
+            "punto": [
+              -75.50943,
+              10.405163
+            ],
+            "nota": "Calle 30 hacia el occidente"
+          },
+          {
+            "punto": [
+              -75.512823,
+              10.407018
+            ],
+            "nota": "Calle 30 hacia el occidente"
+          },
+          {
+            "punto": [
+              -75.51548,
+              10.40859
+            ],
+            "nota": "Calle 30 cruzando a la Calle 31A en el CAI de María Auxiliadora"
+          },
+          {
+            "punto": [
+              -75.518014,
+              10.410258
+            ],
+            "nota": "Av. Pedro de Heredia hacia el occidente"
+          },
+          {
+            "punto": [
+              -75.525142,
+              10.414592
+            ],
+            "nota": "Av. Pedro de Heredia hacia el occidente, en Bazurto"
+          },
+          {
+            "punto": [
+              -75.534405,
+              10.422473
+            ],
+            "nota": "Av. Pedro de Heredia hacia el occidente, en Chambacú"
+          },
+          {
+            "punto": [
+              -75.544709,
+              10.428996
+            ],
+            "nota": "Calle 40 (Av. Rafael Núñez) hacia Las Tenazas"
+          },
+          {
+            "punto": [
+              -75.547714,
+              10.429944
+            ],
+            "nota": "Av. Santander hacia el sur, en el Cabrero"
+          },
+          {
+            "punto": [
+              -75.553173,
+              10.425985
+            ],
+            "nota": "Av. Santander hacia el sur, por fuera de las murallas"
+          },
+          {
+            "punto": [
+              -75.553036,
+              10.407353
+            ],
+            "nota": "Carrera 1 (Bocagrande)"
+          },
+          {
+            "punto": [
+              -75.55893,
+              10.396965
+            ],
+            "nota": "Calle 4"
+          },
+          {
+            "punto": [
+              -75.557425,
+              10.396311
+            ],
+            "nota": "Carrera 6"
+          },
+          {
+            "punto": [
+              -75.553421,
+              10.39566
+            ],
+            "nota": "Calle 5A hacia el oriente"
+          },
+          {
+            "punto": [
+              -75.550721,
+              10.393994
+            ],
+            "nota": "Calle 5A hacia el oriente"
+          },
+          {
+            "punto": [
+              -75.54796,
+              10.39292
+            ],
+            "nota": "Carrera 13 hacia el norte"
+          },
+          {
+            "punto": [
+              -75.54853,
+              10.39388
+            ],
+            "nota": "Calle 6 hacia el occidente"
+          },
+          {
+            "punto": [
+              -75.54904,
+              10.39358
+            ],
+            "nota": "Carrera 12 hacia el sur"
+          },
+          {
+            "punto": [
+              -75.55,
+              10.393552
+            ],
+            "nota": "Calle 5A hacia el occidente"
+          },
+          {
+            "punto": [
+              -75.552074,
+              10.394823
+            ],
+            "nota": "Calle 5A hacia el occidente"
+          },
+          {
+            "punto": [
+              -75.554779,
+              10.396481
+            ],
+            "nota": "Calle 5A hacia el occidente"
+          },
+          {
+            "punto": [
+              -75.556512,
+              10.397011
+            ],
+            "nota": "Carrera 6 hacia la Calle 5"
+          },
+          {
+            "punto": [
+              -75.55759,
+              10.397626
+            ],
+            "nota": "Calle 5 hacia el occidente"
+          },
+          {
+            "punto": [
+              -75.556931,
+              10.400074
+            ],
+            "nota": "Carrera 3"
+          },
+          {
+            "punto": [
+              -75.552472,
+              10.405017
+            ],
+            "nota": "Carrera 3"
+          },
+          {
+            "punto": [
+              -75.550496,
+              10.410229
+            ],
+            "nota": "Av. San Martín (calzada este)"
+          },
+          {
+            "punto": [
+              -75.551368,
+              10.416832
+            ],
+            "nota": "Av. San Martín (calzada este)"
+          },
+          {
+            "punto": [
+              -75.554015,
+              10.425137
+            ],
+            "nota": "Av. Santander hacia el norte, por fuera de las murallas"
+          },
+          {
+            "punto": [
+              -75.542503,
+              10.43303
+            ],
+            "nota": "Av. Santander hacia el oriente, en el Cabrero"
+          },
+          {
+            "punto": [
+              -75.535481,
+              10.435027
+            ],
+            "nota": "Calle 47"
+          },
+          {
+            "punto": [
+              -75.535951,
+              10.431666
+            ],
+            "nota": "Carrera 14 de Torices"
+          },
+          {
+            "punto": [
+              -75.540546,
+              10.423252
+            ],
+            "nota": "Carrera 14 (Calle Real del Espinal)"
+          },
+          {
+            "punto": [
+              -75.537088,
+              10.420815
+            ],
+            "nota": "Calle 30 hacia el oriente (Pie de la Popa)"
+          },
+          {
+            "punto": [
+              -75.525696,
+              10.414726
+            ],
+            "nota": "Av. Pedro de Heredia hacia el oriente, en Bazurto"
+          },
+          {
+            "punto": [
+              -75.51949,
+              10.410908
+            ],
+            "nota": "Av. Pedro de Heredia hacia el oriente"
+          },
+          {
+            "punto": [
+              -75.515898,
+              10.408768
+            ],
+            "nota": "Calle 30 desde la Av. Pedro de Heredia"
+          },
+          {
+            "punto": [
+              -75.512823,
+              10.407018
+            ],
+            "nota": "Calle 30 hacia el oriente"
+          },
+          {
+            "punto": [
+              -75.50943,
+              10.405163
+            ],
+            "nota": "Calle 30 hacia el oriente"
+          },
+          {
+            "punto": [
+              -75.507136,
+              10.404395
+            ],
+            "nota": "Calle 30 hacia el oriente, en la Carrera 49"
+          },
+          {
+            "punto": [
+              -75.504671,
+              10.402557
+            ],
+            "nota": "Calle 30 hacia el oriente (Zaragocilla)"
+          },
+          {
+            "punto": [
+              -75.501805,
+              10.398777
+            ],
+            "nota": "Carrera 51"
+          },
+          {
+            "punto": [
+              -75.503894,
+              10.392432
+            ],
+            "nota": "Diagonal 30 hacia el sur"
+          },
+          {
+            "punto": [
+              -75.499511,
+              10.388886
+            ],
+            "nota": "Transversal 54 (Carretera de La Cordialidad) hacia el oriente"
+          },
+          {
+            "punto": [
+              -75.495783,
+              10.387288
+            ],
+            "nota": "vía del barrio Almirante Colón (Campestre en OSM)"
+          },
+          {
+            "punto": [
+              -75.496534,
+              10.383628
+            ],
+            "nota": "vía del barrio Almirante Colón (Campestre en OSM)"
+          },
+          {
+            "punto": [
+              -75.495891,
+              10.381567
+            ],
+            "nota": "Calle 14"
+          },
+          {
+            "punto": [
+              -75.496877,
+              10.378772
+            ],
+            "nota": "Carrera 57E (Carrera 57 en OSM)"
+          },
+          {
+            "punto": [
+              -75.496418,
+              10.376656
+            ],
+            "nota": "Diagonal 29"
+          },
+          {
+            "punto": [
+              -75.493539,
+              10.375589
+            ],
+            "nota": "Calle 9"
+          },
+          {
+            "punto": [
+              -75.490635,
+              10.377873
+            ],
+            "nota": "Carrera 65A"
+          },
+          {
+            "punto": [
+              -75.48943,
+              10.379303
+            ],
+            "nota": "Calle 14 hacia la Calle 15"
+          },
+          {
+            "punto": [
+              -75.482223,
+              10.379702
+            ],
+            "nota": "Calle 15 hacia el oriente"
+          },
+          {
+            "punto": [
+              -75.471425,
+              10.381835
+            ],
+            "nota": "Carrera 81C (Carrera 82 en OSM)"
+          },
+          {
+            "punto": [
+              -75.468782,
+              10.384096
+            ],
+            "nota": "Troncal del Caribe hacia el oriente, desde la Carrera 81C"
+          },
+          {
+            "punto": [
+              -75.462906,
+              10.379208
+            ],
+            "nota": "Troncal del Caribe hacia el oriente, en Ternera"
+          },
+          {
+            "punto": [
+              -75.45801,
+              10.37179
+            ],
+            "nota": "Terminal de Coointracar junto a las bodegas de El Rodeo (Troncal del Caribe, K99 aprox.)"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "B37BM",
+      "codigo": "37B",
+      "nombre": "El Rodeo – barrio Blas de Lezo – Crisanto Luque – Bocagrande – Castillogrande",
+      "desde": "El Rodeo (terminal de Coointracar)",
+      "hasta": "Castillogrande",
+      "modo": "bus",
+      "empresas": [
+        "Coointracar"
+      ],
+      "vehiculos": 84,
+      "fuente": {
+        "acto": "Proyecto de decreto que modifica la ruta 37B (publicado el 1 de octubre de 2025; no se encontró el número del decreto expedido)",
+        "fecha": "2025-10-01",
+        "url": "https://mejoranormativa.cartagena.gov.co/sites/default/files/documentos/normativa/2025-10/PROYECTO%20DECRETO%20RUTA%2037B.pdf",
+        "ruta_en_el_acto": "Ruta 37B, segundo recorrido: Campestre – Blas de Lezo – Crisanto Luque – Avenida Pedro de Heredia – Centro – Castillo"
+      },
+      "servicio": {},
+      "confianza": "media",
+      "notas": [
+        "Fuente: el mismo proyecto de decreto e informe técnico de la ruta 37B (https://mejoranormativa.cartagena.gov.co/sites/default/files/documentos/normativa/2025-10/INFORME%20TECNICO%20RUTA%2037B.pdf), publicados el 1 de octubre de 2025. Es la segunda subruta de la 37B.",
+        "Diferencias con el resumen de la investigación: según el decreto, esta subruta sale de la misma terminal de El Rodeo, no del Campestre. Cruza el barrio Blas de Lezo por la Carrera 68 y llega a la Av. Pedro de Heredia por la Transversal 54, la Diagonal 22 (Av. Crisanto Luque), la Carrera 22 y la Carrera 29A. No entra al Centro histórico: va por la India Catalina, la Calle 40 y la Av. Santander. Después del corredor de carga y Mamonal vuelve por la Diagonal 30, la Transversal 54 y la Carrera 68 hasta El Rodeo.",
+        "Recorrido: terminal → Troncal → Carrera 81C → Calle 15 → Carrera 68 → Transversal 54 → Transversal 52C → Diagonal 22 (Av. Crisanto Luque) → Carrera 22 → Carrera 29A → Av. Pedro de Heredia → India Catalina → Calle 40 → Av. Santander → Carrera 1 → Calle 4 → Carrera 6 → Calle 5A → Carrera 13 → Calle 6 → Carrera 12 → Calle 5A → Carrera 6 → Calle 5. Regreso: Calle 5 → Carrera 3 → Av. San Martín → Av. Santander → Calle 47 → Carrera 14 → Calle 30 → Calle 29D → Carrera 18 → Calle 29B (Av. del Lago) → Diagonal 21 → Transversal 45A → Diagonal 22 → Transversal 54 → Transversal 57 (corredor de carga) → carretera de Mamonal → Diagonal 30 → Transversal 54 → Calle 27A → Carrera 68 → Calle 15 → Carrera 81C → Troncal → terminal.",
+        "Carrera 68: en OSM la vía que sigue a la Carrera 68 al norte de la Calle 15 se llama Av. John F. Kennedy; se tomó esa. En el regreso, la Calle 27A no empalma con la Transversal 54 en OSM, así que se bajó directo por la misma avenida. Supuesto.",
+        "La Transversal 52C no se pudo ubicar en OSM: se entra a la Diagonal 22 desde la Transversal 54, en Ceballos. En el regreso, la Diagonal 21 al sur de la Av. El Bosque aparece en OSM como «Corredor Vial de Cartagena».",
+        "El corredor de carga y la carretera de Mamonal están en OSM como «Corredor Vial de Cartagena» y «Vía Mamonal».",
+        "Terminal de despacho de Coointracar: «Troncal del Caribe K99+000 aprox., al lado de las bodegas del barrio El Rodeo». No está en OSM; se ubicó sobre la Troncal, al oriente de Ternera. Aproximado.",
+        "Bocagrande: igual que la subruta 1. Entra por la Carrera 1 y la Calle 4 y sigue a la Carrera 6, en vez de girar a la Carrera 3 como pide el Decreto 0833 de 2016. Sale por la Carrera 3 y la calzada este de la Av. San Martín.",
+        "Longitud: el informe solo da 37,52 km para la ruta 37B, sin cifra propia para esta subruta. El trazado da unos 47 km.",
+        "Vehículos: 84, la capacidad máxima de toda la ruta 37B, compartida con B37B (35 a 42 por subruta según el informe): no sumarlas.",
+        "Servicio: el acto no da horario ni frecuencia para esta subruta, que es nueva; no se cargó ninguno.",
+        "Centro: no usa la Av. Venezuela ni la Av. Blas de Lezo (carriles de Transcaribe, Decreto 1506 de 2015), ni el Camellón de los Mártires, la Calle de la Media Luna, la Av. Daniel Lemaitre o La Matuna. Pasa por la Av. Pedro de Heredia, la Av. Rafael Núñez y la Av. Santander, por fuera del Centro histórico.",
+        "Pasaje: el acto autoriza buses, busetas y microbuses. Tarifa urbana del Decreto 0016 de 2026 (art. 2): $4.000 en bus o buseta y $3.900 en microbús; Karta muestra la de $4.000."
+      ],
+      "sentidos": {
+        "circuito": [
+          {
+            "punto": [
+              -75.45801,
+              10.37179
+            ],
+            "nota": "Terminal de Coointracar junto a las bodegas de El Rodeo (Troncal del Caribe, K99 aprox.)"
+          },
+          {
+            "punto": [
+              -75.46312,
+              10.379563
+            ],
+            "nota": "Troncal del Caribe (Av. Pedro de Heredia) hacia el occidente, en Ternera"
+          },
+          {
+            "punto": [
+              -75.469028,
+              10.384386
+            ],
+            "nota": "Troncal del Caribe hacia el occidente, llegando a la Carrera 81C"
+          },
+          {
+            "punto": [
+              -75.471425,
+              10.381835
+            ],
+            "nota": "Carrera 81C (Carrera 82 en OSM)"
+          },
+          {
+            "punto": [
+              -75.482223,
+              10.379702
+            ],
+            "nota": "Calle 15 hacia el occidente"
+          },
+          {
+            "punto": [
+              -75.487807,
+              10.380267
+            ],
+            "nota": "Carrera 68 (Av. John F. Kennedy en OSM) desde la Calle 15"
+          },
+          {
+            "punto": [
+              -75.485568,
+              10.38596
+            ],
+            "nota": "Carrera 68 hacia el norte (Av. John F. Kennedy en OSM), barrio Blas de Lezo"
+          },
+          {
+            "punto": [
+              -75.4963,
+              10.38954
+            ],
+            "nota": "Transversal 54 hacia el occidente, a la altura del INEM"
+          },
+          {
+            "punto": [
+              -75.51002,
+              10.38721
+            ],
+            "nota": "Transversal 54 hacia el occidente, pasado el CAI de Ceballos"
+          },
+          {
+            "punto": [
+              -75.517101,
+              10.394319
+            ],
+            "nota": "Diagonal 22 (Av. Crisanto Luque) hacia el norte, desde la Transversal 52C"
+          },
+          {
+            "via": "Carrera 22",
+            "cerca": [
+              -75.5207,
+              10.4065
+            ],
+            "nota": "Carrera 22 y Carrera 29A hacia la Av. Pedro de Heredia"
+          },
+          {
+            "punto": [
+              -75.523419,
+              10.41353
+            ],
+            "nota": "Av. Pedro de Heredia hacia el occidente, en Bazurto"
+          },
+          {
+            "punto": [
+              -75.534405,
+              10.422473
+            ],
+            "nota": "Av. Pedro de Heredia hacia el occidente, en Chambacú"
+          },
+          {
+            "punto": [
+              -75.544709,
+              10.428996
+            ],
+            "nota": "Calle 40 (Av. Rafael Núñez) hacia el semáforo de la Av. Santander"
+          },
+          {
+            "punto": [
+              -75.547714,
+              10.429944
+            ],
+            "nota": "Av. Santander hacia el sur, en el Cabrero"
+          },
+          {
+            "punto": [
+              -75.553173,
+              10.425985
+            ],
+            "nota": "Av. Santander hacia el sur, por fuera de las murallas"
+          },
+          {
+            "punto": [
+              -75.553036,
+              10.407353
+            ],
+            "nota": "Carrera 1 (Bocagrande)"
+          },
+          {
+            "punto": [
+              -75.55893,
+              10.396965
+            ],
+            "nota": "Calle 4"
+          },
+          {
+            "punto": [
+              -75.557425,
+              10.396311
+            ],
+            "nota": "Carrera 6"
+          },
+          {
+            "punto": [
+              -75.553421,
+              10.39566
+            ],
+            "nota": "Calle 5A hacia el oriente"
+          },
+          {
+            "punto": [
+              -75.550721,
+              10.393994
+            ],
+            "nota": "Calle 5A hacia el oriente"
+          },
+          {
+            "punto": [
+              -75.54796,
+              10.39292
+            ],
+            "nota": "Carrera 13 hacia el norte"
+          },
+          {
+            "punto": [
+              -75.54853,
+              10.39388
+            ],
+            "nota": "Calle 6 hacia el occidente"
+          },
+          {
+            "punto": [
+              -75.54904,
+              10.39358
+            ],
+            "nota": "Carrera 12 hacia el sur"
+          },
+          {
+            "punto": [
+              -75.55,
+              10.393552
+            ],
+            "nota": "Calle 5A hacia el occidente"
+          },
+          {
+            "punto": [
+              -75.552074,
+              10.394823
+            ],
+            "nota": "Calle 5A hacia el occidente"
+          },
+          {
+            "punto": [
+              -75.554779,
+              10.396481
+            ],
+            "nota": "Calle 5A hacia el occidente"
+          },
+          {
+            "punto": [
+              -75.556512,
+              10.397011
+            ],
+            "nota": "Carrera 6 hacia la Calle 5"
+          },
+          {
+            "punto": [
+              -75.55759,
+              10.397626
+            ],
+            "nota": "Calle 5 hacia el occidente"
+          },
+          {
+            "punto": [
+              -75.556931,
+              10.400074
+            ],
+            "nota": "Carrera 3"
+          },
+          {
+            "punto": [
+              -75.552472,
+              10.405017
+            ],
+            "nota": "Carrera 3"
+          },
+          {
+            "punto": [
+              -75.550496,
+              10.410229
+            ],
+            "nota": "Av. San Martín (calzada este)"
+          },
+          {
+            "punto": [
+              -75.551368,
+              10.416832
+            ],
+            "nota": "Av. San Martín (calzada este)"
+          },
+          {
+            "punto": [
+              -75.554015,
+              10.425137
+            ],
+            "nota": "Av. Santander hacia el norte, por fuera de las murallas"
+          },
+          {
+            "punto": [
+              -75.542503,
+              10.43303
+            ],
+            "nota": "Av. Santander hacia el oriente, en el Cabrero"
+          },
+          {
+            "punto": [
+              -75.535481,
+              10.435027
+            ],
+            "nota": "Calle 47"
+          },
+          {
+            "punto": [
+              -75.535951,
+              10.431666
+            ],
+            "nota": "Carrera 14 de Torices"
+          },
+          {
+            "punto": [
+              -75.540546,
+              10.423252
+            ],
+            "nota": "Carrera 14 (Calle Real del Espinal)"
+          },
+          {
+            "punto": [
+              -75.539101,
+              10.420938
+            ],
+            "nota": "Calle 30 en la Carrera 17 (Reloj Floral)"
+          },
+          {
+            "punto": [
+              -75.5383,
+              10.4202
+            ],
+            "nota": "Calle 29D y Carrera 18"
+          },
+          {
+            "punto": [
+              -75.531379,
+              10.41445
+            ],
+            "nota": "Calle 29B (Av. del Lago)"
+          },
+          {
+            "punto": [
+              -75.52149,
+              10.40317
+            ],
+            "nota": "Diagonal 21 (Av. del Bosque) hacia el sur"
+          },
+          {
+            "via": "Transversal 45A",
+            "cerca": [
+              -75.5205,
+              10.3996
+            ],
+            "nota": "Transversal 45A"
+          },
+          {
+            "punto": [
+              -75.518611,
+              10.398934
+            ],
+            "nota": "Diagonal 22 (Av. Crisanto Luque) hacia el sur"
+          },
+          {
+            "punto": [
+              -75.505932,
+              10.3832
+            ],
+            "nota": "Transversal 57 (corredor de carga) hacia Mamonal"
+          },
+          {
+            "punto": [
+              -75.501296,
+              10.38607
+            ],
+            "nota": "carretera de Mamonal y Diagonal 30 hacia la Transversal 54 («Vía Mamonal» en OSM)"
+          },
+          {
+            "punto": [
+              -75.499511,
+              10.388886
+            ],
+            "nota": "Transversal 54 hacia el oriente"
+          },
+          {
+            "punto": [
+              -75.485747,
+              10.385929
+            ],
+            "nota": "Carrera 68 hacia el sur (Av. John F. Kennedy en OSM); la Calle 27A no empalma con la Transversal 54 en OSM"
+          },
+          {
+            "punto": [
+              -75.487807,
+              10.380267
+            ],
+            "nota": "Carrera 68 (Av. John F. Kennedy en OSM) llegando a la Calle 15"
+          },
+          {
+            "punto": [
+              -75.482223,
+              10.379702
+            ],
+            "nota": "Calle 15 hacia el oriente"
+          },
+          {
+            "punto": [
+              -75.471425,
+              10.381835
+            ],
+            "nota": "Carrera 81C (Carrera 82 en OSM)"
+          },
+          {
+            "punto": [
+              -75.468782,
+              10.384096
+            ],
+            "nota": "Troncal del Caribe hacia el oriente, desde la Carrera 81C"
+          },
+          {
+            "punto": [
+              -75.462906,
+              10.379208
+            ],
+            "nota": "Troncal del Caribe hacia el oriente, en Ternera"
+          },
+          {
+            "punto": [
+              -75.45801,
+              10.37179
+            ],
+            "nota": "Terminal de Coointracar junto a las bodegas de El Rodeo (Troncal del Caribe, K99 aprox.)"
+          }
+        ]
+      }
+    }
+  ]
+}

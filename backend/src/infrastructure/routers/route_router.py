@@ -8,17 +8,21 @@ from src.application.realtime_service import RealtimeService, RutaDesconocida
 from src.application.trip_service import TripService
 from src.domain.route_risk import ResultadoRiesgo
 from src.domain.schemas.route_schema import (
-    EstacionDeRuta, FranjaDeServicio, HorarioDeRuta, IncidentRiskDetail, LineaGeoJSON, ParadaDelTramo, RiesgoResumen,
+    BusetaDeRuta, EstacionDeRuta, FranjaDeServicio, HorarioDeRuta, IncidentRiskDetail, LineaGeoJSON, ParadaDelTramo, RiesgoResumen,
     RouteGeometryResponse, RouteOptionResponse, RoutePageResponse, RouteRiskRequest, RouteRiskResponse,
     RouteSuggestRequest, RouteSuggestResponse, TramoResponse, VagonResponse,
 )
 from src.domain.geo import MENSAJE_FUERA_DE_COBERTURA, en_cobertura
 from src.domain.schemas.place_schema import RutaCercanaResponse
-from src.domain.trip_planning import FACTOR_RODEO, OpcionViaje, minutos_caminando
+from src.domain.trip_planning import FACTOR_RODEO, OpcionViaje, aviso_de_buseta, minutos_caminando
 from src.domain.schemas.realtime_schema import ComoSePideResponse, LlegadaResponse, VaradoResponse
 from src.infrastructure.dependencies import get_incident_service, get_realtime_service, get_trip_service
 
 router = APIRouter(prefix="/api/v1/routes", tags=["Rutas"])
+
+# Transcaribe: T103, X106, A104, C001, T100E. Busetas (transporte público colectivo): B y su número del DATT (B25,
+# B44D) o una sigla (BAY1, BCC).
+PATRON_DE_RUTA = r"^(?:[ATXC]\d{3}E?|B[0-9A-Z]{2,4})$"
 
 NOTA_ESTIMACION = ("Tiempos estimados con velocidades promedio, esperas típicas y caminatas en línea recta "
                    "con rodeo.")
@@ -29,8 +33,8 @@ FUENTE_RUTAS = ("Rutas de Transcaribe: © colaboradores de OpenStreetMap (ODbL).
                 "licencia de reutilización en trámite. Horarios de sábados, domingos y festivos: «Rutas_Transcaribe "
                 "2025», Portal de Datos Abiertos de Cartagena (CC-BY 4.0).")
 
-@router.get("/", summary="Rutas de Transcaribe", response_model=List[RouteGeometryResponse])
-def list_routes(tipo: Literal["troncal", "pretroncal", "alimentadora", "complementaria"] | None = Query(None),
+@router.get("/", summary="Rutas de Transcaribe y de buseta", response_model=List[RouteGeometryResponse])
+def list_routes(tipo: Literal["troncal", "pretroncal", "alimentadora", "complementaria", "buseta"] | None = Query(None),
                 service: TripService = Depends(get_trip_service)):
     """Rutas con su trazado (GeoJSON), opcionalmente de un solo tipo; el mapa dibuja así la troncal."""
     return [RouteGeometryResponse(codigo=r.id, nombre=r.nombre, tipo=r.tipo,
@@ -58,9 +62,12 @@ def nearby_routes(lat: float = Query(..., ge=-90, le=90), lon: float = Query(...
 
 @router.get("/{codigo}", summary="Página de una ruta", response_model=RoutePageResponse,
             responses={404: {"description": "No existe esa ruta"}})
-def route_page(codigo: str = Path(..., pattern=r"^[ATXC]\d{3}E?$", description='Código de la ruta, ej. "T103"'),
+def route_page(codigo: str = Path(..., pattern=PATRON_DE_RUTA, description='Código de la ruta, ej. "T103" o "B25"'),
                service: TripService = Depends(get_trip_service)):
-    """Recorrido, estaciones en el orden en que las recorre y horario de servicio de una ruta de Transcaribe."""
+    """
+    Recorrido, estaciones en el orden en que las recorre y horario de servicio de una ruta de Transcaribe o de
+    buseta. Las busetas traen además el acto que fija su recorrido, sus empresas, frecuencias y pasaje.
+    """
     pagina = service.route_page(codigo)
     if pagina is None:
         raise HTTPException(status_code=404, detail=f"No existe la ruta {codigo}.")
@@ -79,6 +86,7 @@ def route_page(codigo: str = Path(..., pattern=r"^[ATXC]\d{3}E?$", description='
                               domingo_y_festivos=franja("domingo_y_festivos")) if horario else None,
         hoy=pagina.hoy,
         opera_ahora=pagina.opera_ahora,
+        buseta=BusetaDeRuta(**pagina.buseta) if pagina.buseta else None,
     )
 
 @router.get("/{codigo}/live", summary="Cuándo llega el próximo bus", response_model=LlegadaResponse,
@@ -168,10 +176,22 @@ def suggest_routes(request: RouteSuggestRequest, service: TripService = Depends(
 def _minutos(valor: float) -> int:
     return max(1, round(valor)) if valor > 0 else 0
 
+def resumen_de_opcion(opcion: OpcionViaje) -> str:
+    """«Transcaribe T103», «Buseta B25», «Transcaribe T103 y buseta B25» o «A pie»."""
+    partes, anterior = [], None
+    for tramo in (t for t in opcion.tramos if t.ruta):
+        sistema = "buseta" if tramo.ruta.tipo == "buseta" else "Transcaribe"
+        codigos = " o ".join([tramo.ruta.id, *(r.id for r in tramo.alternativas)])
+        partes.append(codigos if sistema == anterior else f"{sistema} {codigos}")
+        anterior = sistema
+    if not partes:
+        return "A pie"
+    texto = " y ".join(partes)
+    return texto[0].upper() + texto[1:]
+
 def _a_respuesta(opcion: OpcionViaje, riesgo: ResultadoRiesgo) -> RouteOptionResponse:
-    codigos = [" o ".join([t.ruta.id, *(r.id for r in t.alternativas)]) for t in opcion.tramos if t.ruta]
     return RouteOptionResponse(
-        resumen=f"Transcaribe {' y '.join(codigos)}" if codigos else "A pie",
+        resumen=resumen_de_opcion(opcion),
         tiempo_total_min=_minutos(opcion.tiempo_total_min),
         distancia_caminata_m=round(opcion.distancia_caminata_m),
         transbordos=opcion.transbordos,
@@ -190,6 +210,8 @@ def _a_respuesta(opcion: OpcionViaje, riesgo: ResultadoRiesgo) -> RouteOptionRes
                 vagones=[VagonResponse(letra=v.letra, hacia=v.hacia, latitud=v.centro[1], longitud=v.centro[0])
                          for v in t.vagones],
                 alternativas=[r.id for r in t.alternativas],
+                pasaje=t.ruta.pasaje if t.ruta else None,
+                aviso_buseta=aviso_de_buseta(t.ruta) if t.ruta else None,
                 geometria=LineaGeoJSON(coordinates=[[round(lon, 6), round(lat, 6)] for lon, lat in t.coordenadas]),
             )
             for t in opcion.tramos

@@ -438,6 +438,11 @@ function Paso({ tramo: t }: { tramo: Tramo }) {
             {t.advertencia}
           </CajaInfo>
         )}
+        {t.aviso_buseta && (
+          <CajaInfo tono="aviso" icono="aviso">
+            {t.aviso_buseta}
+          </CajaInfo>
+        )}
         <span className="texto-suave cifras">
           Viaja {minutos(t.duracion_min)} · {metros(t.distancia_m)}
           {t.paradas.length > 0 && ` · ${t.paradas.length} ${t.paradas.length === 1 ? 'parada' : 'paradas'}`}

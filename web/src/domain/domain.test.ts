@@ -115,5 +115,7 @@ describe('riesgo y rutas', () => {
     expect(colorDeRuta(null)).toBe('#4B5F70');
     expect(tipoPorCodigo('X104')).toBe('pretroncal');
     expect(tipoPorCodigo('A107')).toBe('alimentadora');
+    expect(tipoPorCodigo('B25')).toBe('buseta');
+    expect(colorDeRuta('buseta')).toBe('#8A5A00');
   });
 });

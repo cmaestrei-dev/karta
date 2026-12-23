@@ -485,7 +485,20 @@ def _to_ruta(doc: dict) -> RutaTransporte:
         coordenadas=[tuple(c) for c in doc["geometria"]["coordinates"]],
         cortes_en_osm=doc.get("cortes_en_osm", 0),
         desde=doc.get("desde", ""), hasta=doc.get("hasta", ""),
+        circular=doc.get("circular", False), espera_min=doc.get("espera_min"), pasaje=doc.get("pasaje"),
+        pasajes_rurales=tuple((destino, valor) for destino, valor in doc.get("pasajes_rurales", {}).items()),
+        fuente=doc.get("fuente", {}).get("acto", ""), ficha=_ficha_de_buseta(doc) if doc["tipo"] == "buseta" else None,
     )
+
+
+def _ficha_de_buseta(doc: dict) -> dict:
+    servicio = doc.get("servicio", {})
+    return {
+        "acto": doc.get("fuente", {}).get("acto", ""), "fecha_acto": doc.get("fuente", {}).get("fecha"),
+        "empresas": doc.get("empresas", []), "vehiculos": doc.get("vehiculos"),
+        "frecuencias": [f for f in servicio.get("frecuencias", []) if f.get("cada_min")],
+        "despachos": servicio.get("despachos", []), "pasaje": doc.get("pasaje"), "confianza": doc.get("confianza"),
+    }
 
 
 def _to_usuario(doc: dict) -> Usuario:

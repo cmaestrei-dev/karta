@@ -43,7 +43,10 @@ def test_las_opciones_dicen_el_modulo_y_hacia_donde_va_el_bus(api):
     assert buses and buses[0]["modulo"] == "A1" and "el Centro" in buses[0]["hacia"]
 
 
-def test_al_subir_en_madre_bernarda_advierte_que_santa_lucia_es_de_alimentadoras(api):
+def test_al_subir_en_madre_bernarda_advierte_que_santa_lucia_es_de_alimentadoras(api, monkeypatch):
+    # Solo con Transcaribe: con las busetas, la mejor opción de estos viajes puede no pasar por Santa Lucía.
+    import src.application.trip_service as servicio
+    monkeypatch.setattr(servicio, "planificable", lambda ruta: ruta.tipo != "buseta")
     from src.domain.trip_planning import advertencia_de_estacion
     assert "Santa Lucía" in advertencia_de_estacion("madre-bernarda", "troncal")
     assert advertencia_de_estacion("madre-bernarda", "alimentadora") is None

@@ -101,6 +101,8 @@ void main() {
     expect(tipoDeRuta('X105'), 'pretroncal');
     expect(tipoDeRuta('A104'), 'alimentadora');
     expect(tipoDeRuta('C001'), 'complementaria');
+    expect(tipoDeRuta('B25'), 'buseta');
+    expect(tipoDeRuta('BAY1'), 'buseta');
     expect(SavedPlaceIcon.fromApi('desconocido'), SavedPlaceIcon.favorito);
   });
 
