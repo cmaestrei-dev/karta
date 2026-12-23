@@ -82,9 +82,9 @@ class _RoutePageScreenState extends State<RoutePageScreen> {
                         ? 'Fuente del recorrido: ${pagina.buseta!.acto}. Trazado por Karta sobre OpenStreetMap (ODbL). '
                             'Empresas y vehículos: DATT de Cartagena (diciembre de 2026).'
                         : 'Recorrido y estaciones: © colaboradores de OpenStreetMap (ODbL). Paraderos y horarios: '
-                            'Transcaribe S.A., GTFS oficial entregado el 18 de noviembre de 2026 en respuesta a un '
-                            'derecho de petición; licencia de reutilización en trámite. Horarios de fin de semana: '
-                            '«Rutas_Transcaribe 2025», Portal de Datos Abiertos de Cartagena (CC-BY 4.0).',
+                            'Transcaribe S.A. (GTFS oficial del 18 de noviembre de 2026; información pública '
+                            'reutilizada citando la fuente). Horarios de fin de semana: «Rutas_Transcaribe 2025», '
+                            'Portal de Datos Abiertos de Cartagena (CC-BY 4.0).',
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(color: b.textoSuave),
                   ),
                 ]),

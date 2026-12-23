@@ -1,4 +1,5 @@
-"""La política de tratamiento de datos (Ley 1581): para la app (JSON) y para cualquiera, en una página web."""
+"""La política de tratamiento de datos (Ley 1581): para la app (JSON) y para cualquiera, en una página web. Y cómo
+borrar la cuenta sin tener la app, que Google Play exige como página web aparte."""
 from functools import lru_cache
 from pathlib import Path
 
@@ -11,7 +12,8 @@ from src.infrastructure import config
 
 router = APIRouter(prefix="/api/v1/legal", tags=["Legal"])
 
-_PLANTILLA = Path(__file__).resolve().parents[3] / "data" / "legal" / "politica-de-tratamiento.md"
+_LEGAL = Path(__file__).resolve().parents[3] / "data" / "legal"
+_PLANTILLA = _LEGAL / "politica-de-tratamiento.md"
 
 
 class PoliticaResponse(BaseModel):
@@ -45,7 +47,7 @@ _PAGINA = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Política de tratamiento de datos · Karta</title>
+<title>{titulo} · Karta</title>
 <style>
   :root { color-scheme: light dark; --fondo: #f6f3ec; --texto: #1d2733; --suave: #4b5966; --acento: #0b6e6e; }
   @media (prefers-color-scheme: dark) { :root { --fondo: #0f1a24; --texto: #e8eef2; --suave: #a9b6c0; --acento: #6fd3c4; } }
@@ -62,6 +64,7 @@ _PAGINA = """<!doctype html>
 </head>
 <body><main>
 {contenido}
+{pie}
 </main></body>
 </html>
 """
@@ -69,4 +72,24 @@ _PAGINA = """<!doctype html>
 
 @router.get("/politica.html", response_class=HTMLResponse, include_in_schema=False)
 def politica_html():
-    return HTMLResponse(_PAGINA.replace("{contenido}", a_html(_politica())))
+    return _pagina("Política de tratamiento de datos", _politica())
+
+
+@lru_cache(maxsize=1)
+def _borrar_cuenta() -> str:
+    return politica_con_datos((_LEGAL / "borrar-cuenta.md").read_text(encoding="utf-8"),
+                              correo=config.RESPONSABLE_CORREO)
+
+
+@router.get("/borrar-cuenta.html", response_class=HTMLResponse, include_in_schema=False)
+def borrar_cuenta_html():
+    """Cómo pedir que se borre la cuenta aunque ya no se tenga la app: el enlace que va en la ficha de Google Play."""
+    return _pagina("Borrar tu cuenta", _borrar_cuenta(),
+                   pie='<p>Más detalles en la <a href="politica.html">política de tratamiento de datos</a>.</p>')
+
+
+def _pagina(titulo: str, markdown: str, pie: str = "") -> HTMLResponse:
+    # replace en vez de format: el CSS de la plantilla tiene llaves. El contenido va último, para que un «{pie}» que
+    # aparezca en el texto no se reemplace.
+    return HTMLResponse(_PAGINA.replace("{titulo}", titulo).replace("{pie}", pie)
+                        .replace("{contenido}", a_html(markdown)))
