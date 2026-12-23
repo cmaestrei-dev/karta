@@ -1,6 +1,6 @@
 """Entidades y reglas del dominio de Karta. No dependen de FastAPI ni de MongoDB."""
 import enum
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime
 
 from src.domain.reportes import nivel as nivel_por_reputacion
@@ -129,14 +129,24 @@ class Estacion:
 
 @dataclass(frozen=True)
 class RutaTransporte:
-    """Ruta de Transcaribe con su recorrido ordenado en el sentido de circulación."""
+    """Ruta de Transcaribe o de buseta con su recorrido ordenado en el sentido de circulación."""
     id: str
     nombre: str
-    tipo: str  # troncal | pretroncal | alimentadora | complementaria
+    tipo: str  # troncal | pretroncal | alimentadora | complementaria | buseta
     coordenadas: list[tuple[float, float]]  # (lon, lat)
     cortes_en_osm: int
     desde: str = ""   # cabeceras, como las nombra OSM («Ciudad Jardín», «Patio Portal»)
     hasta: str = ""
+    # Las busetas (transporte público colectivo) recorren un circuito de ida y vuelta en un solo sentido; las rutas
+    # de Transcaribe son una relación de OSM que el bus recorre en los dos.
+    circular: bool = False
+    espera_min: float | None = None   # la mitad de su frecuencia oficial, si se conoce
+    pasaje: int | None = None         # en pesos, si se paga aparte (las busetas no se integran con Transcaribe)
+    # Hasta un corregimiento el pasaje es otro (Decreto 0016 de 2026): (("Bayunca y Pontezuela", 4200),)
+    pasajes_rurales: tuple[tuple[str, int], ...] = ()
+    fuente: str = ""                  # el acto que fija el recorrido («Decreto 383 de 1989»)
+    # De una buseta: el acto, sus empresas, vehículos, frecuencias y con qué confianza se trazó (para su página).
+    ficha: dict | None = field(default=None, compare=False)
 
 
 class EmailYaRegistrado(Exception):

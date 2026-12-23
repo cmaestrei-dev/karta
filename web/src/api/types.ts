@@ -237,6 +237,9 @@ export interface Tramo {
   modulo: string | null;
   hacia: string | null;
   advertencia: string | null;
+  /** En una buseta: el pasaje en pesos (aparte de Transcaribe) y de qué acto sale su recorrido. */
+  pasaje?: number | null;
+  aviso_buseta?: string | null;
   lado_del_modulo: string | null;
   lado_segun: number;
   vagones: Vagon[];

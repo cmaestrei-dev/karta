@@ -44,11 +44,11 @@ void main() {
       expect(largo.vigenciaEnPalabras, '1 hora y 30 min');
     });
 
-    test('solo acepta códigos de ruta de Transcaribe', () {
-      for (final codigo in ['T103', 'X104', 'A110', 'C001', 'T101E']) {
+    test('solo acepta códigos de ruta de Transcaribe y de buseta', () {
+      for (final codigo in ['T103', 'X104', 'A110', 'C001', 'T101E', 'B25', 'B44D', 'BAY1']) {
         expect(patronDeRuta.hasMatch(codigo), isTrue, reason: codigo);
       }
-      for (final codigo in ['103', 'T10', 'B103', 't103', 'T1034']) {
+      for (final codigo in ['103', 'T10', 'B1', 'b25', 't103', 'T1034', 'BAY12X']) {
         expect(patronDeRuta.hasMatch(codigo), isFalse, reason: codigo);
       }
     });

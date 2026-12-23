@@ -39,6 +39,9 @@ MISMA_CALLE_M = 25                  # y también los de la otra pasada por la mi
 TRANSBORDO_MAXIMO_M = 300           # lo máximo que se camina entre una ruta y la otra
 PENALIZACION_TRANSBORDO_MIN = 4     # cambiar de bus cuesta más que los minutos que dura
 PENALIZACION_TRANSBORDO_INTEGRADO_MIN = 2  # en la misma estación o en una integración oficial: menos incómodo
+# Pasar de una buseta a Transcaribe (o al revés, o a otra buseta) es pagar otro pasaje entero: solo vale la pena si
+# ahorra bastante tiempo.
+PENALIZACION_PASAJE_APARTE_MIN = 8
 CRUCE_A_ESTACION_MIN = 2            # cruzar la avenida hasta una estación troncal (semáforo o cebra) y entrar
 TRANSBORDO_EN_ESTACION_M = 60       # cambiar de andén dentro de la misma estación
 # Las pretroncales (X) también van por el carril de Transcaribe y ahí solo paran en estaciones; fuera del
@@ -78,15 +81,36 @@ def advertencia_de_estacion(estacion: str | None, tipo_ruta: str) -> str | None:
     return advertencia if tipo_ruta in tipos else None
 
 
-VELOCIDAD_BUS_KMH = {"troncal": 30, "pretroncal": 18, "alimentadora": 15, "complementaria": 15}
+VELOCIDAD_BUS_KMH = {"troncal": 30, "pretroncal": 18, "alimentadora": 15, "complementaria": 15, "buseta": 15}
 # Las troncales van rápido en su carril y se detienen en cada estación de su servicio (con estaciones cada unos
 # 800 m, el promedio da unos 22 km/h): así un expreso como la T100E, que se salta estaciones, llega antes que la
 # T101 por el mismo carril. Fuera del corredor van en vía mixta, más despacio.
 PARADA_EN_ESTACION_MIN = 0.6
 VELOCIDAD_TRONCAL_EN_VIA_MIXTA_KMH = 18
 # Velocidad promedio con las paradas incluidas: para estimar dónde va un bus visto hace unos minutos.
-VELOCIDAD_PROMEDIO_KMH = {"troncal": 22, "pretroncal": 18, "alimentadora": 15, "complementaria": 15}
-ESPERA_ESTIMADA_MIN = {"troncal": 5, "pretroncal": 8, "alimentadora": 10, "complementaria": 10}
+VELOCIDAD_PROMEDIO_KMH = {"troncal": 22, "pretroncal": 18, "alimentadora": 15, "complementaria": 15, "buseta": 15}
+ESPERA_ESTIMADA_MIN = {"troncal": 5, "pretroncal": 8, "alimentadora": 10, "complementaria": 10, "buseta": 8}
+
+
+def aviso_de_buseta(ruta: RutaTransporte) -> str | None:
+    """Para quien va a tomar una buseta: de dónde sale su recorrido y que el pasaje va aparte de Transcaribe."""
+    if ruta.tipo != "buseta":
+        return None
+    partes = []
+    if ruta.fuente:
+        # La fuente puede ser un decreto, una resolución o un comunicado de la Alcaldía: se nombra tal cual.
+        partes.append(f"Recorrido: {ruta.fuente}. Puede haber cambiado; si no pasa por aquí, repórtalo.")
+    pesos = lambda valor: f"${valor:,}".replace(",", ".")
+    if ruta.pasaje:
+        rurales = "".join(f"; {pesos(valor)} desde {destino}" for destino, valor in ruta.pasajes_rurales)
+        partes.append(f"Pasaje: {pesos(ruta.pasaje)}{' en la ciudad' if rurales else ''}{rurales}, en efectivo y "
+                      "aparte del de Transcaribe.")
+    return " ".join(partes) or None
+
+
+def espera_de(ruta: RutaTransporte) -> float:
+    """La espera típica: la mitad de la frecuencia oficial si se conoce (las busetas), si no la de su tipo."""
+    return ruta.espera_min if ruta.espera_min else ESPERA_ESTIMADA_MIN[ruta.tipo]
 
 
 @dataclass(frozen=True)
@@ -138,8 +162,10 @@ class OpcionViaje:
     def penalizacion_de_transbordos(self) -> float:
         """Lo que cuestan los cambios de bus además de sus minutos: menos en una estación integrada."""
         buses = [k for k, t in enumerate(self.tramos) if t.modo == "bus"]
-        return sum(PENALIZACION_TRANSBORDO_INTEGRADO_MIN if any(t.integrado for t in self.tramos[k1 + 1:k2])
-                   else PENALIZACION_TRANSBORDO_MIN for k1, k2 in zip(buses, buses[1:]))
+        return sum((PENALIZACION_TRANSBORDO_INTEGRADO_MIN if any(t.integrado for t in self.tramos[k1 + 1:k2])
+                    else PENALIZACION_TRANSBORDO_MIN)
+                   + (PENALIZACION_PASAJE_APARTE_MIN if _pasaje_aparte(self.tramos[k1].ruta, self.tramos[k2].ruta) else 0)
+                   for k1, k2 in zip(buses, buses[1:]))
 
     @property
     def coordenadas(self) -> list[tuple[float, float]]:
@@ -147,6 +173,11 @@ class OpcionViaje:
         for tramo in self.tramos:
             puntos.extend(tramo.coordenadas[1:] if puntos else tramo.coordenadas)
         return puntos
+
+
+def _pasaje_aparte(a: RutaTransporte | None, b: RutaTransporte | None) -> bool:
+    """Si al cambiar de `a` a `b` se paga otro pasaje: cualquier cambio en que haya una buseta."""
+    return any(r is not None and r.tipo == "buseta" for r in (a, b))
 
 
 def costo_percibido(opcion: "OpcionViaje") -> float:
@@ -214,12 +245,15 @@ class RutaMuestreada:
 
     @property
     def espera(self) -> float:
-        return ESPERA_ESTIMADA_MIN[self.ruta.tipo]
+        return espera_de(self.ruta)
 
     def sentidos(self):
-        """OSM guarda una relación por ruta aunque los buses van y vuelven: se evalúan los dos sentidos.
-        Cada sentido es (índices en orden de avance, minutos a bordo acumulados en ese orden)."""
+        """OSM guarda una relación por ruta aunque los buses van y vuelven: se evalúan los dos sentidos. Una ruta
+        circular (las busetas) ya trae la ida y la vuelta en su recorrido, y por una calle de un solo sentido no se
+        devuelve: solo se avanza. Cada sentido es (índices en orden de avance, minutos a bordo acumulados)."""
         ida = np.arange(len(self.posiciones))
+        if self.ruta.circular:
+            return [(ida, self.minutos)]
         return [(ida, self.minutos), (ida[::-1], self.minutos[-1] - self.minutos[::-1])]
 
     def lonlat(self, k: int) -> tuple[float, float]:
@@ -473,6 +507,8 @@ def _con_transbordo(a: RutaMuestreada, b: RutaMuestreada, origen, destino,
     if len(ia) == 0:
         return None
     cambio = caminar + b.espera + np.where(integrado, PENALIZACION_TRANSBORDO_INTEGRADO_MIN, PENALIZACION_TRANSBORDO_MIN)
+    if _pasaje_aparte(a.ruta, b.ruta):
+        cambio = cambio + PENALIZACION_PASAJE_APARTE_MIN
     if llegadas is None:
         llegadas = [_en_indices_de_ruta(s) for s in _llegadas(a, a_origen, limite)]
     if salidas is None:
@@ -698,7 +734,7 @@ def con_alternativas(opcion: OpcionViaje, muestras: list[RutaMuestreada], estaci
                     otras.append(m.ruta)
                     break
         if otras:
-            frecuencia = sum(1 / (2 * ESPERA_ESTIMADA_MIN[r.tipo]) for r in [tramo.ruta, *otras])
+            frecuencia = sum(1 / (2 * espera_de(r)) for r in [tramo.ruta, *otras])
             tramos[k] = replace(tramo, alternativas=tuple(otras), espera_min=1 / frecuencia / 2)
     return OpcionViaje(tramos=tuple(tramos))
 

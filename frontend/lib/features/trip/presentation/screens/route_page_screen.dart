@@ -64,18 +64,27 @@ class _RoutePageScreenState extends State<RoutePageScreen> {
                 padding: EdgeInsets.fromLTRB(20, 20, 20, 32 + MediaQuery.paddingOf(context).bottom),
                 sliver: SliverList.list(children: [
                   _Cabecera(pagina: pagina),
+                  if (pagina.buseta case final ficha?) ...[
+                    const SizedBox(height: 24),
+                    _FichaDeBuseta(ficha: ficha),
+                  ],
                   const SizedBox(height: 24),
                   if (pagina.tieneHorario) _Horario(pagina: pagina) else const _SinHorario(),
                   const SizedBox(height: 24),
                   _Estaciones(pagina: pagina),
-                  const SizedBox(height: 28),
-                  ParaderosDeLaRuta(ruta: pagina.codigo, tipoRuta: pagina.tipo, recorrido: pagina.puntos),
+                  if (pagina.buseta == null) ...[
+                    const SizedBox(height: 28),
+                    ParaderosDeLaRuta(ruta: pagina.codigo, tipoRuta: pagina.tipo, recorrido: pagina.puntos),
+                  ],
                   const SizedBox(height: 24),
                   Text(
-                    'Recorrido y estaciones: © colaboradores de OpenStreetMap (ODbL). Paraderos y horarios: '
-                    'Transcaribe S.A., GTFS oficial entregado el 18 de noviembre de 2026 en respuesta a un derecho '
-                    'de petición; licencia de reutilización en trámite. Horarios de fin de semana: «Rutas_Transcaribe '
-                    '2025», Portal de Datos Abiertos de Cartagena (CC-BY 4.0).',
+                    pagina.buseta != null
+                        ? 'Fuente del recorrido: ${pagina.buseta!.acto}. Trazado por Karta sobre OpenStreetMap (ODbL). '
+                            'Empresas y vehículos: DATT de Cartagena (diciembre de 2026).'
+                        : 'Recorrido y estaciones: © colaboradores de OpenStreetMap (ODbL). Paraderos y horarios: '
+                            'Transcaribe S.A., GTFS oficial entregado el 18 de noviembre de 2026 en respuesta a un '
+                            'derecho de petición; licencia de reutilización en trámite. Horarios de fin de semana: '
+                            '«Rutas_Transcaribe 2025», Portal de Datos Abiertos de Cartagena (CC-BY 4.0).',
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(color: b.textoSuave),
                   ),
                 ]),
@@ -174,6 +183,7 @@ class _Cabecera extends StatelessWidget {
         'pretroncal' => 'Pretroncal',
         'alimentadora' => 'Alimentadora',
         'complementaria' => 'Complementaria',
+        'buseta' => 'Buseta',
         _ => tipo,
       };
 }
@@ -213,6 +223,53 @@ class _EstadoDeHoy extends StatelessWidget {
     final ahora = TimeOfDay.now();
     final partes = franja.primera.split(':');
     return ahora.hour * 60 + ahora.minute < int.parse(partes[0]) * 60 + int.parse(partes[1]);
+  }
+}
+
+/// Lo que dice el acto de una buseta: empresas, vehículos, frecuencia y pasaje, con el aviso de que puede haber
+/// cambiado (algunos actos son de los años 80).
+class _FichaDeBuseta extends StatelessWidget {
+  final FichaDeBuseta ficha;
+
+  const _FichaDeBuseta({required this.ficha});
+
+  @override
+  Widget build(BuildContext context) {
+    final b = Bahia.de(context);
+    final texto = Theme.of(context).textTheme;
+    final filas = [
+      ('Pasaje', ficha.pasaje == null ? null : '${pesos(ficha.pasaje!)} en efectivo, aparte de Transcaribe'),
+      ('Frecuencia', ficha.frecuenciaEnTexto),
+      ('Empresas', ficha.empresas.isEmpty ? null : ficha.empresas.join(', ')),
+      ('Vehículos', ficha.vehiculos?.toString()),
+      ('Fuente', ficha.acto),
+    ];
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(color: b.tarjeta, borderRadius: BorderRadius.circular(18)),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          for (final (etiqueta, valor) in filas)
+            if (valor != null)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: Text.rich(TextSpan(children: [
+                  TextSpan(text: '$etiqueta: ', style: texto.bodyMedium?.copyWith(fontWeight: FontWeight.w600)),
+                  TextSpan(text: valor, style: texto.bodyMedium),
+                ])),
+              ),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Icon(Icons.info_outline, size: 18, color: b.textoSuave),
+              const SizedBox(width: 6),
+              Expanded(child: Text(ficha.aviso, style: texto.bodySmall?.copyWith(color: b.textoSuave))),
+            ],
+          ),
+        ],
+      ),
+    );
   }
 }
 

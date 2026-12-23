@@ -93,6 +93,9 @@ class TramoResponse(BaseModel):
     indicacion: str | None = Field(
         None, description="En la caminata de un transbordo integrado, cómo hacer el cambio "
                           "(«Sal de Santa Lucía y cruza por la cebra hasta Madre Bernarda…»)")
+    pasaje: int | None = Field(None, description="En una buseta, el pasaje en pesos: se paga aparte de Transcaribe")
+    aviso_buseta: str | None = Field(
+        None, description="En una buseta, de qué acto sale el recorrido y que el pasaje va aparte")
     geometria: LineaGeoJSON
 
 class RiesgoResumen(BaseModel):
@@ -146,6 +149,25 @@ class HorarioDeRuta(BaseModel):
     domingo_y_festivos: FranjaDeServicio | None = None
 
 
+class FrecuenciaDeBuseta(BaseModel):
+    desde: str
+    hasta: str
+    cada_min: float
+
+
+class BusetaDeRuta(BaseModel):
+    """Lo que fija el acto administrativo de una ruta de buseta, y con qué confianza se trazó."""
+    acto: str = Field(..., description="«Decreto 383 de 1989»")
+    fecha_acto: str | None = None
+    empresas: List[str] = Field(default_factory=list)
+    vehiculos: int | None = Field(None, description="Vehículos autorizados hoy según el DATT")
+    frecuencias: List[FrecuenciaDeBuseta] = Field(default_factory=list)
+    despachos: List[str] = Field(default_factory=list, description="Horas fijas de salida, si el acto las da")
+    pasaje: int | None = Field(None, description="En pesos; se paga aparte, no se integra con Transcaribe")
+    confianza: Literal["alta", "media", "baja"] | None = None
+    aviso: str = Field(..., description="Que el recorrido sale del acto y puede haber cambiado")
+
+
 class RoutePageResponse(BaseModel):
     """La página de una ruta: recorrido, estaciones en orden y horario."""
     codigo: str
@@ -158,3 +180,4 @@ class RoutePageResponse(BaseModel):
     horario: HorarioDeRuta | None = Field(None, description="Null si Transcaribe no publica el horario de la ruta")
     hoy: Literal["lunes_a_viernes", "sabado", "domingo_y_festivos"]
     opera_ahora: bool | None = Field(None, description="Null si no hay horario para saberlo")
+    buseta: BusetaDeRuta | None = Field(None, description="Solo en las rutas de buseta")

@@ -62,6 +62,10 @@ class Leg extends Equatable {
   /// Otras rutas igual de buenas en este tramo: se toma la que pase primero (D19).
   final List<String> alternativas;
 
+  /// En una buseta: el pasaje en pesos, que se paga aparte de Transcaribe, y de qué acto sale su recorrido.
+  final int? pasaje;
+  final String? avisoBuseta;
+
   const Leg({
     required this.modo,
     required this.desde,
@@ -82,7 +86,11 @@ class Leg extends Equatable {
     this.ladoSegun = 0,
     this.vagones = const [],
     this.alternativas = const [],
+    this.pasaje,
+    this.avisoBuseta,
   });
+
+  bool get esBuseta => tipoRuta == 'buseta';
 
   /// Todas las rutas que sirven en este tramo, la principal primero.
   List<String> get rutas => [?ruta, ...alternativas];
@@ -135,6 +143,8 @@ class Leg extends Equatable {
         indicacion: json['indicacion'] as String?,
         modulo: json['modulo'] as String?,
         advertencia: json['advertencia'] as String?,
+        pasaje: json['pasaje'] as int?,
+        avisoBuseta: json['aviso_buseta'] as String?,
         ladoDelModulo: json['lado_del_modulo'] as String?,
         ladoSegun: json['lado_segun'] as int? ?? 0,
         vagones: [
@@ -297,6 +307,9 @@ class PaginaDeRuta extends Equatable {
   final String hoy;
   final bool? operaAhora;
 
+  /// Solo en las busetas: lo que fija su acto administrativo.
+  final FichaDeBuseta? buseta;
+
   const PaginaDeRuta({
     required this.codigo,
     required this.nombre,
@@ -308,6 +321,7 @@ class PaginaDeRuta extends Equatable {
     required this.horario,
     required this.hoy,
     required this.operaAhora,
+    this.buseta,
   });
 
   bool get tieneHorario => horario.isNotEmpty;
@@ -333,11 +347,61 @@ class PaginaDeRuta extends Equatable {
       horario: horario == null ? const {} : {for (final dia in diasDeServicio) dia: franja(horario[dia])},
       hoy: json['hoy'] as String,
       operaAhora: json['opera_ahora'] as bool?,
+      buseta: json['buseta'] == null ? null : FichaDeBuseta.fromJson(json['buseta'] as Map<String, dynamic>),
     );
   }
 
   @override
-  List<Object?> get props => [codigo, nombre, tipo, desde, hasta, puntos, estaciones, horario, hoy, operaAhora];
+  List<Object?> get props => [codigo, nombre, tipo, desde, hasta, puntos, estaciones, horario, hoy, operaAhora, buseta];
+}
+
+/// Lo que fija la fuente oficial de una ruta de buseta (decreto, resolución o comunicado de la Alcaldía).
+class FichaDeBuseta extends Equatable {
+  final String acto;
+  final List<String> empresas;
+  final int? vehiculos;
+  final List<({String desde, String hasta, double cadaMin})> frecuencias;
+  final List<String> despachos;
+  final int? pasaje;
+  final String? confianza;
+  final String aviso;
+
+  const FichaDeBuseta({
+    required this.acto,
+    required this.empresas,
+    required this.vehiculos,
+    required this.frecuencias,
+    required this.despachos,
+    required this.pasaje,
+    required this.confianza,
+    required this.aviso,
+  });
+
+  /// «cada 4 a 20 min», «cada 7 min» o, con despachos fijos, «11 salidas al día». Null si el acto no lo dice.
+  String? get frecuenciaEnTexto {
+    if (frecuencias.isNotEmpty) {
+      final valores = frecuencias.map((f) => f.cadaMin.round()).toList()..sort();
+      return valores.first == valores.last ? 'cada ${valores.first} min' : 'cada ${valores.first} a ${valores.last} min';
+    }
+    return despachos.isEmpty ? null : '${despachos.length} salidas al día';
+  }
+
+  factory FichaDeBuseta.fromJson(Map<String, dynamic> json) => FichaDeBuseta(
+        acto: json['acto'] as String,
+        empresas: (json['empresas'] as List<dynamic>? ?? const []).cast<String>(),
+        vehiculos: json['vehiculos'] as int?,
+        frecuencias: [
+          for (final f in json['frecuencias'] as List<dynamic>? ?? const [])
+            (desde: f['desde'] as String, hasta: f['hasta'] as String, cadaMin: (f['cada_min'] as num).toDouble()),
+        ],
+        despachos: (json['despachos'] as List<dynamic>? ?? const []).cast<String>(),
+        pasaje: json['pasaje'] as int?,
+        confianza: json['confianza'] as String?,
+        aviso: json['aviso'] as String,
+      );
+
+  @override
+  List<Object?> get props => [acto, empresas, vehiculos, frecuencias, despachos, pasaje, confianza, aviso];
 }
 
 /// Tipos de día del horario de Transcaribe, en orden, con su nombre para mostrar.
@@ -416,11 +480,13 @@ class Stop extends Equatable {
   List<Object?> get props => [id, nombre, punto, rutas, caminataM, caminataMin];
 }
 
-/// Tipo de ruta según el código: T troncal, X pretroncal, A alimentadora, C complementaria.
+/// Tipo de ruta según el código: T troncal, X pretroncal, A alimentadora, C complementaria, B buseta (transporte
+/// público colectivo: B25, B44D, BAY1).
 String? tipoDeRuta(String codigo) => switch (codigo.isEmpty ? '' : codigo[0]) {
       'T' => 'troncal',
       'X' => 'pretroncal',
       'A' => 'alimentadora',
       'C' => 'complementaria',
+      'B' => 'buseta',
       _ => null,
     };

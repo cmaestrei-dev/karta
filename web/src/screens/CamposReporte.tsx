@@ -124,7 +124,7 @@ function CampoRuta({
               aria-invalid={error ? true : undefined}
             >
               <option value="">Elige la ruta…</option>
-              {['troncal', 'pretroncal', 'alimentadora', 'complementaria'].map((tipo) => {
+              {['troncal', 'pretroncal', 'alimentadora', 'complementaria', 'buseta'].map((tipo) => {
                 const del_tipo = todas.filter((r) => r.tipo === tipo);
                 if (del_tipo.length === 0) return null;
                 return (

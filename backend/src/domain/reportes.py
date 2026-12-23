@@ -76,7 +76,8 @@ CATALOGO: dict[str, TipoReporte] = {t.clave: t for t in [
     )),
 ]}
 
-PATRON_RUTA = re.compile(r"^[ATXC]\d{3}E?$")
+# Transcaribe (T103, X106, A104, C001, T100E) o buseta (B25, B44D, BAY1).
+PATRON_RUTA = re.compile(r"^(?:[ATXC]\d{3}E?|B[0-9A-Z]{2,4})$")
 
 
 class DetallesInvalidos(ValueError):
@@ -99,7 +100,7 @@ def validar_detalles(tipo: TipoReporte, detalles: dict[str, str], rutas_existent
         if campo.tipo == "ruta":
             valor = valor.upper()
             if not PATRON_RUTA.match(valor) or valor not in rutas_existentes:
-                raise DetallesInvalidos(f"{valor} no es una ruta de Transcaribe.")
+                raise DetallesInvalidos(f"{valor} no es una ruta de Transcaribe ni de buseta.")
         elif valor not in {v for v, _ in campo.opciones}:
             raise DetallesInvalidos(f"Respuesta no válida para: {campo.pregunta}")
         limpios[campo.clave] = valor

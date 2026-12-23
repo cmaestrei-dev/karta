@@ -118,8 +118,8 @@ describe('reportes', () => {
   it('valida el código de ruta y, si se conoce la lista, que exista', () => {
     const ruta = BUS_NO_PASA.campos[0];
     expect(validarCampo(ruta, 't103')).toBeNull();
-    expect(validarCampo(ruta, 'T1')).toMatch(/código de Transcaribe/);
-    expect(validarCampo(ruta, 'X999', new Set(['T103', 'X104']))).toBe('X999 no es una ruta de Transcaribe.');
+    expect(validarCampo(ruta, 'T1')).toMatch(/código de ruta/);
+    expect(validarCampo(ruta, 'X999', new Set(['T103', 'X104']))).toBe('X999 no es una ruta de Transcaribe ni de buseta.');
     expect(validarCampo(ruta, 'T100E', new Set(['T100E']))).toBeNull();
   });
 

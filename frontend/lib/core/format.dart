@@ -49,3 +49,13 @@ String horaLegible(String hhmm) {
   final hora12 = hora % 12 == 0 ? 12 : hora % 12;
   return '$hora12:${partes[1]}$nbsp${hora < 12 ? 'a.${nbsp}m.' : 'p.${nbsp}m.'}';
 }
+
+/// «$4.000»: pesos colombianos con punto de miles.
+String pesos(int valor) {
+  final digitos = valor.toString();
+  final grupos = <String>[];
+  for (var fin = digitos.length; fin > 0; fin -= 3) {
+    grupos.insert(0, digitos.substring(fin - 3 < 0 ? 0 : fin - 3, fin));
+  }
+  return '\$${grupos.join('.')}';
+}

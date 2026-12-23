@@ -8,7 +8,8 @@ import { validarCobertura } from './geo';
 
 export type Errores = Record<string, string>;
 
-export const PATRON_RUTA = /^[ATXC]\d{3}E?$/;
+// Transcaribe (T103, X106, A104, C001, T100E) o buseta (B25, B47T, BVM).
+export const PATRON_RUTA = /^(?:[ATXC]\d{3}E?|B[0-9A-Z]{2,4})$/;
 // Un correo con algo antes y después de la @ y un dominio con punto: lo demás lo revisa el servidor.
 const PATRON_CORREO = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/;
 
@@ -137,8 +138,8 @@ export function validarCampo(campo: Campo, valor: string | undefined, rutasConoc
   if (limpio.length > LIMITES.respuestaMax) return 'Respuesta demasiado larga.';
   if (campo.tipo === 'ruta') {
     const ruta = normalizarRuta(limpio);
-    if (!PATRON_RUTA.test(ruta)) return 'Escribe un código de Transcaribe, como T103 o X104.';
-    if (rutasConocidas.size > 0 && !rutasConocidas.has(ruta)) return `${ruta} no es una ruta de Transcaribe.`;
+    if (!PATRON_RUTA.test(ruta)) return 'Escribe un código de ruta, como T103, X104 o B25.';
+    if (rutasConocidas.size > 0 && !rutasConocidas.has(ruta)) return `${ruta} no es una ruta de Transcaribe ni de buseta.`;
     return null;
   }
   if (campo.opciones.length > 0 && !campo.opciones.some((o) => o.valor === limpio)) return 'Elige una de las opciones.';

@@ -383,7 +383,7 @@ class _FilaDeTramo extends StatelessWidget {
                 if (tramo.comoAbordar != null)
                   Text(tramo.comoAbordar![0].toUpperCase() + tramo.comoAbordar!.substring(1),
                       style: texto.bodyMedium?.copyWith(fontWeight: FontWeight.w600)),
-                if (tramo.advertencia != null)
+                for (final nota in [?tramo.advertencia, ?tramo.avisoBuseta])
                   Padding(
                     padding: const EdgeInsets.only(top: 4),
                     child: Row(
@@ -391,7 +391,7 @@ class _FilaDeTramo extends StatelessWidget {
                       children: [
                         Icon(Icons.info_outline, size: 18, color: scheme.onSurfaceVariant),
                         const SizedBox(width: 6),
-                        Expanded(child: Text(tramo.advertencia!, style: secundario)),
+                        Expanded(child: Text(nota, style: secundario)),
                       ],
                     ),
                   ),

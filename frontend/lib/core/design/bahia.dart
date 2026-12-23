@@ -153,18 +153,20 @@ class Bahia extends ThemeExtension<Bahia> {
   }
 }
 
-/// Colores de los tipos de ruta de Transcaribe: iguales en los dos temas y con texto blanco legible.
+/// Colores de los tipos de ruta (Transcaribe y busetas): iguales en los dos temas y con texto blanco legible.
 abstract final class ColoresDeRuta {
   static const troncal = Color(0xFF0B6E6E);
   static const pretroncal = Color(0xFFA61E5A);
   static const alimentadora = Color(0xFF7A4A1C);
   static const complementaria = Color(0xFF5B3A8C);
+  static const buseta = Color(0xFF8A5A00);
 
   static Color de(String? tipo) => switch (tipo) {
         'troncal' => troncal,
         'pretroncal' => pretroncal,
         'alimentadora' => alimentadora,
         'complementaria' => complementaria,
+        'buseta' => buseta,
         _ => const Color(0xFF4B5F70),
       };
 }
