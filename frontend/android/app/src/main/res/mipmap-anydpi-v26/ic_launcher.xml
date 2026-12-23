@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ícono adaptativo (Android 8+): el launcher recorta el fondo con su forma (círculo, gota, cuadro) y deja el pin
+     de Karta dentro de la zona segura. Los PNG salen de web/src/assets/favicon.svg, el mismo ícono de la web. -->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/ic_launcher_background" />
+    <foreground android:drawable="@mipmap/ic_launcher_foreground" />
+</adaptive-icon>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Fondo del ícono adaptativo: el azul noche de Karta (el mismo de la web). -->
+    <color name="ic_launcher_background">#0B1621</color>
+</resources>
