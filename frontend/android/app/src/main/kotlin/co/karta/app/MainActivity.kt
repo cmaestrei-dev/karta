@@ -1,4 +1,4 @@
-package c.karta
+package co.karta.app
 
 import io.flutter.embedding.android.FlutterActivity
 

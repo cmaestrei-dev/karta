@@ -27,11 +27,12 @@ PATRON_DE_RUTA = r"^(?:[ATXC]\d{3}E?|B[0-9A-Z]{2,4})$"
 NOTA_ESTIMACION = ("Tiempos estimados con velocidades promedio, esperas típicas y caminatas en línea recta "
                    "con rodeo.")
 # Los paraderos y horarios son del GTFS oficial que Transcaribe entregó el 18 de noviembre de 2026
-# (scripts/importar_gtfs.py). Su licencia de reutilización sigue en trámite: el crédito lo dice.
+# (scripts/importar_gtfs.py). Transcaribe respondió (Oficio TC-DO-07.01-01900-26, 2 de diciembre de 2026) que es
+# información pública reutilizable reconociéndola como fuente: el crédito la cita.
 FUENTE_RUTAS = ("Rutas de Transcaribe: © colaboradores de OpenStreetMap (ODbL). Paraderos y horarios: Transcaribe "
-                "S.A., GTFS oficial entregado el 18 de noviembre de 2026 en respuesta a un derecho de petición; "
-                "licencia de reutilización en trámite. Horarios de sábados, domingos y festivos: «Rutas_Transcaribe "
-                "2025», Portal de Datos Abiertos de Cartagena (CC-BY 4.0).")
+                "S.A. (GTFS oficial del 18 de noviembre de 2026; información pública reutilizada citando la fuente). "
+                "Horarios de sábados, domingos y festivos: «Rutas_Transcaribe 2025», Portal de Datos Abiertos de "
+                "Cartagena (CC-BY 4.0).")
 
 @router.get("/", summary="Rutas de Transcaribe y de buseta", response_model=List[RouteGeometryResponse])
 def list_routes(tipo: Literal["troncal", "pretroncal", "alimentadora", "complementaria", "buseta"] | None = Query(None),

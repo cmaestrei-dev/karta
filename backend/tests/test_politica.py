@@ -23,6 +23,19 @@ def test_la_politica_tambien_es_una_pagina_web(api):
     assert '<a href="https://github.com/cmaestrei-dev/karta">' in pagina.text
 
 
+def test_borrar_la_cuenta_sin_la_app_tiene_su_propia_pagina(api):
+    """Google Play pide un enlace web para pedir el borrado aunque ya no se tenga la app."""
+    pagina = api.get("/api/v1/legal/borrar-cuenta.html")
+    assert pagina.status_code == 200 and pagina.headers["content-type"].startswith("text/html")
+    assert "<title>Borrar tu cuenta · Karta</title>" in pagina.text
+    assert "<h1>Borrar tu cuenta de Karta</h1>" in pagina.text
+    assert "{{" not in pagina.text and "{pie}" not in pagina.text  # ningún marcador sin llenar
+    # Los dos caminos: desde la app y, sin ella, por correo; y qué pasa con la cuenta sin correo.
+    for texto in ("Borrar mi cuenta y mis datos", "Si ya no tienes la app", "15 días hábiles", "180 días",
+                  '<a href="politica.html">'):
+        assert texto in pagina.text, texto
+
+
 def test_el_markdown_de_la_politica_se_escapa_y_se_arma():
     assert politica_con_datos("Escribe a {{correo}}.", correo="a@b.co") == "Escribe a a@b.co."
     html = a_html("# Título\n\nUn <script> y **negrilla**.\n- uno\n- [dos](https://x.co)\n\nFin")
